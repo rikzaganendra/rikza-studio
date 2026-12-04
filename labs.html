@@ -8,7 +8,7 @@
 <title>Labs — Studio Rikza</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/tokens.css" />
 <link rel="stylesheet" href="assets/css/layout.css" />
 <link rel="stylesheet" href="assets/css/components.css" />
@@ -77,24 +77,23 @@
               <p class="nav-flyout__col-title">Selected work</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >Meridian Financial<span
-                      >Editorial interface system for a private wealth
-                      platform</span
+                  <a href="work.html?category=interface"
+                    >Interface work<span
+                      >Product surfaces, prototypes, and shipped systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="case-study.html"
-                    >Atlas Journal<span
-                      >Publishing interface and reading experience</span
+                  <a href="work.html?category=brand"
+                    >Brand work<span
+                      >Identity, editorial direction, and type systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="work.html"
-                    >The work archive<span
-                      >Browse every case study, filter by discipline</span
+                  <a href="work.html?category=engineering"
+                    >Engineering work<span
+                      >Production frontend and performance</span
                     ></a
                   >
                 </li>
@@ -104,17 +103,16 @@
               <p class="nav-flyout__col-title">Featured</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >See a full case study<span
-                      >Design system, motion, frontend engineering
-                      end-to-end</span
+                  <a href="case-study.html?project=kestrel"
+                    >Kestrel case study<span
+                      >Mobile-first operations for a logistics network</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="labs.html"
-                    >Studio Labs<span
-                      >Live UI primitives and technical notes</span
+                  <a href="work.html"
+                    >Browse the work archive<span
+                      >Explore every selected project</span
                     ></a
                   >
                 </li>
@@ -128,21 +126,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=design#capabilities"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
-                    >Brand identity<span
-                      >Editorial direction, wordmarks, type systems</span
+                  <a href="services.html?pillar=systems#capabilities"
+                    >Design systems<span
+                      >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=engineering#capabilities"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -227,8 +225,8 @@
 <section class="page-intro" data-theme="dark" style="background:#000;color:#f5f5f7;">
 <div class="page-intro__inner">
 <span class="page-intro__eyebrow" style="color:rgba(245,245,247,0.55);">Labs · Dark Mode</span>
-<h1 class="page-intro__title" style="color:#f5f5f7;">A live playground for the primitives we ship.</h1>
-<p class="page-intro__lede" style="color:rgba(245,245,247,0.72);">Interface experiments, motion studies, and technical notes from inside the studio. Everything here runs on vanilla CSS and JS — no framework required.</p>
+<h1 class="page-intro__title" data-reveal="text" style="color:#f5f5f7;">A live playground for the primitives we ship.</h1>
+<p class="page-intro__lede" data-reveal="text" style="color:rgba(245,245,247,0.72);">Interface experiments, motion studies, and technical notes from inside the studio. Everything here runs on vanilla CSS and JS — no framework required.</p>
 </div>
 </section>
 
@@ -252,11 +250,11 @@
 <div class="container-wide">
 <p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Primitive · 02</p>
 <h2 class="section-title" style="color:#f5f5f7;">Type scale</h2>
-<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Plus Jakarta Sans for display and body; JetBrains Mono reserved for numeric indices and specs.</p>
+<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Plus Jakarta Sans provides a consistent voice across display, body, and interface labels.</p>
 <div class="labs-type-sample"><p class="labs-type-sample__label">Display · 56 / 700</p><p class="labs-type-sample__demo" style="font-size:56px;font-weight:700;letter-spacing:-0.035em;line-height:1.05;">The interface is the argument.</p></div>
 <div class="labs-type-sample"><p class="labs-type-sample__label">Title · 40 / 700</p><p class="labs-type-sample__demo" style="font-size:40px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;">A small studio, by design.</p></div>
 <div class="labs-type-sample"><p class="labs-type-sample__label">Lead · 21 / 400</p><p class="labs-type-sample__demo" style="font-size:21px;font-weight:400;line-height:1.5;color:rgba(245,245,247,0.72);">We design surfaces that feel inevitable from the moment they load.</p></div>
-<div class="labs-type-sample"><p class="labs-type-sample__label">Mono · 13 / 500</p><p class="labs-type-sample__demo" style="font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:0.06em;">01 / 02 / 03 — INDEX · SPECS · NOTES</p></div>
+<div class="labs-type-sample"><p class="labs-type-sample__label">Interface labels · 13 / 500</p><p class="labs-type-sample__demo" style="font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:0.02em;">01 / 02 / 03 — Index · Specs · Notes</p></div>
 </div>
 </section>
 

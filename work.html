@@ -86,24 +86,23 @@
               <p class="nav-flyout__col-title">Selected work</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >Meridian Financial<span
-                      >Editorial interface system for a private wealth
-                      platform</span
+                  <a href="work.html?category=interface"
+                    >Interface work<span
+                      >Product surfaces, prototypes, and shipped systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="case-study.html"
-                    >Atlas Journal<span
-                      >Publishing interface and reading experience</span
+                  <a href="work.html?category=brand"
+                    >Brand work<span
+                      >Identity, editorial direction, and type systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="work.html"
-                    >The work archive<span
-                      >Browse every case study, filter by discipline</span
+                  <a href="work.html?category=engineering"
+                    >Engineering work<span
+                      >Production frontend and performance</span
                     ></a
                   >
                 </li>
@@ -113,17 +112,16 @@
               <p class="nav-flyout__col-title">Featured</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >See a full case study<span
-                      >Design system, motion, frontend engineering
-                      end-to-end</span
+                  <a href="case-study.html?project=kestrel"
+                    >Kestrel case study<span
+                      >Mobile-first operations for a logistics network</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="labs.html"
-                    >Studio Labs<span
-                      >Live UI primitives and technical notes</span
+                  <a href="work.html"
+                    >Browse the work archive<span
+                      >Explore every selected project</span
                     ></a
                   >
                 </li>
@@ -137,21 +135,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=design#capabilities"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
-                    >Brand identity<span
-                      >Editorial direction, wordmarks, type systems</span
+                  <a href="services.html?pillar=systems#capabilities"
+                    >Design systems<span
+                      >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=engineering#capabilities"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -235,10 +233,10 @@
       <section class="page-intro">
         <div class="page-intro__inner">
           <span class="page-intro__eyebrow">Archive · 2019 — 2026</span>
-          <h1 class="page-intro__title">
+          <h1 class="page-intro__title" data-reveal="text">
             Every project is a small argument about how interfaces should feel.
           </h1>
-          <p class="page-intro__lede">
+          <p class="page-intro__lede" data-reveal="text">
             A filtered archive of shipped work. Each case study is written to be
             useful to the next person who has to defend a similar decision.
           </p>
@@ -284,6 +282,7 @@
                 type="button"
                 class="cat-pill__tab is-active"
                 data-cat-tab
+                data-cat-tab-value="all"
                 role="tab"
                 aria-selected="true"
                 aria-controls="cat-grid-all"
@@ -294,6 +293,7 @@
                 type="button"
                 class="cat-pill__tab"
                 data-cat-tab
+                data-cat-tab-value="interface"
                 role="tab"
                 aria-selected="false"
                 aria-controls="cat-grid-interface"
@@ -305,6 +305,7 @@
                 type="button"
                 class="cat-pill__tab"
                 data-cat-tab
+                data-cat-tab-value="brand"
                 role="tab"
                 aria-selected="false"
                 aria-controls="cat-grid-brand"
@@ -316,6 +317,7 @@
                 type="button"
                 class="cat-pill__tab"
                 data-cat-tab
+                data-cat-tab-value="engineering"
                 role="tab"
                 aria-selected="false"
                 aria-controls="cat-grid-engineering"
@@ -523,7 +525,7 @@
           <div class="section-header">
             <p class="section-eyebrow">Featured</p>
             <h2 class="section-title">
-              The three projects we recommend starting with.
+              Six projects worth starting with.
             </h2>
             <p class="section-lede">
               Each card opens a short-form detail on what we were solving, what
@@ -533,7 +535,7 @@
 
           <div class="bento">
             <!-- Row 1: Full-width hero (span 12) -->
-            <article class="bento__card bento__card--hero">
+            <article class="bento__card bento__card--hero" data-reveal="card">
               <div class="bento__hero-split">
                 <div class="bento__hero-copy">
                   <p class="badge">Interface · 2025</p>
@@ -566,7 +568,7 @@
                     >
                   </div>
                 </div>
-                <div class="bento__hero-media">
+                <div class="bento__hero-media" data-reveal-media>
                   <div class="media-frame media-frame--4-3">
                     <span class="media-label">Meridian · Flagship</span>
                   </div>
@@ -597,8 +599,8 @@
             </article>
 
             <!-- Row 2: 7 + 5 -->
-            <article class="bento__card bento__card--7">
-              <div class="bento__media">
+            <article class="bento__card bento__card--7" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
                 <div class="media-frame media-frame--16-9">
                   <span class="media-label">Atlas Journal</span>
                 </div>
@@ -639,8 +641,8 @@
               </button>
             </article>
 
-            <article class="bento__card bento__card--5">
-              <div class="bento__media">
+            <article class="bento__card bento__card--5" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
                 <div class="media-frame media-frame--1-1">
                   <span class="media-label">Kestrel</span>
                 </div>
@@ -681,8 +683,8 @@
             </article>
 
             <!-- Row 3: 5 + 7 (reversed) -->
-            <article class="bento__card bento__card--5">
-              <div class="bento__media">
+            <article class="bento__card bento__card--5" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
                 <div class="media-frame media-frame--1-1">
                   <span class="media-label">Lumen</span>
                 </div>
@@ -724,8 +726,8 @@
               </button>
             </article>
 
-            <article class="bento__card bento__card--7">
-              <div class="bento__media">
+            <article class="bento__card bento__card--7" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
                 <div class="media-frame media-frame--16-9">
                   <span class="media-label">Fieldnotes</span>
                 </div>
@@ -751,6 +753,47 @@
                 data-detail-content="Full brand system delivered alongside the digital interface. Wordmark, type pairing, editorial direction, and a componentized design system ready for the client's engineering team."
                 aria-expanded="false"
                 aria-label="Open Fieldnotes case detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+            <article class="bento__card bento__card--full" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
+                <div class="media-frame media-frame--21-9">
+                  <span class="media-label">Halcyon</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">Interface · Care</p>
+                <h3 class="bento__title">Halcyon</h3>
+                <p class="bento__sub">
+                  A care platform designed to make the next step clear for
+                  patients and the teams supporting them.
+                </p>
+                <div class="bento__specs">
+                  <span>Care platform</span><span>Design system</span
+                  ><span>2025</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Halcyon — Case detail"
+                data-detail-eyebrow="Interface · Care · 2025"
+                data-detail-content="A care platform and design system focused on clear patient journeys, accessible information, and consistent tools for clinical teams."
+                aria-expanded="false"
+                aria-label="Open Halcyon case detail"
               >
                 <svg
                   width="14"
@@ -930,7 +973,7 @@
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Meridian Financial</a></li>
               <li><a href="case-study.html">Atlas Journal</a></li>
-              <li><a href="case-study.html">Kestrel</a></li>
+              <li><a href="case-study.html?project=kestrel">Kestrel</a></li>
             </ul>
           </div>
           <div class="footer-col">

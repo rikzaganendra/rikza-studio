@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -85,24 +85,23 @@
               <p class="nav-flyout__col-title">Selected work</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >Meridian Financial<span
-                      >Editorial interface system for a private wealth
-                      platform</span
+                  <a href="work.html?category=interface"
+                    >Interface work<span
+                      >Product surfaces, prototypes, and shipped systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="case-study.html"
-                    >Atlas Journal<span
-                      >Publishing interface and reading experience</span
+                  <a href="work.html?category=brand"
+                    >Brand work<span
+                      >Identity, editorial direction, and type systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="work.html"
-                    >The work archive<span
-                      >Browse every case study, filter by discipline</span
+                  <a href="work.html?category=engineering"
+                    >Engineering work<span
+                      >Production frontend and performance</span
                     ></a
                   >
                 </li>
@@ -112,17 +111,16 @@
               <p class="nav-flyout__col-title">Featured</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >See a full case study<span
-                      >Design system, motion, frontend engineering
-                      end-to-end</span
+                  <a href="case-study.html?project=kestrel"
+                    >Kestrel case study<span
+                      >Mobile-first operations for a logistics network</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="labs.html"
-                    >Studio Labs<span
-                      >Live UI primitives and technical notes</span
+                  <a href="work.html"
+                    >Browse the work archive<span
+                      >Explore every selected project</span
                     ></a
                   >
                 </li>
@@ -136,21 +134,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=design#capabilities"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
-                    >Brand identity<span
-                      >Editorial direction, wordmarks, type systems</span
+                  <a href="services.html?pillar=systems#capabilities"
+                    >Design systems<span
+                      >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=engineering#capabilities"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -234,8 +232,8 @@
       <section class="page-intro">
         <div class="page-intro__inner">
           <span class="page-intro__eyebrow">Studio &amp; Culture</span>
-          <h1 class="page-intro__title">A small studio, by design.</h1>
-          <p class="page-intro__lede">
+          <h1 class="page-intro__title" data-reveal="text">A small studio, by design.</h1>
+          <p class="page-intro__lede" data-reveal="text">
             Studio Rikza is run by a compact team of designers who write code
             and engineers who draw interfaces. This is who we are, what we
             believe, and how we work.
@@ -295,136 +293,58 @@
         </div>
       </section>
 
-      <!-- Value Cards with Modals -->
+      <!-- Exclusive split working-standards accordion -->
       <section class="editorial-band editorial-band--surface">
         <div class="editorial-band__inner">
           <span class="editorial-band__eyebrow">Standards · 03</span>
           <h2 class="editorial-band__title">
             Four working standards we hold to on every project.
           </h2>
-          <div class="value-cards">
-            <article class="value-card">
-              <p class="value-card__num">01</p>
-              <h3 class="value-card__title">Semantic HTML first.</h3>
-              <p class="value-card__body">
-                Every interface begins as valid, semantic HTML. Structure before
-                style. Structure before motion. Structure before the marketing
-                team sees it.
-              </p>
-              <button
-                type="button"
-                class="value-card__trigger"
-                data-detail-trigger
-                data-detail-title="Semantic HTML first"
-                data-detail-eyebrow="Standard · 01"
-                data-detail-content="We write markup before CSS. Screen readers and search engines see exactly the same structure a sighted user does. This is why our builds hold up under Lighthouse, keyboard testing, and a plain-text render."
-                aria-expanded="false"
-                aria-label="Open semantic HTML detail"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M6 1.5v9M1.5 6h9" />
-                </svg>
-              </button>
-            </article>
-            <article class="value-card">
-              <p class="value-card__num">02</p>
-              <h3 class="value-card__title">Motion is a spec.</h3>
-              <p class="value-card__body">
-                Every transition has a duration, an easing curve, and a reason.
-                Motion is delivered in the design system, not improvised in the
-                browser.
-              </p>
-              <button
-                type="button"
-                class="value-card__trigger"
-                data-detail-trigger
-                data-detail-title="Motion is a spec"
-                data-detail-eyebrow="Standard · 02"
-                data-detail-content="Our motion vocabulary is three curves and four durations. Reduced-motion fallbacks are defined at the curve level, so accessibility is not an afterthought — it is a first-class property of the system."
-                aria-expanded="false"
-                aria-label="Open motion detail"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M6 1.5v9M1.5 6h9" />
-                </svg>
-              </button>
-            </article>
-            <article class="value-card">
-              <p class="value-card__num">03</p>
-              <h3 class="value-card__title">Zero dependencies.</h3>
-              <p class="value-card__body">
-                Vanilla JS, modern CSS, no build step unless the project already
-                has one. Every line we ship, we can explain.
-              </p>
-              <button
-                type="button"
-                class="value-card__trigger"
-                data-detail-trigger
-                data-detail-title="Zero dependencies"
-                data-detail-eyebrow="Standard · 03"
-                data-detail-content="We do not add a framework unless the project already has one. Vanilla JS and modern CSS cover every interaction pattern we ship. Fewer dependencies means fewer future compromises and more legible code."
-                aria-expanded="false"
-                aria-label="Open zero dependencies detail"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M6 1.5v9M1.5 6h9" />
-                </svg>
-              </button>
-            </article>
-            <article class="value-card">
-              <p class="value-card__num">04</p>
-              <h3 class="value-card__title">Accessibility by default.</h3>
-              <p class="value-card__body">
-                Keyboard navigation, ARIA states, contrast, and reduced motion
-                are acceptance criteria — not QA.
-              </p>
-              <button
-                type="button"
-                class="value-card__trigger"
-                data-detail-trigger
-                data-detail-title="Accessibility by default"
-                data-detail-eyebrow="Standard · 04"
-                data-detail-content="Every interactive element is reachable by keyboard, announced correctly by screen readers, and honors prefers-reduced-motion. These are checked at design time, not at delivery, because retrofitting accessibility is more expensive than designing for it."
-                aria-expanded="false"
-                aria-label="Open accessibility detail"
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M6 1.5v9M1.5 6h9" />
-                </svg>
-              </button>
-            </article>
+          <div class="standards-split">
+            <div class="xacc standards-list" data-xacc data-xacc-exclusive="true">
+              <div class="xacc__row" data-xacc-row>
+                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="true" aria-controls="standard-panel-semantic">
+                  <span class="xacc__label"><span class="xacc__title">Semantic HTML first.</span><span class="xacc__sub">Structure before style, motion, and polish.</span></span>
+                  <span class="xacc__chev" aria-hidden="true"></span>
+                </button>
+                <div class="xacc__panel" id="standard-panel-semantic" data-xacc-panel>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Every interface begins as valid, semantic HTML. Screen readers and search engines see the same structure as sighted users, and every component starts with a clear purpose.</div></div>
+                </div>
+              </div>
+              <div class="xacc__row" data-xacc-row>
+                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-motion">
+                  <span class="xacc__label"><span class="xacc__title">Motion is a spec.</span><span class="xacc__sub">Every transition has a duration and a reason.</span></span>
+                  <span class="xacc__chev" aria-hidden="true"></span>
+                </button>
+                <div class="xacc__panel" id="standard-panel-motion" data-xacc-panel>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Motion is delivered in the design system, not improvised in the browser. Our shared curves and durations keep interactions coherent while respecting reduced-motion preferences.</div></div>
+                </div>
+              </div>
+              <div class="xacc__row" data-xacc-row>
+                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-dependencies">
+                  <span class="xacc__label"><span class="xacc__title">Zero dependencies.</span><span class="xacc__sub">A smaller surface area for future change.</span></span>
+                  <span class="xacc__chev" aria-hidden="true"></span>
+                </button>
+                <div class="xacc__panel" id="standard-panel-dependencies" data-xacc-panel>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">We use vanilla JavaScript and modern CSS unless a project already has a framework. Every line we ship is legible, explainable, and straightforward to maintain.</div></div>
+                </div>
+              </div>
+              <div class="xacc__row" data-xacc-row>
+                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-accessibility">
+                  <span class="xacc__label"><span class="xacc__title">Accessibility by default.</span><span class="xacc__sub">Keyboard, contrast, and motion are acceptance criteria.</span></span>
+                  <span class="xacc__chev" aria-hidden="true"></span>
+                </button>
+                <div class="xacc__panel" id="standard-panel-accessibility" data-xacc-panel>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Interactive elements remain keyboard accessible, announce their state clearly, meet contrast requirements, and honor reduced-motion preferences from the first design pass.</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="standards-stage" aria-hidden="true">
+              <div class="standards-stage__visual"><strong>Structure before style.</strong></div>
+              <div class="standards-stage__visual"><strong>Motion with intent.</strong></div>
+              <div class="standards-stage__visual"><strong>Keep the system legible.</strong></div>
+              <div class="standards-stage__visual"><strong>Access is part of the craft.</strong></div>
+            </div>
           </div>
         </div>
       </section>
@@ -470,7 +390,7 @@
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Meridian Financial</a></li>
               <li><a href="case-study.html">Atlas Journal</a></li>
-              <li><a href="case-study.html">Kestrel</a></li>
+              <li><a href="case-study.html?project=kestrel">Kestrel</a></li>
             </ul>
           </div>
           <div class="footer-col">

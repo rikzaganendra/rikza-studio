@@ -1076,11 +1076,13 @@
 
 .hl-footer {
   max-width: var(--container-wide-padded);
-  margin-inline: auto;
-  padding: 28px 24px 0;
+  margin-left: max(0px, calc(var(--bleed-offset) - 24px));
+  margin-right: auto;
+  padding: 16px 24px 0;
   display: flex;
-  justify-content: flex-end;
-  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
 }
 .hl-footer[hidden] {
   display: none;
@@ -1089,14 +1091,14 @@
   display: flex;
   gap: 12px;
 }
+.hl-paddles .gal-paddle {
+  width: 40px;
+  height: 40px;
+}
 
 .hl-capsule {
-  position: sticky;
-  bottom: 24px;
   width: max-content;
-  margin-inline: auto;
-  margin-top: 16px;
-  z-index: 5;
+  margin: 0;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -1651,7 +1653,7 @@
   border-radius: 32px;
   padding: 14px;
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.1),
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   aspect-ratio: 4 / 3;
   position: relative;
@@ -1817,6 +1819,10 @@
   gap: 18px;
   border: 1px solid var(--border-hairline);
   position: relative;
+}
+.tier-card--featured {
+  border-color: var(--accent-blue);
+  background: var(--bg-canvas);
 }
 .tier-card__badge-wrap {
   display: flex;

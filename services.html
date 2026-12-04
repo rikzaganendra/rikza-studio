@@ -85,24 +85,23 @@
               <p class="nav-flyout__col-title">Selected work</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >Meridian Financial<span
-                      >Editorial interface system for a private wealth
-                      platform</span
+                  <a href="work.html?category=interface"
+                    >Interface work<span
+                      >Product surfaces, prototypes, and shipped systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="case-study.html"
-                    >Atlas Journal<span
-                      >Publishing interface and reading experience</span
+                  <a href="work.html?category=brand"
+                    >Brand work<span
+                      >Identity, editorial direction, and type systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="work.html"
-                    >The work archive<span
-                      >Browse every case study, filter by discipline</span
+                  <a href="work.html?category=engineering"
+                    >Engineering work<span
+                      >Production frontend and performance</span
                     ></a
                   >
                 </li>
@@ -112,17 +111,16 @@
               <p class="nav-flyout__col-title">Featured</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >See a full case study<span
-                      >Design system, motion, frontend engineering
-                      end-to-end</span
+                  <a href="case-study.html?project=kestrel"
+                    >Kestrel case study<span
+                      >Mobile-first operations for a logistics network</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="labs.html"
-                    >Studio Labs<span
-                      >Live UI primitives and technical notes</span
+                  <a href="work.html"
+                    >Browse the work archive<span
+                      >Explore every selected project</span
                     ></a
                   >
                 </li>
@@ -136,21 +134,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=design#capabilities"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
-                    >Brand identity<span
-                      >Editorial direction, wordmarks, type systems</span
+                  <a href="services.html?pillar=systems#capabilities"
+                    >Design systems<span
+                      >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=engineering#capabilities"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -236,14 +234,68 @@
           <span class="page-intro__eyebrow"
             >Capabilities · Pricing · Process</span
           >
-          <h1 class="page-intro__title">
+          <h1 class="page-intro__title" data-reveal="text">
             Transparent scope. Transparent pricing.
           </h1>
-          <p class="page-intro__lede">
+          <p class="page-intro__lede" data-reveal="text">
             Three engagement tiers, laid out the way we would want to read them
             ourselves. Configure a scope below and carry the estimate straight
             into the intake form.
           </p>
+        </div>
+      </section>
+
+      <section
+        class="section section--tight section--flush-top anchor-target"
+        id="capabilities"
+        aria-label="Studio capabilities"
+      >
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">Capabilities</p>
+            <h2 class="section-title" data-reveal="text">
+              Design, systems, and engineering.
+            </h2>
+            <p class="section-lede" data-reveal="text">
+              Explore the parts of the product we can take from first principle
+              to a polished, production-ready surface.
+            </p>
+          </div>
+          <div data-cat-bar data-cat-param="pillar" class="cat-bar">
+            <button type="button" class="cat-bar__arrow" data-cat-prev aria-label="Previous capability">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <div class="cat-pill" data-cat-pill role="tablist" aria-label="Explore capabilities">
+              <span class="cat-pill__thumb" data-cat-thumb aria-hidden="true"></span>
+              <button class="cat-pill__tab is-active" type="button" data-cat-tab data-cat-tab-value="design" role="tab" aria-selected="true" aria-controls="cat-grid-design">Product design</button>
+              <button class="cat-pill__tab" type="button" data-cat-tab data-cat-tab-value="systems" role="tab" aria-selected="false" aria-controls="cat-grid-systems" tabindex="-1">Design systems</button>
+              <button class="cat-pill__tab" type="button" data-cat-tab data-cat-tab-value="engineering" role="tab" aria-selected="false" aria-controls="cat-grid-engineering" tabindex="-1">Frontend engineering</button>
+            </div>
+            <button type="button" class="cat-bar__arrow" data-cat-next aria-label="Next capability">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+          <div data-cat-grid id="cat-grid-design" aria-hidden="false">
+            <article class="capability-card">
+              <span class="capability-card__index">01 · Product design</span>
+              <h3>Interfaces built around real decisions.</h3>
+              <p>Product strategy, interface architecture, prototypes, and a visual language that makes complex work feel clear.</p>
+            </article>
+          </div>
+          <div data-cat-grid id="cat-grid-systems" aria-hidden="true" hidden>
+            <article class="capability-card">
+              <span class="capability-card__index">02 · Design systems</span>
+              <h3>A system your team can keep using.</h3>
+              <p>Tokens, components, documentation, and governance shaped to fit the product and the people building it.</p>
+            </article>
+          </div>
+          <div data-cat-grid id="cat-grid-engineering" aria-hidden="true" hidden>
+            <article class="capability-card">
+              <span class="capability-card__index">03 · Frontend engineering</span>
+              <h3>Production interfaces, not handoff theater.</h3>
+              <p>Accessible, responsive frontend implementation with careful motion, reliable states, and performance built in.</p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -265,7 +317,7 @@
 
           <div class="tiers">
             <!-- Tier 1 — Design Sprint -->
-            <article class="tier-card">
+            <article class="tier-card" data-reveal="card">
               <div class="tier-card__badge-wrap">
                 <p class="tier-card__name">Design Sprint</p>
               </div>
@@ -297,10 +349,7 @@
             </article>
 
             <!-- Tier 2 — Full Studio Build (Featured) -->
-            <article
-              class="tier-card"
-              style="border-color: rgba(0, 113, 227, 0.24)"
-            >
+            <article class="tier-card tier-card--featured" data-reveal="card">
               <div class="tier-card__badge-wrap">
                 <p class="tier-card__name">Full Studio Build</p>
                 <span class="badge">Featured</span>
@@ -333,7 +382,7 @@
             </article>
 
             <!-- Tier 3 — Dedicated Partner -->
-            <article class="tier-card">
+            <article class="tier-card" data-reveal="card">
               <div class="tier-card__badge-wrap">
                 <p class="tier-card__name">Dedicated Partner</p>
               </div>
@@ -759,7 +808,7 @@
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Meridian Financial</a></li>
               <li><a href="case-study.html">Atlas Journal</a></li>
-              <li><a href="case-study.html">Kestrel</a></li>
+              <li><a href="case-study.html?project=kestrel">Kestrel</a></li>
             </ul>
           </div>
           <div class="footer-col">

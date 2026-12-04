@@ -117,6 +117,8 @@ body.nav-locked {
 }
 .container-wide {
   max-width: var(--container-wide-padded);
+  margin-left: max(0px, calc(var(--bleed-offset) - 24px));
+  margin-right: auto;
 }
 .container-narrow {
   max-width: calc(var(--container-narrow) + 48px);

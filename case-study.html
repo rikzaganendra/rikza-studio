@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -85,24 +85,23 @@
               <p class="nav-flyout__col-title">Selected work</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >Meridian Financial<span
-                      >Editorial interface system for a private wealth
-                      platform</span
+                  <a href="work.html?category=interface"
+                    >Interface work<span
+                      >Product surfaces, prototypes, and shipped systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="case-study.html"
-                    >Atlas Journal<span
-                      >Publishing interface and reading experience</span
+                  <a href="work.html?category=brand"
+                    >Brand work<span
+                      >Identity, editorial direction, and type systems</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="work.html"
-                    >The work archive<span
-                      >Browse every case study, filter by discipline</span
+                  <a href="work.html?category=engineering"
+                    >Engineering work<span
+                      >Production frontend and performance</span
                     ></a
                   >
                 </li>
@@ -112,17 +111,16 @@
               <p class="nav-flyout__col-title">Featured</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="case-study.html"
-                    >See a full case study<span
-                      >Design system, motion, frontend engineering
-                      end-to-end</span
+                  <a href="case-study.html?project=kestrel"
+                    >Kestrel case study<span
+                      >Mobile-first operations for a logistics network</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="labs.html"
-                    >Studio Labs<span
-                      >Live UI primitives and technical notes</span
+                  <a href="work.html"
+                    >Browse the work archive<span
+                      >Explore every selected project</span
                     ></a
                   >
                 </li>
@@ -136,21 +134,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=design#capabilities"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
-                    >Brand identity<span
-                      >Editorial direction, wordmarks, type systems</span
+                  <a href="services.html?pillar=systems#capabilities"
+                    >Design systems<span
+                      >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html"
+                  <a href="services.html?pillar=engineering#capabilities"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -263,7 +261,7 @@
       </div>
     </nav>
 
-    <main id="main">
+    <main id="main" data-case-study-page>
       <!-- Hero -->
       <section
         class="section section--tight"
@@ -278,11 +276,12 @@
           <p class="section-eyebrow">Case Study · Meridian Financial · 2025</p>
           <h1
             class="section-title"
+            data-reveal="text"
             style="max-width: 16ch; font-size: clamp(40px, 6.4vw, 80px)"
           >
             A private wealth platform rebuilt from first principles.
           </h1>
-          <p class="section-lede" style="max-width: 62ch; font-size: 21px">
+          <p class="section-lede" data-reveal="text" style="max-width: 62ch; font-size: 21px">
             We replaced a table-heavy dashboard with a reading-first editorial
             surface — then engineered it end-to-end so the type, motion, and
             state architecture survive contact with real accounts.
@@ -413,21 +412,21 @@
                       <span>Portfolio value</span
                       ><span class="device-frame__pulse"></span
                       ><strong
-                        style="font-family: var(--font-mono); font-size: 11px"
+                        style="font-size: 11px"
                         >$4.28M</strong
                       >
                     </div>
                     <div class="device-frame__row">
                       <span>Change · YTD</span
                       ><strong
-                        style="font-family: var(--font-mono); font-size: 11px"
+                        style="font-size: 11px"
                         >+11.4%</strong
                       >
                     </div>
                     <div class="device-frame__row">
                       <span>Next review</span
                       ><strong
-                        style="font-family: var(--font-mono); font-size: 11px"
+                        style="font-size: 11px"
                         >12 May</strong
                       >
                     </div>
@@ -451,8 +450,8 @@
             </p>
           </div>
           <div class="bento">
-            <article class="bento__card bento__card--full">
-              <div class="bento__media">
+            <article class="bento__card bento__card--full" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
                 <div class="media-frame media-frame--21-9">
                   <span class="media-label">Type &amp; tone</span>
                 </div>
@@ -463,7 +462,7 @@
                   A type system that reads as conversation.
                 </h3>
                 <p class="bento__sub">
-                  One display family, one body family, one monospace. Seven size
+                  One display and body family, tuned across roles. Seven size
                   stops. Every combination tested at three breakpoints against
                   the reading measure.
                 </p>
@@ -474,7 +473,7 @@
                 data-detail-trigger
                 data-detail-title="Type system"
                 data-detail-eyebrow="System · 01"
-                data-detail-content="Plus Jakarta Sans display, Plus Jakarta Sans body at 500, JetBrains Mono for data. Seven stops, three breakpoints, one reading measure of 62ch. Scale implemented as CSS custom properties, mirrored to design tokens for handoff."
+                data-detail-content="Plus Jakarta Sans display and body, seven type stops, three breakpoints, and one reading measure of 62ch. The scale is implemented as CSS custom properties and mirrored to design tokens for handoff."
                 aria-expanded="false"
                 aria-label="Open type system detail"
               >
@@ -491,8 +490,8 @@
                 </svg>
               </button>
             </article>
-            <article class="bento__card">
-              <div class="bento__media">
+            <article class="bento__card" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
                 <div class="media-frame media-frame--4-3">
                   <span class="media-label">Motion</span>
                 </div>
@@ -528,8 +527,8 @@
                 </svg>
               </button>
             </article>
-            <article class="bento__card">
-              <div class="bento__media">
+            <article class="bento__card" data-reveal="card">
+              <div class="bento__media" data-reveal-media>
                 <div class="media-frame media-frame--4-3">
                   <span class="media-label">State model</span>
                 </div>
@@ -569,6 +568,117 @@
         </div>
       </section>
 
+      <section
+        class="section section--tight case-kestrel"
+        data-case-kestrel
+        aria-label="Kestrel case study"
+        hidden
+      >
+        <div class="container-wide">
+          <p class="section-eyebrow">Case study · Kestrel · 2025</p>
+          <h1 class="section-title case-kestrel__title" data-reveal="text">
+            Operations that stay clear at the edge of a shift.
+          </h1>
+          <p class="section-lede case-kestrel__lede" data-reveal="text">
+            We shaped a mobile-first operations surface for a distributed
+            logistics team, making route status, handoffs, and exceptions
+            legible with one hand and at a glance.
+          </p>
+          <div class="media-frame media-frame--21-9 case-kestrel__hero">
+            <span class="media-label">Kestrel · Operations surface</span>
+          </div>
+          <div class="case-kestrel__facts">
+            <div>
+              <span>Engagement</span>
+              <strong>Product design · Frontend engineering</strong>
+            </div>
+            <div>
+              <span>Focus</span>
+              <strong>Dispatch · Handoffs · Exceptions</strong>
+            </div>
+            <div>
+              <span>Outcome</span>
+              <strong>A calmer, one-handed shift</strong>
+            </div>
+          </div>
+          <div class="case-kestrel__story">
+            <article>
+              <p class="section-eyebrow">The challenge</p>
+              <h2>Make the next action obvious, even in motion.</h2>
+              <p>
+                Dispatchers were switching between dense status tables and
+                message threads to understand what needed attention. We
+                reorganized the interface around route context, clear ownership,
+                and a small set of explicit operational states.
+              </p>
+            </article>
+            <article>
+              <p class="section-eyebrow">The result</p>
+              <h2>Less scanning. More confident handoffs.</h2>
+              <p>
+                A responsive component system brought route updates, exception
+                handling, and shift handoffs into one continuous workflow.
+                Focused hierarchy and persistent status cues keep the signal
+                visible without adding noise.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section--surface"
+        data-case-study-related
+        aria-label="Related projects"
+      >
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">Selected work</p>
+            <h2 class="section-title">More systems, made tangible.</h2>
+          </div>
+          <div class="case-project-track">
+            <article
+              class="case-project-card case-project-card--lead"
+              data-reveal="card"
+            >
+              <span class="case-project-card__eyebrow">Featured · Kestrel</span>
+              <div>
+                <h3>Built for a moving shift.</h3>
+                <p>
+                  A mobile operations surface with clear route status, fast
+                  handoffs, and practical exception states.
+                </p>
+              </div>
+              <a class="pill-btn pill-btn--outline" href="case-study.html?project=kestrel">Explore Kestrel</a>
+            </article>
+            <article class="case-project-card" data-reveal="card">
+              <span class="case-project-card__eyebrow">Interface · Meridian</span>
+              <div>
+                <h3>A wealth platform that reads like a letter.</h3>
+                <p>Editorial rhythm and a quiet, legible control surface.</p>
+              </div>
+              <a class="pill-btn pill-btn--outline" href="case-study.html">View project</a>
+            </article>
+            <article class="case-project-card" data-reveal="card">
+              <span class="case-project-card__eyebrow">Publishing · Atlas</span>
+              <div>
+                <h3>A reader with weight.</h3>
+                <p>A considered reading experience for long-form ideas.</p>
+              </div>
+              <a class="pill-btn pill-btn--outline" href="work.html?category=interface">View project</a>
+            </article>
+            <article class="case-project-card" data-reveal="card">
+              <span class="case-project-card__eyebrow">Identity · Fieldnotes</span>
+              <div>
+                <h3>A research studio with a point of view.</h3>
+                <p>A complete identity system and editorial direction.</p>
+              </div>
+              <a class="pill-btn pill-btn--outline" href="work.html?category=brand">View project</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <!-- Next project -->
       <section class="next-project" aria-label="Next project">
         <div class="next-project__inner">
@@ -600,7 +710,7 @@
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Meridian Financial</a></li>
               <li><a href="case-study.html">Atlas Journal</a></li>
-              <li><a href="case-study.html">Kestrel</a></li>
+              <li><a href="case-study.html?project=kestrel">Kestrel</a></li>
             </ul>
           </div>
           <div class="footer-col">

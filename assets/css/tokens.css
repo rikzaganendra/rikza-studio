@@ -76,7 +76,7 @@
 
   --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.06);
   --shadow-lift: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.14);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.1);
 
   --z-base: 1;
   --z-raised: 10;

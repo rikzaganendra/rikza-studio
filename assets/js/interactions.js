@@ -852,9 +852,36 @@
     updateScrubText();
   }
 
+  function initCaseStudyRoute() {
+    const page = document.querySelector("[data-case-study-page]");
+    const caseStudy = page?.querySelector("[data-case-kestrel]");
+    if (!page || !caseStudy) return;
+    if (
+      new URLSearchParams(window.location.search).get("project")?.toLowerCase() !==
+      "kestrel"
+    )
+      return;
+
+    Array.from(page.children).forEach((section) => {
+      section.hidden =
+        section !== caseStudy && !section.hasAttribute("data-case-study-related");
+    });
+    const localNav = document.querySelector(".subnav-local");
+    if (localNav) localNav.hidden = true;
+
+    document.title = "Kestrel — Case Study — Studio Rikza";
+    const description = document.querySelector('meta[name="description"]');
+    if (description)
+      description.setAttribute(
+        "content",
+        "Kestrel — a mobile-first operations case study from Studio Rikza, focused on clear routes, handoffs, and exception states.",
+      );
+  }
+
   /* ---------- BOOT ---------- */
   function boot() {
     [
+      initCaseStudyRoute,
       initCoupledCarousel,
       initCategoryPill,
       initDotCapsule,
