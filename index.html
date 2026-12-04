@@ -15,7 +15,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -26,37 +26,39 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="nav-global" data-nav-global>
-      <nav class="nav-inner" aria-label="Global">
+    <nav class="global-nav" data-nav data-nav-global>
+      <div class="nav-inner" data-nav-inner>
         <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
           ><span class="nav-brand__mark" aria-hidden="true">R</span
           ><span>Studio Rikza</span></a
         >
         <ul class="nav-links" role="list">
           <li>
-            <a
+            <button
               class="nav-link"
-              href="work.html"
-              data-nav-flyout-trigger
-              aria-controls="flyout-work"
+              type="button"
+              data-nav-trigger="work"
+              aria-controls="nav-flyout"
               aria-expanded="false"
               aria-haspopup="true"
-              >Work<span class="nav-link__chev" aria-hidden="true"></span
-            ></a>
+            >
+              Work<span class="nav-link__chev" aria-hidden="true"></span>
+            </button>
           </li>
           <li>
-            <a
+            <button
               class="nav-link"
-              href="services.html"
-              data-nav-flyout-trigger
-              aria-controls="flyout-capabilities"
+              type="button"
+              data-nav-trigger="capabilities"
+              aria-controls="nav-flyout"
               aria-expanded="false"
               aria-haspopup="true"
-              >Capabilities<span
+            >
+              Capabilities<span
                 class="nav-link__chev"
                 aria-hidden="true"
-              ></span
-            ></a>
+              ></span>
+            </button>
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
@@ -76,131 +78,116 @@
             ><span></span><span></span
           ></span>
         </button>
-      </nav>
-    </header>
-
-    <div
-      class="nav-flyout"
-      id="flyout-work"
-      data-nav-flyout
-      data-open="false"
-      aria-hidden="true"
-    >
-      <div class="nav-flyout__inner">
-        <div>
-          <p class="nav-flyout__col-title">Selected Work</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="case-study.html"
-                >Meridian Financial<span
-                  >Editorial interface system for a private wealth
-                  platform</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="case-study.html"
-                >Atlas Journal<span
-                  >Publishing interface and reading experience</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="work.html"
-                >The Work Archive<span
-                  >Browse every case study, filter by discipline</span
-                ></a
-              >
-            </li>
-          </ul>
+      </div>
+      <div class="nav-flyout" id="nav-flyout" data-nav-flyout data-open="false">
+        <div class="nav-flyout__panel" data-nav-panel="work" hidden>
+          <div class="nav-flyout__inner">
+            <div>
+              <p class="nav-flyout__col-title">Selected work</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="case-study.html"
+                    >Meridian Financial<span
+                      >Editorial interface system for a private wealth
+                      platform</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="case-study.html"
+                    >Atlas Journal<span
+                      >Publishing interface and reading experience</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="work.html"
+                    >The work archive<span
+                      >Browse every case study, filter by discipline</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-flyout__col-title">Featured</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="case-study.html"
+                    >See a full case study<span
+                      >Design system, motion, frontend engineering
+                      end-to-end</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="labs.html"
+                    >Studio Labs<span
+                      >Live UI primitives and technical notes</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div>
-          <p class="nav-flyout__col-title">Featured</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="case-study.html"
-                >See a full case study<span
-                  >Design system, motion, frontend engineering end-to-end</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="labs.html"
-                >Studio Labs<span
-                  >Live UI primitives and technical notes</span
-                ></a
-              >
-            </li>
-          </ul>
+        <div class="nav-flyout__panel" data-nav-panel="capabilities" hidden>
+          <div class="nav-flyout__inner">
+            <div>
+              <p class="nav-flyout__col-title">Capabilities</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="services.html"
+                    >Product design<span
+                      >Interface systems, design language, prototypes</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html"
+                    >Brand identity<span
+                      >Editorial direction, wordmarks, type systems</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html"
+                    >Frontend engineering<span
+                      >Production interfaces, motion, performance</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-flyout__col-title">How we work</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="services.html#pricing"
+                    >Pricing &amp; scope<span
+                      >Three engagement tiers, transparent</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html#configurator"
+                    >Configure your scope<span
+                      >Interactive investment estimator</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="contact.html"
+                    >Start a project<span>Tell us about your product</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div
-      class="nav-flyout"
-      id="flyout-capabilities"
-      data-nav-flyout
-      data-open="false"
-      aria-hidden="true"
-    >
-      <div class="nav-flyout__inner">
-        <div>
-          <p class="nav-flyout__col-title">Capabilities</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="services.html"
-                >Product Design<span
-                  >Interface systems, design language, prototypes</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="services.html"
-                >Brand Identity<span
-                  >Editorial direction, wordmarks, type systems</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="services.html"
-                >Frontend Engineering<span
-                  >Production interfaces, motion, performance</span
-                ></a
-              >
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p class="nav-flyout__col-title">How we work</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="services.html#process"
-                >Process<span>From concept to shipped product</span></a
-              >
-            </li>
-            <li>
-              <a href="services.html#pricing"
-                >Scope &amp; Investment<span
-                  >Transparent engagement tiers</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="contact.html"
-                >Start a Project<span>Tell us about your product</span></a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div
-      class="nav-scrim"
-      data-nav-scrim
-      data-open="false"
-      aria-hidden="true"
-    ></div>
+    </nav>
+    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <div
       class="nav-curtain"
@@ -300,17 +287,6 @@
             <path d="M8 12h8M12 8v8" /></svg
           ><span>Brand</span></a
         >
-        <a class="chapter-item" href="#chapter-engineering"
-          ><svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.5"
-            aria-hidden="true"
-          >
-            <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" /></svg
-          ><span>Engineering</span></a
-        >
         <a class="chapter-item" href="labs.html"
           ><svg
             viewBox="0 0 24 24"
@@ -346,12 +322,11 @@
     </aside>
 
     <main id="main">
-      <!-- ============ Hero Curtain ============ -->
       <section class="hero-curtain" aria-label="Studio Rikza introduction">
         <div class="hero-curtain__inner">
           <div>
             <span class="hero-curtain__eyebrow"
-              >Independent Studio · Est. 2019</span
+              >Independent studio · Est. 2019</span
             >
             <h1 class="hero-curtain__title">
               Interfaces that feel <em>inevitable.</em>
@@ -381,7 +356,6 @@
         </div>
       </section>
 
-      <!-- ============ Entertainment Coupled Carousel ============ -->
       <section
         class="ent section"
         data-carousel
@@ -391,17 +365,17 @@
           <article class="ent-slide" data-carousel-slide aria-hidden="false">
             <div class="ent-slide__bg" aria-hidden="true"></div>
             <div class="ent-slide__content">
-              <span class="ent-slide__badge">Featured · Case Study</span>
+              <span class="ent-slide__badge">Featured · Case study</span>
               <h2 class="ent-slide__title">
                 Meridian Financial — a private wealth platform, rebuilt from
                 first principles.
               </h2>
               <div class="ent-slide__actions">
                 <a class="pill-btn pill-btn--solid" href="case-study.html"
-                  >Explore Case</a
+                  >Explore case</a
                 >
                 <a class="pill-btn pill-btn--frosted" href="case-study.html"
-                  >Live Preview</a
+                  >Live preview</a
                 >
               </div>
             </div>
@@ -427,17 +401,17 @@
               aria-hidden="true"
             ></div>
             <div class="ent-slide__content">
-              <span class="ent-slide__badge">Featured · Case Study</span>
+              <span class="ent-slide__badge">Featured · Case study</span>
               <h2 class="ent-slide__title">
                 Atlas Journal — a publishing interface built for reading,
                 quietly.
               </h2>
               <div class="ent-slide__actions">
                 <a class="pill-btn pill-btn--solid" href="case-study.html"
-                  >Explore Case</a
+                  >Explore case</a
                 >
                 <a class="pill-btn pill-btn--frosted" href="case-study.html"
-                  >Live Preview</a
+                  >Live preview</a
                 >
               </div>
             </div>
@@ -463,17 +437,17 @@
               aria-hidden="true"
             ></div>
             <div class="ent-slide__content">
-              <span class="ent-slide__badge">Featured · Case Study</span>
+              <span class="ent-slide__badge">Featured · Case study</span>
               <h2 class="ent-slide__title">
                 Kestrel — a mobile-first operations surface for a logistics
                 network.
               </h2>
               <div class="ent-slide__actions">
                 <a class="pill-btn pill-btn--solid" href="case-study.html"
-                  >Explore Case</a
+                  >Explore case</a
                 >
                 <a class="pill-btn pill-btn--frosted" href="case-study.html"
-                  >Live Preview</a
+                  >Live preview</a
                 >
               </div>
             </div>
@@ -498,7 +472,7 @@
             </div>
             <span class="ent-thumb__title">Meridian Financial</span>
             <span class="ent-thumb__sub"
-              >Interface · Design System · Frontend</span
+              >Interface · Design system · Frontend</span
             >
           </button>
           <button
@@ -513,7 +487,7 @@
               <span class="media-label">Atlas</span>
             </div>
             <span class="ent-thumb__title">Atlas Journal</span>
-            <span class="ent-thumb__sub">Publishing · Reading Experience</span>
+            <span class="ent-thumb__sub">Publishing · Reading experience</span>
           </button>
           <button
             type="button"
@@ -559,7 +533,6 @@
         </div>
       </section>
 
-      <!-- ============ Highlights Gallery + Sticky Progress ============ -->
       <section
         id="chapter-interface"
         class="hl anchor-target"
@@ -567,7 +540,7 @@
         aria-label="Interface highlights gallery"
       >
         <div class="container-wide" style="margin-bottom: 32px">
-          <p class="section-eyebrow">Chapter 01 — Interface</p>
+          <p class="section-eyebrow">Chapter 01 · Interface</p>
           <h2 class="section-title">
             A studio practice, captured frame by frame.
           </h2>
@@ -725,7 +698,6 @@
         </div>
       </section>
 
-      <!-- ============ Exclusive Accordion ============ -->
       <section
         id="chapter-systems"
         class="section section--surface anchor-target"
@@ -882,7 +854,7 @@
               >
                 <div class="xacc__panel-inner">
                   <div class="xacc__panel-copy">
-                    Keyboard navigation, `prefers-reduced-motion`, correct ARIA,
+                    Keyboard navigation, prefers-reduced-motion, correct ARIA,
                     focus management, contrast, and reduced-motion fallbacks are
                     scoped into the design — not bolted on at QA. If an
                     interaction cannot survive a screen reader or a keyboard, we
@@ -900,7 +872,6 @@
         </div>
       </section>
 
-      <!-- ============ Vision Pro Scrollytelling ============ -->
       <section
         id="chapter-motion"
         class="scrolly anchor-target"
@@ -973,7 +944,6 @@
         </div>
       </section>
 
-      <!-- ============ Closing CTA ============ -->
       <section class="cta-close" aria-label="Start a project">
         <div class="cta-close__inner">
           <p class="cta-close__eyebrow">Start a project · Q1 2026 openings</p>
@@ -1024,8 +994,8 @@
             <ul role="list">
               <li><a href="about.html">About</a></li>
               <li><a href="services.html">Capabilities</a></li>
+              <li><a href="services.html#pricing">Pricing</a></li>
               <li><a href="careers.html">Careers</a></li>
-              <li><a href="labs.html">Labs</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -1043,8 +1013,8 @@
           </div>
         </div>
         <div class="footer-meta">
-          <span>© 2026 Studio Rikza. All rights reserved.</span>
-          <span>Design &amp; code in-house.</span>
+          <span>© 2026 Studio Rikza. All rights reserved.</span
+          ><span>Design &amp; code in-house.</span>
         </div>
       </div>
     </footer>

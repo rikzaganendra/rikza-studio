@@ -1,7 +1,7 @@
 /* ============================================================
-   STUDIO RIKZA — forms.js
-   Contact intake validation: progressive, accessible,
-   debounced, zero dependency, reduced-motion aware.
+   STUDIO RIKZA — forms.js (refactored)
+   - Auto-populates intake from URL params (tier, total)
+   - Existing validation preserved
    ============================================================ */
 
 (function () {
@@ -47,22 +47,16 @@
     if (!field || !field.id) return null;
     return document.getElementById(field.id + "-error");
   }
-
   function setError(field, message) {
     const errEl = getErrorEl(field);
-    if (errEl) {
-      errEl.textContent = message || "";
-    }
-    if (field) {
-      field.setAttribute("aria-invalid", message ? "true" : "false");
-    }
+    if (errEl) errEl.textContent = message || "";
+    if (field) field.setAttribute("aria-invalid", message ? "true" : "false");
   }
 
   function hasRequiredRadio(root, name) {
-    const group = root.querySelectorAll('input[name="' + name + '"]');
-    return Array.from(group).some(function (r) {
-      return r.checked;
-    });
+    return Array.from(root.querySelectorAll('input[name="' + name + '"]')).some(
+      (r) => r.checked,
+    );
   }
 
   function buildSummary(form) {
@@ -77,21 +71,21 @@
     return parts;
   }
 
-  function updateSummary(form) {
+  function updateSummary(form, extra) {
     const summaryEl = document.getElementById("intakeSummary");
     if (!summaryEl) return;
     const parts = buildSummary(form);
-    summaryEl.textContent =
+    const base =
       parts.length > 0
         ? parts.join(" · ")
         : "Complete the fields above to send your brief.";
+    summaryEl.textContent = extra ? extra + " · " + base : base;
   }
 
   function validateField(field) {
     if (!field) return true;
     const name = field.name;
     const value = (field.value || "").trim();
-
     if (name === "name") {
       if (!value) {
         setError(field, "Please enter your name.");
@@ -100,7 +94,6 @@
       setError(field, "");
       return true;
     }
-
     if (name === "email") {
       if (!value) {
         setError(field, "Please enter your email.");
@@ -113,7 +106,6 @@
       setError(field, "");
       return true;
     }
-
     if (name === "brief") {
       if (!value) {
         setError(field, "");
@@ -126,22 +118,18 @@
       setError(field, "");
       return true;
     }
-
     return true;
   }
 
   function validateForm(form) {
     let valid = true;
-
-    ["service", "timeline", "investment"].forEach(function (name) {
+    ["service", "timeline", "investment"].forEach((name) => {
       if (!hasRequiredRadio(form, name)) valid = false;
     });
-
-    ["name", "email", "brief"].forEach(function (n) {
+    ["name", "email", "brief"].forEach((n) => {
       const field = form.querySelector('[name="' + n + '"]');
       if (!validateField(field)) valid = false;
     });
-
     return valid;
   }
 
@@ -160,30 +148,14 @@
         " — we will reply in two business days.";
     }
   }
-
   function hideSuccess() {
     const successEl = document.getElementById("intakeSuccess");
     if (successEl) successEl.style.display = "none";
   }
 
-  function resetForm(form, fields) {
-    form.reset();
-    fields.forEach(function (f) {
-      f.setAttribute("aria-invalid", "false");
-      const errEl = getErrorEl(f);
-      if (errEl) errEl.textContent = "";
-    });
-    form.querySelectorAll('input[type="radio"]').forEach(function (r) {
-      r.removeAttribute("aria-invalid");
-    });
-    updateSummary(form);
-  }
-
   function focusFirstInvalid(form) {
     const firstInvalidRadio = ["service", "timeline", "investment"].find(
-      function (n) {
-        return !hasRequiredRadio(form, n);
-      },
+      (n) => !hasRequiredRadio(form, n),
     );
     if (firstInvalidRadio) {
       const radio = form.querySelector(
@@ -200,68 +172,95 @@
     if (firstInvalidField) firstInvalidField.focus();
   }
 
+  /* ---------- URL param auto-population ---------- */
+  function populateFromURL(form) {
+    const params = new URLSearchParams(window.location.search);
+    const tier = params.get("tier");
+    const total = params.get("total");
+    if (!tier && !total) return;
+
+    let extra = "";
+    if (tier) {
+      const tierMap = { sprint: "interface", full: "full", partner: "full" };
+      const mapped = tierMap[tier] || tier;
+      const radio = form.querySelector(
+        'input[name="service"][value="' + mapped + '"]',
+      );
+      if (radio) radio.checked = true;
+      const display =
+        {
+          sprint: "Design Sprint",
+          full: "Full Studio Build",
+          partner: "Dedicated Partner",
+        }[tier] || tier;
+      extra = "From services · " + display;
+    }
+    if (total) {
+      extra = extra ? extra + " · ~" + total : "Estimated ~" + total;
+    }
+
+    /* Update summary with the pre-filled context */
+    updateSummary(form, extra);
+
+    /* Also update visible summary text in the footer of the form */
+    if (!document.getElementById("intakeSummary")) return;
+  }
+
   function initIntakeForm() {
     const form = document.getElementById("intakeForm");
     if (!form) return;
 
     const fields = ["name", "email", "brief"]
-      .map(function (n) {
-        return form.querySelector('[name="' + n + '"]');
-      })
+      .map((n) => form.querySelector('[name="' + n + '"]'))
       .filter(Boolean);
-
-    const debouncedValidate = debounce(function (field) {
+    const debouncedValidate = debounce((field) => {
       validateField(field);
     }, DEBOUNCE_MS);
 
-    fields.forEach(function (field) {
-      field.addEventListener("input", function () {
+    fields.forEach((field) => {
+      field.addEventListener("input", () => {
         debouncedValidate(field);
         updateSummary(form);
         hideSuccess();
       });
-      field.addEventListener("blur", function () {
+      field.addEventListener("blur", () => {
         validateField(field);
       });
     });
 
-    form.querySelectorAll('input[type="radio"]').forEach(function (radio) {
-      radio.addEventListener("change", function () {
+    form.querySelectorAll('input[type="radio"]').forEach((radio) => {
+      radio.addEventListener("change", () => {
         updateSummary(form);
         hideSuccess();
       });
     });
 
-    /* Initial summary */
-    updateSummary(form);
+    /* Auto-populate from services configurator URL params */
+    populateFromURL(form);
 
-    form.addEventListener("submit", function (e) {
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       const valid = validateForm(form);
-
       if (!valid) {
         hideSuccess();
         focusFirstInvalid(form);
         return;
       }
-
-      /* Static site — record locally and confirm */
       showSuccess(form);
-      resetForm(form, fields);
+      form.reset();
+      fields.forEach((f) => {
+        f.setAttribute("aria-invalid", "false");
+        const errEl = getErrorEl(f);
+        if (errEl) errEl.textContent = "";
+      });
+      form
+        .querySelectorAll('input[type="radio"]')
+        .forEach((r) => r.removeAttribute("aria-invalid"));
+      updateSummary(form);
     });
   }
 
-  function boot() {
-    try {
-      initIntakeForm();
-    } catch (e) {
-      console.warn("[forms] intake init", e);
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", initIntakeForm);
+  else initIntakeForm();
 })();

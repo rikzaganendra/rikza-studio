@@ -1,121 +1,224 @@
 /* ============================================================
-   STUDIO RIKZA — navigation.js
-   Global nav · flyout hover-intent curtain · mobile two-bar
-   morph toggle + curtain · chapter strip scroll arrow.
-   Vanilla ES6+, no dependencies.
+   STUDIO RIKZA — navigation.js (refactored)
+   - Shared single flyout container with two panels
+   - 150ms hover-intent for initial open
+   - 0ms instant swap when already open
+   - 180ms close delay when leaving triggers + flyout
+   - Full-page backdrop blur
+   - Auto-close on scroll (>24px)
+   - Escape closes
    ============================================================ */
 
 (function () {
   "use strict";
 
-  const navGlobal = document.querySelector("[data-nav-global]");
-  if (!navGlobal) return;
+  const nav = document.querySelector("[data-nav]");
+  if (!nav) return;
 
-  const flyoutTriggers = Array.from(
-    document.querySelectorAll("[data-nav-flyout-trigger]"),
-  );
-  const flyouts = Array.from(document.querySelectorAll("[data-nav-flyout]"));
-  const scrim = document.querySelector("[data-nav-scrim]");
-  const navToggle = document.querySelector("[data-nav-toggle]");
-  const navCurtain = document.querySelector("[data-nav-curtain]");
+  const navInner = nav.querySelector("[data-nav-inner]");
+  const flyout = document.querySelector("[data-nav-flyout]");
+  const panels = flyout
+    ? Array.from(flyout.querySelectorAll("[data-nav-panel]"))
+    : [];
+  const backdrop = document.querySelector("[data-nav-backdrop]");
+  const triggers = Array.from(nav.querySelectorAll("[data-nav-trigger]"));
 
-  const HOVER_INTENT_MS = 160;
-  const FLYOUT_LEAVE_MS = 180;
-  const DESKTOP_MQ = window.matchMedia("(min-width: 900px)");
+  const HOVER_INTENT_MS = 150;
+  const CLOSE_DELAY_MS = 180;
+  const SCROLL_CLOSE_PX = 24;
+  const MOBILE_MQ = window.matchMedia("(min-width: 900px)");
 
-  let hoverTimer = null;
-  let currentFlyout = null;
+  let openTimer = null;
+  let closeTimer = null;
+  let overBar = false;
+  let overFlyout = false;
+  const state = {
+    open: false,
+    panel: null,
+    scrollYAtOpen: 0,
+  };
 
-  /* ---------- Flyout control ---------- */
-  function openFlyout(id) {
-    if (currentFlyout === id) return;
-    closeAllFlyouts(true);
-
-    const target = document.getElementById(id);
-    if (!target) return;
-
-    target.setAttribute("data-open", "true");
-    target.removeAttribute("aria-hidden");
-
-    const trigger = flyoutTriggers.find(
-      (t) => t.getAttribute("aria-controls") === id,
-    );
-    if (trigger) trigger.setAttribute("aria-expanded", "true");
-
-    if (scrim) scrim.setAttribute("data-open", "true");
-
-    currentFlyout = id;
+  /* ---------- Panel control ---------- */
+  function showPanel(panelId) {
+    panels.forEach(function (p) {
+      p.hidden = p.getAttribute("data-nav-panel") !== panelId;
+    });
   }
 
-  function closeAllFlyouts(immediate) {
-    flyouts.forEach((f) => {
-      f.setAttribute("data-open", "false");
-      f.setAttribute("aria-hidden", "true");
+  function measureActivePanel() {
+    const active = panels.find(function (p) {
+      return !p.hidden;
     });
-    flyoutTriggers.forEach((t) => t.setAttribute("aria-expanded", "false"));
-    if (scrim) scrim.setAttribute("data-open", "false");
-    currentFlyout = null;
-    if (immediate && hoverTimer) {
-      clearTimeout(hoverTimer);
-      hoverTimer = null;
+    return active ? active.offsetHeight : 0;
+  }
+
+  function setFlyoutHeight() {
+    if (!flyout) return;
+    flyout.style.height = measureActivePanel() + "px";
+  }
+
+  function openPanel(panelId) {
+    if (!flyout) return;
+    clearTimeout(closeTimer);
+    clearTimeout(openTimer);
+
+    const wasOpen = state.open;
+
+    if (!wasOpen) {
+      showPanel(panelId);
+      flyout.style.height = "0px";
+      flyout.setAttribute("data-open", "true");
+      /* Force reflow so the height transition runs from 0 */
+      void flyout.offsetHeight;
+      setFlyoutHeight();
+      if (backdrop) backdrop.classList.add("is-visible");
+      state.open = true;
+      state.panel = panelId;
+      state.scrollYAtOpen = window.scrollY;
+    } else if (state.panel !== panelId) {
+      /* Instant swap — hide old, show new, animate height only */
+      showPanel(panelId);
+      setFlyoutHeight();
+      state.panel = panelId;
     }
+
+    triggers.forEach(function (t) {
+      const id = t.getAttribute("data-nav-trigger");
+      t.setAttribute("aria-expanded", id === state.panel ? "true" : "false");
+    });
   }
 
-  /* ---------- Flyout triggers ---------- */
-  flyoutTriggers.forEach((trigger) => {
-    const id = trigger.getAttribute("aria-controls");
-    if (!id) return;
-
-    trigger.addEventListener("pointerenter", () => {
-      if (!DESKTOP_MQ.matches) return;
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => openFlyout(id), HOVER_INTENT_MS);
+  function closeFlyout() {
+    if (!flyout) return;
+    clearTimeout(openTimer);
+    clearTimeout(closeTimer);
+    if (!state.open) return;
+    flyout.style.height = "0px";
+    flyout.setAttribute("data-open", "false");
+    if (backdrop) backdrop.classList.remove("is-visible");
+    state.open = false;
+    state.panel = null;
+    triggers.forEach(function (t) {
+      t.setAttribute("aria-expanded", "false");
     });
+  }
 
-    trigger.addEventListener("pointerleave", () => {
-      clearTimeout(hoverTimer);
-    });
+  function scheduleClose() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      if (!overBar && !overFlyout) closeFlyout();
+    }, CLOSE_DELAY_MS);
+  }
 
-    trigger.addEventListener("click", (event) => {
-      event.preventDefault();
-      if (!DESKTOP_MQ.matches) {
-        window.location.href = trigger.getAttribute("href") || "";
-        return;
+  /* ---------- Trigger listeners ---------- */
+  triggers.forEach(function (trigger) {
+    const panelId = trigger.getAttribute("data-nav-trigger");
+
+    trigger.addEventListener("pointerenter", function () {
+      if (!MOBILE_MQ.matches) return;
+      clearTimeout(closeTimer);
+      if (state.open) {
+        /* Instant swap when already open */
+        openPanel(panelId);
+      } else {
+        /* Respect hover intent */
+        clearTimeout(openTimer);
+        openTimer = setTimeout(function () {
+          openPanel(panelId);
+        }, HOVER_INTENT_MS);
       }
-      if (currentFlyout === id) closeAllFlyouts();
-      else openFlyout(id);
     });
 
-    trigger.addEventListener("focus", () => {
-      if (!DESKTOP_MQ.matches) return;
-      openFlyout(id);
+    trigger.addEventListener("focus", function () {
+      if (!MOBILE_MQ.matches) return;
+      openPanel(panelId);
+    });
+
+    trigger.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (!MOBILE_MQ.matches) return;
+      if (state.open && state.panel === panelId) closeFlyout();
+      else openPanel(panelId);
     });
   });
 
-  /* ---------- Keep flyout open while pointer inside it ---------- */
-  flyouts.forEach((flyout) => {
-    flyout.addEventListener("pointerenter", () => {
-      clearTimeout(hoverTimer);
+  /* ---------- Bar / flyout hover tracking ---------- */
+  if (navInner) {
+    navInner.addEventListener("pointerenter", function () {
+      overBar = true;
+      clearTimeout(closeTimer);
     });
-    flyout.addEventListener("pointerleave", () => {
-      hoverTimer = setTimeout(() => closeAllFlyouts(), FLYOUT_LEAVE_MS);
+    navInner.addEventListener("pointerleave", function () {
+      overBar = false;
+      if (state.open) scheduleClose();
     });
-  });
-
-  if (scrim) {
-    scrim.addEventListener("click", () => closeAllFlyouts());
+  }
+  if (flyout) {
+    flyout.addEventListener("pointerenter", function () {
+      overFlyout = true;
+      clearTimeout(closeTimer);
+    });
+    flyout.addEventListener("pointerleave", function () {
+      overFlyout = false;
+      if (state.open) scheduleClose();
+    });
   }
 
-  /* ---------- Global Escape ---------- */
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    if (currentFlyout) closeAllFlyouts();
+  /* ---------- Backdrop click closes ---------- */
+  if (backdrop) {
+    backdrop.addEventListener("click", closeFlyout);
+  }
+
+  /* ---------- Escape closes ---------- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    if (state.open) closeFlyout();
     if (navCurtain && navCurtain.getAttribute("data-open") === "true") {
       closeCurtain();
     }
   });
 
+  /* ---------- Auto-close on scroll (>24px delta) ---------- */
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!state.open) return;
+      if (Math.abs(window.scrollY - state.scrollYAtOpen) > SCROLL_CLOSE_PX) {
+        closeFlyout();
+      }
+    },
+    { passive: true },
+  );
+
+  /* ---------- Resize re-measure ---------- */
+  window.addEventListener(
+    "resize",
+    function () {
+      if (state.open) setFlyoutHeight();
+    },
+    { passive: true },
+  );
+
+  /* ---------- Scrolled state on nav ---------- */
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        if (window.scrollY > 8) nav.setAttribute("data-scrolled", "true");
+        else nav.removeAttribute("data-scrolled");
+        ticking = false;
+      });
+    },
+    { passive: true },
+  );
+
   /* ---------- Mobile curtain ---------- */
+  const navToggle = nav.querySelector("[data-nav-toggle]");
+  const navCurtain = document.querySelector("[data-nav-curtain]");
+
   function openCurtain() {
     if (!navCurtain || !navToggle) return;
     navCurtain.setAttribute("data-open", "true");
@@ -124,7 +227,6 @@
     navToggle.setAttribute("aria-label", "Close navigation menu");
     document.body.classList.add("nav-locked");
   }
-
   function closeCurtain() {
     if (!navCurtain || !navToggle) return;
     navCurtain.setAttribute("data-open", "false");
@@ -133,23 +235,21 @@
     navToggle.setAttribute("aria-label", "Open navigation menu");
     document.body.classList.remove("nav-locked");
   }
-
   if (navToggle) {
-    navToggle.addEventListener("click", () => {
+    navToggle.addEventListener("click", function () {
       const isOpen = navToggle.getAttribute("aria-expanded") === "true";
       if (isOpen) closeCurtain();
       else openCurtain();
     });
   }
-
   if (navCurtain) {
-    navCurtain.querySelectorAll("a").forEach((link) => {
+    navCurtain.querySelectorAll("a").forEach(function (link) {
       link.addEventListener("click", closeCurtain);
     });
   }
-
-  DESKTOP_MQ.addEventListener("change", (event) => {
+  MOBILE_MQ.addEventListener("change", function (event) {
     if (event.matches) closeCurtain();
+    else closeFlyout();
   });
 
   /* ---------- Chapter strip ---------- */
@@ -169,9 +269,8 @@
       if (atEnd) track.classList.add("at-end");
       else track.classList.remove("at-end");
     }
-
     if (arrow && track) {
-      arrow.addEventListener("click", () => {
+      arrow.addEventListener("click", function () {
         track.scrollBy({ left: STEP, behavior: "smooth" });
       });
       track.addEventListener("scroll", updateArrow, { passive: true });
@@ -179,18 +278,4 @@
       updateArrow();
     }
   }
-
-  /* ---------- Scrolled state ---------- */
-  let ticking = false;
-  const onScroll = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      if (window.scrollY > 8) navGlobal.setAttribute("data-scrolled", "true");
-      else navGlobal.removeAttribute("data-scrolled");
-      ticking = false;
-    });
-  };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
 })();

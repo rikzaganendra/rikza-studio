@@ -8,13 +8,13 @@
     />
     <meta
       name="description"
-      content="Studio Rikza capabilities — product design, brand identity, frontend engineering. Scope, process, and engagement tiers."
+      content="Studio Rikza capabilities — pricing, scope configurator, and process. Transparent engagement tiers."
     />
-    <title>Capabilities — Studio Rikza</title>
+    <title>Capabilities &amp; Pricing — Studio Rikza</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -25,37 +25,39 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="nav-global" data-nav-global>
-      <nav class="nav-inner" aria-label="Global">
+    <nav class="global-nav" data-nav data-nav-global>
+      <div class="nav-inner" data-nav-inner>
         <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
           ><span class="nav-brand__mark" aria-hidden="true">R</span
           ><span>Studio Rikza</span></a
         >
         <ul class="nav-links" role="list">
           <li>
-            <a
+            <button
               class="nav-link"
-              href="work.html"
-              data-nav-flyout-trigger
-              aria-controls="flyout-work"
+              type="button"
+              data-nav-trigger="work"
+              aria-controls="nav-flyout"
               aria-expanded="false"
               aria-haspopup="true"
-              >Work<span class="nav-link__chev" aria-hidden="true"></span
-            ></a>
+            >
+              Work<span class="nav-link__chev" aria-hidden="true"></span>
+            </button>
           </li>
           <li>
-            <a
+            <button
               class="nav-link"
-              href="services.html"
-              data-nav-flyout-trigger
-              aria-controls="flyout-capabilities"
+              type="button"
+              data-nav-trigger="capabilities"
+              aria-controls="nav-flyout"
               aria-expanded="false"
               aria-haspopup="true"
-              >Capabilities<span
+            >
+              Capabilities<span
                 class="nav-link__chev"
                 aria-hidden="true"
-              ></span
-            ></a>
+              ></span>
+            </button>
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
@@ -75,131 +77,116 @@
             ><span></span><span></span
           ></span>
         </button>
-      </nav>
-    </header>
-
-    <div
-      class="nav-flyout"
-      id="flyout-work"
-      data-nav-flyout
-      data-open="false"
-      aria-hidden="true"
-    >
-      <div class="nav-flyout__inner">
-        <div>
-          <p class="nav-flyout__col-title">Selected Work</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="case-study.html"
-                >Meridian Financial<span
-                  >Editorial interface system for a private wealth
-                  platform</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="case-study.html"
-                >Atlas Journal<span
-                  >Publishing interface and reading experience</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="work.html"
-                >The Work Archive<span
-                  >Browse every case study, filter by discipline</span
-                ></a
-              >
-            </li>
-          </ul>
+      </div>
+      <div class="nav-flyout" id="nav-flyout" data-nav-flyout data-open="false">
+        <div class="nav-flyout__panel" data-nav-panel="work" hidden>
+          <div class="nav-flyout__inner">
+            <div>
+              <p class="nav-flyout__col-title">Selected work</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="case-study.html"
+                    >Meridian Financial<span
+                      >Editorial interface system for a private wealth
+                      platform</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="case-study.html"
+                    >Atlas Journal<span
+                      >Publishing interface and reading experience</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="work.html"
+                    >The work archive<span
+                      >Browse every case study, filter by discipline</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-flyout__col-title">Featured</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="case-study.html"
+                    >See a full case study<span
+                      >Design system, motion, frontend engineering
+                      end-to-end</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="labs.html"
+                    >Studio Labs<span
+                      >Live UI primitives and technical notes</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div>
-          <p class="nav-flyout__col-title">Featured</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="case-study.html"
-                >See a full case study<span
-                  >Design system, motion, frontend engineering end-to-end</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="labs.html"
-                >Studio Labs<span
-                  >Live UI primitives and technical notes</span
-                ></a
-              >
-            </li>
-          </ul>
+        <div class="nav-flyout__panel" data-nav-panel="capabilities" hidden>
+          <div class="nav-flyout__inner">
+            <div>
+              <p class="nav-flyout__col-title">Capabilities</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="services.html"
+                    >Product design<span
+                      >Interface systems, design language, prototypes</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html"
+                    >Brand identity<span
+                      >Editorial direction, wordmarks, type systems</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html"
+                    >Frontend engineering<span
+                      >Production interfaces, motion, performance</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-flyout__col-title">How we work</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="services.html#pricing"
+                    >Pricing &amp; scope<span
+                      >Three engagement tiers, transparent</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html#configurator"
+                    >Configure your scope<span
+                      >Interactive investment estimator</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="contact.html"
+                    >Start a project<span>Tell us about your product</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div
-      class="nav-flyout"
-      id="flyout-capabilities"
-      data-nav-flyout
-      data-open="false"
-      aria-hidden="true"
-    >
-      <div class="nav-flyout__inner">
-        <div>
-          <p class="nav-flyout__col-title">Capabilities</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="services.html"
-                >Product Design<span
-                  >Interface systems, design language, prototypes</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="services.html"
-                >Brand Identity<span
-                  >Editorial direction, wordmarks, type systems</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="services.html"
-                >Frontend Engineering<span
-                  >Production interfaces, motion, performance</span
-                ></a
-              >
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p class="nav-flyout__col-title">How we work</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="services.html#process"
-                >Process<span>From concept to shipped product</span></a
-              >
-            </li>
-            <li>
-              <a href="services.html#pricing"
-                >Scope &amp; Investment<span
-                  >Transparent engagement tiers</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="contact.html"
-                >Start a Project<span>Tell us about your product</span></a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div
-      class="nav-scrim"
-      data-nav-scrim
-      data-open="false"
-      aria-hidden="true"
-    ></div>
+    </nav>
+    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <div
       class="nav-curtain"
@@ -246,233 +233,394 @@
     <main id="main">
       <section class="page-intro">
         <div class="page-intro__inner">
-          <span class="page-intro__eyebrow">Capabilities &amp; Process</span>
-          <h1 class="page-intro__title">Three practices, one conversation.</h1>
+          <span class="page-intro__eyebrow"
+            >Capabilities · Pricing · Process</span
+          >
+          <h1 class="page-intro__title">
+            Transparent scope. Transparent pricing.
+          </h1>
           <p class="page-intro__lede">
-            Interface design, brand identity, and frontend engineering —
-            delivered by the same people who design the work. Below: what we do,
-            how we scope, and how much it costs.
+            Three engagement tiers, laid out the way we would want to read them
+            ourselves. Configure a scope below and carry the estimate straight
+            into the intake form.
           </p>
         </div>
       </section>
 
-      <!-- Compare Dual-State Sticky Header + Lineup -->
+      <!-- Pricing Tiers (Apple iPad lineup style) -->
       <section
-        class="section section--tight section--flush-top"
+        class="section section--flush-top"
         id="pricing"
-        aria-label="Engagement comparison"
-        data-compare
+        aria-label="Engagement tiers"
       >
-        <div class="compare-header" data-compare-header>
-          <div class="compare-header__inner">
-            <h2 class="compare-header__title">Engagement tiers</h2>
-            <a
-              href="contact.html"
-              class="pill-btn pill-btn--solid"
-              style="padding: 10px 20px; font-size: 13px"
-              >Start a project</a
-            >
-          </div>
-          <div
-            class="compare-header__cols container-wide"
-            style="
-              display: grid;
-              grid-template-columns: 1.3fr repeat(3, 1fr);
-              gap: 0;
-              padding: 0 var(--gutter);
-            "
-          ></div>
-        </div>
-
         <div class="container-wide">
-          <div
-            class="compare-table"
-            role="table"
-            aria-label="Compare engagement tiers"
-          >
-            <div class="compare-table__head">Scope</div>
-            <div class="compare-table__head">Studio Sprint</div>
-            <div class="compare-table__head is-featured">Full Engagement</div>
-            <div class="compare-table__head">Ongoing Partner</div>
+          <div class="section-header">
+            <p class="section-eyebrow">Engagement tiers</p>
+            <h2 class="section-title">Three clear ways to work with us.</h2>
+            <p class="section-lede">
+              Every tier is fixed-fee once we agree on the brief. No hourly
+              billing, no scope-creep surprises.
+            </p>
+          </div>
 
-            <div class="compare-table__row-label">Best for</div>
-            <div class="compare-table__cell">
-              Focused single-page or prototype
-            </div>
-            <div class="compare-table__cell is-featured">
-              Full product surface, end-to-end
-            </div>
-            <div class="compare-table__cell">Sustained multi-quarter work</div>
+          <div class="tiers">
+            <!-- Tier 1 — Design Sprint -->
+            <article class="tier-card">
+              <div class="tier-card__badge-wrap">
+                <p class="tier-card__name">Design Sprint</p>
+              </div>
+              <div>
+                <div class="tier-card__price">Starting at $2,500</div>
+                <div class="tier-card__meta">
+                  <span>2 weeks</span
+                  ><span>Landing page or design-system foundation</span>
+                </div>
+              </div>
+              <ul class="tier-card__list">
+                <li>One core landing page or design-system starter</li>
+                <li>Complete UI exploration, one direction</li>
+                <li>Responsive layouts at three breakpoints</li>
+                <li>Handoff-ready Figma file + annotated CSS tokens</li>
+                <li>Two rounds of revision</li>
+              </ul>
+              <div class="tier-card__cta">
+                <a
+                  class="pill-btn pill-btn--solid"
+                  href="#configurator"
+                  data-select-tier="sprint"
+                  >Configure scope</a
+                >
+                <a class="tier-card__compare" href="#compare"
+                  >Compare deliverables →</a
+                >
+              </div>
+            </article>
 
-            <div class="compare-table__row-label">Duration</div>
-            <div class="compare-table__cell">2–4 weeks</div>
-            <div class="compare-table__cell is-featured">8–16 weeks</div>
-            <div class="compare-table__cell">3+ months, rolling</div>
+            <!-- Tier 2 — Full Studio Build (Featured) -->
+            <article
+              class="tier-card"
+              style="border-color: rgba(0, 113, 227, 0.24)"
+            >
+              <div class="tier-card__badge-wrap">
+                <p class="tier-card__name">Full Studio Build</p>
+                <span class="badge">Featured</span>
+              </div>
+              <div>
+                <div class="tier-card__price">Starting at $6,500</div>
+                <div class="tier-card__meta">
+                  <span>4–6 weeks</span
+                  ><span>Multi-page custom design + production frontend</span>
+                </div>
+              </div>
+              <ul class="tier-card__list">
+                <li>Multi-page design and full component system</li>
+                <li>Production frontend engineering included</li>
+                <li>Motion choreography + reduced-motion fallbacks</li>
+                <li>Accessibility audited to WCAG 2.2 AA</li>
+                <li>Unlimited revisions within scope window</li>
+              </ul>
+              <div class="tier-card__cta">
+                <a
+                  class="pill-btn pill-btn--solid"
+                  href="#configurator"
+                  data-select-tier="full"
+                  >Configure scope</a
+                >
+                <a class="tier-card__compare" href="#compare"
+                  >Compare deliverables →</a
+                >
+              </div>
+            </article>
 
-            <div class="compare-table__row-label">Design</div>
-            <div class="compare-table__cell">Interface, one direction</div>
-            <div class="compare-table__cell is-featured">
-              Full design system + motion
-            </div>
-            <div class="compare-table__cell">All surfaces, ongoing</div>
-
-            <div class="compare-table__row-label">Engineering</div>
-            <div class="compare-table__cell">Prototype only</div>
-            <div class="compare-table__cell is-featured">
-              Production frontend included
-            </div>
-            <div class="compare-table__cell">Production frontend, ongoing</div>
-
-            <div class="compare-table__row-label">From</div>
-            <div class="compare-table__cell">$18k</div>
-            <div class="compare-table__cell is-featured">$48k</div>
-            <div class="compare-table__cell">Monthly retainer</div>
+            <!-- Tier 3 — Dedicated Partner -->
+            <article class="tier-card">
+              <div class="tier-card__badge-wrap">
+                <p class="tier-card__name">Dedicated Partner</p>
+              </div>
+              <div>
+                <div class="tier-card__price">
+                  Starting at $4,500<small>/mo</small>
+                </div>
+                <div class="tier-card__meta">
+                  <span>Ongoing</span
+                  ><span>Continuous UI/UX and engineering</span>
+                </div>
+              </div>
+              <ul class="tier-card__list">
+                <li>Ongoing design and engineering capacity</li>
+                <li>Quarterly roadmap and review cadence</li>
+                <li>Design system ownership and evolution</li>
+                <li>Priority turnarounds on new surfaces</li>
+                <li>Direct access to the studio team</li>
+              </ul>
+              <div class="tier-card__cta">
+                <a
+                  class="pill-btn pill-btn--solid"
+                  href="#configurator"
+                  data-select-tier="partner"
+                  >Configure scope</a
+                >
+                <a class="tier-card__compare" href="#compare"
+                  >Compare deliverables →</a
+                >
+              </div>
+            </article>
           </div>
         </div>
       </section>
 
-      <!-- Scope Configurator -->
-      <section class="section section--surface" aria-label="Scope configurator">
-        <div class="container-wide" style="max-width: 980px">
+      <!-- Interactive Scope & Investment Estimator (split-screen configurator) -->
+      <section
+        class="section section--surface"
+        id="configurator"
+        aria-label="Scope configurator"
+      >
+        <div class="container-wide">
           <div class="section-header">
             <p class="section-eyebrow">Scope configurator</p>
-            <h2 class="section-title">Sketch your engagement.</h2>
+            <h2 class="section-title">
+              Build your scope, see your investment.
+            </h2>
             <p class="section-lede">
-              Answer three questions. We will use this to shape a working scope
-              review — no obligation.
+              Pick a tier, add any add-ons you need. The estimate updates live —
+              and carries into the intake form when you continue.
             </p>
           </div>
-          <div class="configurator" data-configurator>
-            <div class="configurator__step" data-config-step>
-              <div class="configurator__head" data-config-toggle>
-                <span class="configurator__index">01</span>
-                <span class="configurator__title">Primary focus</span>
-                <span class="configurator__chev" aria-hidden="true"></span>
+
+          <div class="configurator-split" data-estimator>
+            <!-- Left sticky summary -->
+            <aside
+              class="configurator-summary"
+              aria-label="Live estimate summary"
+            >
+              <p class="configurator-summary__eyebrow">Your estimate</p>
+              <p class="configurator-summary__tier" data-estimator-tier-name>
+                Full Studio Build
+              </p>
+              <div class="configurator-summary__rows">
+                <div class="configurator-summary__row">
+                  <span>Base tier</span
+                  ><strong data-estimator-base>$6,500</strong>
+                </div>
+                <div class="configurator-summary__row">
+                  <span>Add-ons</span><strong data-estimator-addons>$0</strong>
+                </div>
+                <div class="configurator-summary__row">
+                  <span>Estimated timeline</span
+                  ><strong data-estimator-timeline>4–6 weeks</strong>
+                </div>
               </div>
-              <div class="configurator__options">
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="focus"
-                    value="interface"
-                    data-label="Interface design"
-                  /><span class="configurator__option-label"
-                    >Interface design</span
-                  ><span class="configurator__option-price"
-                    >from $18k</span
-                  ></label
+              <div class="configurator-summary__total">
+                <span class="configurator-summary__total-label"
+                  >Estimated total</span
                 >
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="focus"
-                    value="brand"
-                    data-label="Brand identity"
-                  /><span class="configurator__option-label"
-                    >Brand identity</span
-                  ><span class="configurator__option-price"
-                    >from $22k</span
-                  ></label
-                >
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="focus"
-                    value="engineering"
-                    data-label="Frontend engineering"
-                  /><span class="configurator__option-label"
-                    >Frontend engineering</span
-                  ><span class="configurator__option-price"
-                    >from $24k</span
-                  ></label
+                <span
+                  class="configurator-summary__total-value"
+                  data-estimator-total
+                  >$6,500</span
                 >
               </div>
-            </div>
-            <div class="configurator__step" data-config-step>
-              <div class="configurator__head" data-config-toggle>
-                <span class="configurator__index">02</span>
-                <span class="configurator__title">Timeline</span>
-                <span class="configurator__chev" aria-hidden="true"></span>
-              </div>
-              <div class="configurator__options">
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="timeline"
-                    value="sprint"
-                    data-label="Studio sprint"
-                  /><span class="configurator__option-label"
-                    >Studio sprint · 2–4 weeks</span
-                  ></label
-                >
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="timeline"
-                    value="full"
-                    data-label="Full engagement"
-                  /><span class="configurator__option-label"
-                    >Full engagement · 8–16 weeks</span
-                  ></label
-                >
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="timeline"
-                    value="partner"
-                    data-label="Ongoing partner"
-                  /><span class="configurator__option-label"
-                    >Ongoing partner · 3+ months</span
-                  ></label
-                >
-              </div>
-            </div>
-            <div class="configurator__step" data-config-step>
-              <div class="configurator__head" data-config-toggle>
-                <span class="configurator__index">03</span>
-                <span class="configurator__title"
-                  >Team size you have today</span
-                >
-                <span class="configurator__chev" aria-hidden="true"></span>
-              </div>
-              <div class="configurator__options">
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="team"
-                    value="solo"
-                    data-label="Founder-led"
-                  /><span class="configurator__option-label"
-                    >Founder-led</span
-                  ></label
-                >
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="team"
-                    value="small"
-                    data-label="Small product team"
-                  /><span class="configurator__option-label"
-                    >Small product team · 2–5</span
-                  ></label
-                >
-                <label class="configurator__option"
-                  ><input
-                    type="radio"
-                    name="team"
-                    value="large"
-                    data-label="Larger engineering team"
-                  /><span class="configurator__option-label"
-                    >Larger engineering team · 6+</span
-                  ></label
-                >
-              </div>
-            </div>
-            <div class="configurator__summary">
-              <span class="configurator__summary-label">Selected</span>
-              <span class="configurator__summary-text" data-config-summary-text
-                >Select your scope</span
+              <a
+                class="pill-btn pill-btn--solid configurator-summary__cta"
+                data-estimator-cta
+                href="contact.html?tier=full&total=%246%2C500"
+                >Lock this scope &amp; continue</a
               >
+            </aside>
+
+            <!-- Right configuration steps -->
+            <div class="config-steps">
+              <div class="config-group">
+                <div class="config-group__head">
+                  <span class="config-group__num">01</span>
+                  <span class="config-group__title">Engagement tier</span>
+                </div>
+                <div class="config-options">
+                  <label class="config-option">
+                    <input
+                      type="radio"
+                      name="tier"
+                      value="sprint"
+                      data-base="2500"
+                      data-timeline="2 weeks"
+                      data-tier-name="Design Sprint"
+                    />
+                    <span
+                      class="config-option__indicator"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="config-option__body">
+                      <span class="config-option__label">Design Sprint</span>
+                      <span class="config-option__desc"
+                        >Landing page or design-system foundation · 2
+                        weeks</span
+                      >
+                    </span>
+                    <span class="config-option__price">From $2,500</span>
+                  </label>
+                  <label class="config-option">
+                    <input
+                      type="radio"
+                      name="tier"
+                      value="full"
+                      data-base="6500"
+                      data-timeline="4–6 weeks"
+                      data-tier-name="Full Studio Build"
+                      checked
+                    />
+                    <span
+                      class="config-option__indicator"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="config-option__body">
+                      <span class="config-option__label"
+                        >Full Studio Build</span
+                      >
+                      <span class="config-option__desc"
+                        >Multi-page design and production frontend · 4–6
+                        weeks</span
+                      >
+                    </span>
+                    <span class="config-option__price">From $6,500</span>
+                  </label>
+                  <label class="config-option">
+                    <input
+                      type="radio"
+                      name="tier"
+                      value="partner"
+                      data-base="4500"
+                      data-timeline="Ongoing"
+                      data-tier-name="Dedicated Partner"
+                    />
+                    <span
+                      class="config-option__indicator"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="config-option__body">
+                      <span class="config-option__label"
+                        >Dedicated Partner</span
+                      >
+                      <span class="config-option__desc"
+                        >Ongoing design and engineering capacity · monthly</span
+                      >
+                    </span>
+                    <span class="config-option__price">From $4,500/mo</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="config-group">
+                <div class="config-group__head">
+                  <span class="config-group__num">02</span>
+                  <span class="config-group__title">Add-ons</span>
+                </div>
+                <div class="config-options">
+                  <label class="config-option">
+                    <input
+                      type="checkbox"
+                      name="addon"
+                      value="motion"
+                      data-price="1800"
+                    />
+                    <span
+                      class="config-option__indicator"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="config-option__body">
+                      <span class="config-option__label"
+                        >Custom motion &amp; scrollytelling</span
+                      >
+                      <span class="config-option__desc"
+                        >Choreographed transitions and scroll-driven
+                        storytelling</span
+                      >
+                    </span>
+                    <span class="config-option__price">+$1,800</span>
+                  </label>
+                  <label class="config-option">
+                    <input
+                      type="checkbox"
+                      name="addon"
+                      value="docs"
+                      data-price="1200"
+                    />
+                    <span
+                      class="config-option__indicator"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="config-option__body">
+                      <span class="config-option__label"
+                        >Design system documentation</span
+                      >
+                      <span class="config-option__desc"
+                        >A published, navigable reference for the client's
+                        team</span
+                      >
+                    </span>
+                    <span class="config-option__price">+$1,200</span>
+                  </label>
+                  <label class="config-option">
+                    <input
+                      type="checkbox"
+                      name="addon"
+                      value="cms"
+                      data-price="2400"
+                    />
+                    <span
+                      class="config-option__indicator"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="config-option__body">
+                      <span class="config-option__label"
+                        >CMS / backend integration</span
+                      >
+                      <span class="config-option__desc"
+                        >Wire the interface to a production backend or CMS</span
+                      >
+                    </span>
+                    <span class="config-option__price">+$2,400</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="config-group" id="compare">
+                <div class="config-group__head">
+                  <span class="config-group__num">03</span>
+                  <span class="config-group__title">Compare deliverables</span>
+                </div>
+                <div
+                  style="
+                    display: grid;
+                    gap: 10px;
+                    font-size: 14px;
+                    color: var(--text-secondary);
+                    line-height: 1.55;
+                  "
+                >
+                  <p>
+                    <strong style="color: var(--text-primary)"
+                      >Design Sprint</strong
+                    >
+                    — a focused, single-surface engagement. Best when you
+                    already have a product and need one interface shipped well.
+                  </p>
+                  <p>
+                    <strong style="color: var(--text-primary)"
+                      >Full Studio Build</strong
+                    >
+                    — the studio's flagship. Everything from first sketch to
+                    production frontend engineering, including design system and
+                    motion.
+                  </p>
+                  <p>
+                    <strong style="color: var(--text-primary)"
+                      >Dedicated Partner</strong
+                    >
+                    — for teams that want an in-house design and frontend
+                    capability without the hiring overhead. Monthly, rolling.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -504,11 +652,11 @@
               <div class="xacc__panel" data-xacc-panel>
                 <div class="xacc__panel-inner">
                   <div class="xacc__panel-copy">
-                    Studio Sprints start at $18k. Full engagements start at
-                    $48k. Ongoing partnerships are monthly retainers sized to
-                    the actual weekly involvement — typically between $12k and
-                    $28k per month. All scopes are fixed-fee once we have agreed
-                    the brief; we do not work hourly.
+                    Design Sprints start at $2,500, Full Studio Builds at
+                    $6,500, and Dedicated Partnerships at $4,500 per month. All
+                    scopes are fixed-fee once we have agreed the brief — we do
+                    not work hourly. Add-ons are priced individually and shown
+                    live in the configurator above.
                   </div>
                 </div>
               </div>
@@ -528,7 +676,7 @@
               <div class="xacc__panel" data-xacc-panel>
                 <div class="xacc__panel-inner">
                   <div class="xacc__panel-copy">
-                    Every Full Engagement includes production frontend
+                    Every Full Studio Build includes production frontend
                     engineering. We deliver semantic HTML, modern CSS, and
                     vanilla JS (or your existing framework — React, Svelte,
                     whatever the project already uses). Design is done in the
@@ -580,7 +728,7 @@
                 <div class="xacc__panel-inner">
                   <div class="xacc__panel-copy">
                     Every engagement ships with WCAG 2.2 AA compliance, keyboard
-                    navigation, `prefers-reduced-motion` fallbacks, and a
+                    navigation, prefers-reduced-motion fallbacks, and a
                     Lighthouse budget of 95+ on all categories. These are
                     acceptance criteria, not upsells.
                   </div>
@@ -619,8 +767,8 @@
             <ul role="list">
               <li><a href="about.html">About</a></li>
               <li><a href="services.html">Capabilities</a></li>
+              <li><a href="services.html#pricing">Pricing</a></li>
               <li><a href="careers.html">Careers</a></li>
-              <li><a href="labs.html">Labs</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -646,5 +794,84 @@
 
     <script src="assets/js/navigation.js" defer></script>
     <script src="assets/js/interactions.js" defer></script>
+    <script>
+      (function () {
+        /* Interactive Scope & Investment Estimator */
+        var root = document.querySelector("[data-estimator]");
+        if (!root) return;
+
+        var tierInputs = root.querySelectorAll('input[name="tier"]');
+        var addonInputs = root.querySelectorAll('input[name="addon"]');
+        var baseEl = root.querySelector("[data-estimator-base]");
+        var addonsEl = root.querySelector("[data-estimator-addons]");
+        var totalEl = root.querySelector("[data-estimator-total]");
+        var tierNameEl = root.querySelector("[data-estimator-tier-name]");
+        var timelineEl = root.querySelector("[data-estimator-timeline]");
+        var ctaEl = root.querySelector("[data-estimator-cta]");
+
+        function fmt(n) {
+          return "$" + n.toLocaleString("en-US");
+        }
+
+        function recalc() {
+          var selectedTier = null;
+          tierInputs.forEach(function (t) {
+            if (t.checked) selectedTier = t;
+          });
+          var base = selectedTier
+            ? parseInt(selectedTier.getAttribute("data-base"), 10)
+            : 0;
+          var tierName = selectedTier
+            ? selectedTier.getAttribute("data-tier-name")
+            : "";
+          var timeline = selectedTier
+            ? selectedTier.getAttribute("data-timeline")
+            : "";
+          var tierKey = selectedTier ? selectedTier.value : "full";
+
+          var addons = 0;
+          addonInputs.forEach(function (a) {
+            if (a.checked) addons += parseInt(a.getAttribute("data-price"), 10);
+          });
+
+          var total = base + addons;
+
+          if (baseEl) baseEl.textContent = fmt(base);
+          if (addonsEl) addonsEl.textContent = fmt(addons);
+          if (totalEl) totalEl.textContent = fmt(total);
+          if (tierNameEl) tierNameEl.textContent = tierName;
+          if (timelineEl) timelineEl.textContent = timeline;
+
+          if (ctaEl) {
+            var params =
+              "tier=" +
+              encodeURIComponent(tierKey) +
+              "&total=" +
+              encodeURIComponent(fmt(total));
+            ctaEl.setAttribute("href", "contact.html?" + params);
+          }
+        }
+
+        tierInputs.forEach(function (t) {
+          t.addEventListener("change", recalc);
+        });
+        addonInputs.forEach(function (a) {
+          a.addEventListener("change", recalc);
+        });
+
+        /* Handle "Configure scope" buttons in the tier cards above */
+        document.querySelectorAll("[data-select-tier]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var val = btn.getAttribute("data-select-tier");
+            tierInputs.forEach(function (t) {
+              t.checked = t.value === val;
+            });
+            recalc();
+          });
+        });
+
+        recalc();
+      })();
+    </script>
   </body>
 </html>

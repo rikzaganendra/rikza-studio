@@ -1,14 +1,13 @@
 /* ============================================================
-   STUDIO RIKZA — interactions.js
-   Phase 2 — Complete Apple interaction engine.
-   Vanilla ES6+. Zero dependencies. Passive scroll + rAF.
-   Components self-initialize via data-* hooks.
+   STUDIO RIKZA — interactions.js (refactored)
+   - ResizeObserver-driven paddle visibility
+   - Reduced-motion respected
+   - Zero translateY hover lifts
    ============================================================ */
 
 (function () {
   "use strict";
 
-  /* ---------- Environment helpers ---------- */
   const reducedMotionMQ = window.matchMedia("(prefers-reduced-motion: reduce)");
   const prefersReduced = () => reducedMotionMQ.matches;
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
@@ -25,9 +24,24 @@
     };
   }
 
-  /* ============================================================
-     2. ENTERTAINMENT COUPLED DUAL-TRACK CAROUSEL
-     ============================================================ */
+  /* Generic helper: hide controls when track doesn't overflow */
+  function watchOverflow(track, controlsEl) {
+    if (!track || !controlsEl) return;
+    function update() {
+      const canScroll = track.scrollWidth > track.clientWidth + 4;
+      controlsEl.hidden = !canScroll;
+      controlsEl.style.display = canScroll ? "" : "none";
+    }
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(update);
+      ro.observe(track);
+    }
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
+  /* ---------- 2. Entertainment coupled carousel ---------- */
   function initCoupledCarousel() {
     document.querySelectorAll("[data-carousel]").forEach((root) => {
       const stage = root.querySelector("[data-carousel-stage]");
@@ -58,13 +72,13 @@
         });
       }
 
-      function setActive(index, { scroll = true } = {}) {
+      function setActive(index, opts) {
+        const scroll = !opts || opts.scroll !== false;
         const total = slides.length;
         activeIndex = ((index % total) + total) % total;
-
-        slides.forEach((s, i) => {
-          s.setAttribute("aria-hidden", i === activeIndex ? "false" : "true");
-        });
+        slides.forEach((s, i) =>
+          s.setAttribute("aria-hidden", i === activeIndex ? "false" : "true"),
+        );
         thumbs.forEach((t, i) => {
           const isActive = i === activeIndex;
           t.classList.toggle("is-active", isActive);
@@ -122,13 +136,8 @@
       }
 
       if (playBtn) {
-        playBtn.setAttribute(
-          "aria-label",
-          isPlaying ? "Pause carousel" : "Play carousel",
-        );
         playBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
         playBtn.classList.toggle("is-paused", !isPlaying);
-
         playBtn.addEventListener("click", () => {
           isPlaying = !isPlaying;
           playBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
@@ -156,9 +165,7 @@
     });
   }
 
-  /* ============================================================
-     3. SLIDING CATEGORY PILL
-     ============================================================ */
+  /* ---------- 3. Sliding category pill ---------- */
   function initCategoryPill() {
     document.querySelectorAll("[data-cat-bar]").forEach((bar) => {
       const pill = bar.querySelector("[data-cat-pill]");
@@ -201,10 +208,7 @@
         layoutThumb();
       }
 
-      tabs.forEach((tab, i) => {
-        tab.addEventListener("click", () => select(i));
-      });
-
+      tabs.forEach((tab, i) => tab.addEventListener("click", () => select(i)));
       if (prev) prev.addEventListener("click", () => select(activeIndex - 1));
       if (next) next.addEventListener("click", () => select(activeIndex + 1));
 
@@ -231,23 +235,42 @@
       });
 
       window.addEventListener("resize", layoutThumb, { passive: true });
-      if (document.fonts && document.fonts.ready) {
+      if (document.fonts && document.fonts.ready)
         document.fonts.ready.then(layoutThumb);
-      }
       select(activeIndex);
       requestAnimationFrame(layoutThumb);
+
+      /* Hide paddles if the pill itself doesn't overflow */
+      const controlsRow = bar;
+      function updatePillOverflow() {
+        const canScroll = pill.scrollWidth > pill.clientWidth + 4;
+        if (prev) prev.hidden = !canScroll;
+        if (next) next.hidden = !canScroll;
+        if (!canScroll) {
+          if (prev) prev.style.display = "none";
+          if (next) next.style.display = "none";
+        } else {
+          if (prev) prev.style.display = "";
+          if (next) next.style.display = "";
+        }
+      }
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(updatePillOverflow);
+        ro.observe(pill);
+      }
+      updatePillOverflow();
     });
   }
 
-  /* ============================================================
-     4. MULTI-DOT CAPSULE + DUAL PADDLES
-     ============================================================ */
+  /* ---------- 4. Multi-dot capsule + paddles ---------- */
   function initDotCapsule() {
     document.querySelectorAll("[data-gallery]").forEach((root) => {
       const track = root.querySelector("[data-gallery-track]");
       const prev = root.querySelector("[data-gallery-prev]");
       const next = root.querySelector("[data-gallery-next]");
       const dots = Array.from(root.querySelectorAll("[data-gallery-dot]"));
+      const navEl =
+        root.querySelector(".gal-nav") || (prev && prev.closest(".gal-nav"));
       if (!track) return;
 
       const items = Array.from(track.children);
@@ -266,8 +289,8 @@
         if (next) next.disabled = atEnd;
 
         const center = track.scrollLeft + track.clientWidth / 2;
-        let best = 0;
-        let bestDist = Infinity;
+        let best = 0,
+          bestDist = Infinity;
         items.forEach((el, i) => {
           const c = el.offsetLeft + el.offsetWidth / 2;
           const d = Math.abs(c - center);
@@ -304,13 +327,14 @@
 
       track.addEventListener("scroll", update, { passive: true });
       window.addEventListener("resize", update, { passive: true });
-      update();
+
+      /* Smart overflow detection */
+      if (navEl) watchOverflow(track, navEl);
+      else update();
     });
   }
 
-  /* ============================================================
-     5. HIGHLIGHTS GALLERY + STICKY PROGRESS CAPSULE
-     ============================================================ */
+  /* ---------- 5. Highlights gallery ---------- */
   function initHighlightsGallery() {
     document.querySelectorAll("[data-highlights]").forEach((root) => {
       const track = root.querySelector("[data-highlights-track]");
@@ -318,6 +342,7 @@
       const next = root.querySelector("[data-highlights-next]");
       const dotsWrap = root.querySelector("[data-highlights-dots]");
       const playBtn = root.querySelector("[data-highlights-play]");
+      const footer = root.querySelector(".hl-footer");
       if (!track) return;
 
       const items = Array.from(track.children);
@@ -354,8 +379,8 @@
 
       function findActive() {
         const center = track.scrollLeft + track.clientWidth / 2;
-        let best = 0;
-        let bestDist = Infinity;
+        let best = 0,
+          bestDist = Infinity;
         items.forEach((el, i) => {
           const c = el.offsetLeft + el.offsetWidth / 2;
           const d = Math.abs(c - center);
@@ -371,13 +396,11 @@
         if (!playing) return;
         if (!startTs) startTs = ts;
         elapsed = ts - startTs;
-
         const activeDot = dots[activeIdx];
         if (activeDot) {
           const progress = clamp(elapsed / DURATION_MS, 0, 1) * 100;
           activeDot.style.setProperty("--progress", progress.toFixed(1) + "%");
         }
-
         if (elapsed >= DURATION_MS) {
           elapsed = 0;
           startTs = ts;
@@ -389,11 +412,7 @@
       }
 
       function startAuto() {
-        if (prefersReduced()) {
-          playing = false;
-        } else {
-          playing = true;
-        }
+        playing = !prefersReduced();
         startTs = 0;
         if (raf) cancelAnimationFrame(raf);
         raf = requestAnimationFrame(tick);
@@ -414,12 +433,11 @@
         }
       }
 
-      if (playBtn) {
+      if (playBtn)
         playBtn.addEventListener("click", () => {
           if (playing) stopAuto();
           else startAuto();
         });
-      }
       if (prev)
         prev.addEventListener("click", () => {
           stopAuto();
@@ -451,13 +469,12 @@
         { passive: true },
       );
 
+      if (footer) watchOverflow(track, footer);
       startAuto();
     });
   }
 
-  /* ============================================================
-     6. EXCLUSIVE ACCORDION
-     ============================================================ */
+  /* ---------- 6. Exclusive accordion ---------- */
   function initExclusiveAccordion() {
     document.querySelectorAll("[data-xacc]").forEach((root) => {
       const rows = Array.from(root.querySelectorAll("[data-xacc-row]"));
@@ -469,7 +486,6 @@
         if (trigger) trigger.setAttribute("aria-expanded", "false");
         if (panel) panel.style.maxHeight = "0px";
       }
-
       function openRow(row) {
         const trigger = row.querySelector("[data-xacc-trigger]");
         const panel = row.querySelector("[data-xacc-panel]");
@@ -512,9 +528,7 @@
     });
   }
 
-  /* ============================================================
-     7. DETAIL MODAL (+/× trigger)
-     ============================================================ */
+  /* ---------- 7. Detail modal ---------- */
   function initDetailModal() {
     document.querySelectorAll("[data-detail-modal]").forEach((modal) => {
       const dialog = modal.querySelector("[data-detail-dialog]");
@@ -546,7 +560,6 @@
         });
         setTimeout(() => dialog && dialog.focus(), 60);
       }
-
       function close() {
         modal.setAttribute("aria-hidden", "true");
         document.body.classList.remove("nav-locked");
@@ -563,19 +576,13 @@
         if (e.target === modal) close();
       });
       document.addEventListener("keydown", (e) => {
-        if (
-          e.key === "Escape" &&
-          modal.getAttribute("aria-hidden") === "false"
-        ) {
+        if (e.key === "Escape" && modal.getAttribute("aria-hidden") === "false")
           close();
-        }
       });
     });
   }
 
-  /* ============================================================
-     8. PINNED SCROLLYTELLING (250vh)
-     ============================================================ */
+  /* ---------- 8. Scrollytelling ---------- */
   function initScrollytelling() {
     document.querySelectorAll("[data-scrolly]").forEach((root) => {
       const narratives = Array.from(
@@ -583,7 +590,6 @@
       );
       const layers = Array.from(root.querySelectorAll("[data-scrolly-layer]"));
       if (!narratives.length) return;
-
       const total = narratives.length;
 
       function update() {
@@ -620,9 +626,7 @@
     });
   }
 
-  /* ============================================================
-     9. BENCHMARK BARS + DEVICE FRAME LIVE UI
-     ============================================================ */
+  /* ---------- 9. Benchmark + device frame ---------- */
   function initBenchmark() {
     document.querySelectorAll("[data-bench]").forEach((root) => {
       const select = root.querySelector("[data-bench-select]");
@@ -641,16 +645,12 @@
       function applyWidths() {
         rows.forEach((row) => {
           const bar = row.querySelector("[data-bench-bar]");
-          const value = row.querySelector("[data-bench-value]");
           if (!bar) return;
           const base = parseFloat(row.getAttribute("data-target") || "40");
           bar.style.width = "0%";
           requestAnimationFrame(() => {
             bar.style.width = base + "%";
           });
-          if (value && !value.textContent.trim()) {
-            value.textContent = base + "%";
-          }
         });
       }
 
@@ -670,10 +670,9 @@
       if (select) {
         select.addEventListener("change", () => {
           const set = datasets[select.value] || datasets.default;
-          if (multiplierEl) {
+          if (multiplierEl)
             multiplierEl.innerHTML =
               "<span>" + set.rikza.toFixed(1) + "x</span> faster";
-          }
           rows.forEach((row) => {
             const key = row.getAttribute("data-bench-key");
             const bar = row.querySelector("[data-bench-bar]");
@@ -707,24 +706,18 @@
     });
   }
 
-  /* ============================================================
-     10. COMPARE DUAL-STATE STICKY HEADER + CONFIGURATOR
-     ============================================================ */
+  /* ---------- 10. Compare sticky + generic configurator ---------- */
   function initStickyCompare() {
     document.querySelectorAll("[data-compare]").forEach((root) => {
       const header = root.querySelector("[data-compare-header]");
       if (!header) return;
-
-      if (getComputedStyle(root).position === "static") {
+      if (getComputedStyle(root).position === "static")
         root.style.position = "relative";
-      }
-
       const sentinel = document.createElement("div");
       sentinel.setAttribute("aria-hidden", "true");
       sentinel.style.cssText =
         "position:absolute;top:180px;left:0;right:0;height:1px;pointer-events:none;";
       root.appendChild(sentinel);
-
       const io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
@@ -741,20 +734,17 @@
     document.querySelectorAll("[data-configurator]").forEach((root) => {
       const steps = Array.from(root.querySelectorAll("[data-config-step]"));
       const summaryEl = root.querySelector("[data-config-summary-text]");
-
       function updateSummary() {
         if (!summaryEl) return;
         const selected = [];
         steps.forEach((step) => {
           const checked = step.querySelector('input[type="radio"]:checked');
-          if (checked) {
+          if (checked)
             selected.push(checked.getAttribute("data-label") || checked.value);
-          }
         });
         summaryEl.textContent =
           selected.length > 0 ? selected.join(" · ") : "Select your scope";
       }
-
       steps.forEach((step, idx) => {
         const head = step.querySelector("[data-config-toggle]");
         if (head) {
@@ -778,71 +768,34 @@
           });
         });
       });
-
       if (steps[0]) steps[0].classList.add("is-expanded");
       updateSummary();
     });
   }
 
-  /* ============================================================
-     BOOT
-     ============================================================ */
+  /* ---------- BOOT ---------- */
   function boot() {
-    try {
-      initCoupledCarousel();
-    } catch (e) {
-      console.warn("[interactions] carousel", e);
-    }
-    try {
-      initCategoryPill();
-    } catch (e) {
-      console.warn("[interactions] category pill", e);
-    }
-    try {
-      initDotCapsule();
-    } catch (e) {
-      console.warn("[interactions] dot capsule", e);
-    }
-    try {
-      initHighlightsGallery();
-    } catch (e) {
-      console.warn("[interactions] highlights", e);
-    }
-    try {
-      initExclusiveAccordion();
-    } catch (e) {
-      console.warn("[interactions] accordion", e);
-    }
-    try {
-      initDetailModal();
-    } catch (e) {
-      console.warn("[interactions] modal", e);
-    }
-    try {
-      initScrollytelling();
-    } catch (e) {
-      console.warn("[interactions] scrollytelling", e);
-    }
-    try {
-      initBenchmark();
-    } catch (e) {
-      console.warn("[interactions] benchmark", e);
-    }
-    try {
-      initStickyCompare();
-    } catch (e) {
-      console.warn("[interactions] sticky compare", e);
-    }
-    try {
-      initConfigurator();
-    } catch (e) {
-      console.warn("[interactions] configurator", e);
-    }
+    [
+      initCoupledCarousel,
+      initCategoryPill,
+      initDotCapsule,
+      initHighlightsGallery,
+      initExclusiveAccordion,
+      initDetailModal,
+      initScrollytelling,
+      initBenchmark,
+      initStickyCompare,
+      initConfigurator,
+    ].forEach((fn) => {
+      try {
+        fn();
+      } catch (e) {
+        console.warn("[interactions]", fn.name, e);
+      }
+    });
   }
 
-  if (document.readyState === "loading") {
+  if (document.readyState === "loading")
     document.addEventListener("DOMContentLoaded", boot);
-  } else {
-    boot();
-  }
+  else boot();
 })();

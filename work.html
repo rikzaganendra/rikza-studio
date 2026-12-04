@@ -8,13 +8,13 @@
     />
     <meta
       name="description"
-      content="Studio Rikza — a curated archive of interface design, brand identity and frontend engineering work."
+      content="Studio Rikza — curated archive of interface design, brand identity and frontend engineering work."
     />
     <title>Work — Studio Rikza</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -25,37 +25,40 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header class="nav-global" data-nav-global>
-      <nav class="nav-inner" aria-label="Global">
+    <!-- (Same nav block as index.html — verbatim, with active state on Work) -->
+    <nav class="global-nav" data-nav data-nav-global>
+      <div class="nav-inner" data-nav-inner>
         <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
           ><span class="nav-brand__mark" aria-hidden="true">R</span
           ><span>Studio Rikza</span></a
         >
         <ul class="nav-links" role="list">
           <li>
-            <a
+            <button
               class="nav-link"
-              href="work.html"
-              data-nav-flyout-trigger
-              aria-controls="flyout-work"
+              type="button"
+              data-nav-trigger="work"
+              aria-controls="nav-flyout"
               aria-expanded="false"
               aria-haspopup="true"
-              >Work<span class="nav-link__chev" aria-hidden="true"></span
-            ></a>
+            >
+              Work<span class="nav-link__chev" aria-hidden="true"></span>
+            </button>
           </li>
           <li>
-            <a
+            <button
               class="nav-link"
-              href="services.html"
-              data-nav-flyout-trigger
-              aria-controls="flyout-capabilities"
+              type="button"
+              data-nav-trigger="capabilities"
+              aria-controls="nav-flyout"
               aria-expanded="false"
               aria-haspopup="true"
-              >Capabilities<span
+            >
+              Capabilities<span
                 class="nav-link__chev"
                 aria-hidden="true"
-              ></span
-            ></a>
+              ></span>
+            </button>
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
@@ -75,131 +78,116 @@
             ><span></span><span></span
           ></span>
         </button>
-      </nav>
-    </header>
-
-    <div
-      class="nav-flyout"
-      id="flyout-work"
-      data-nav-flyout
-      data-open="false"
-      aria-hidden="true"
-    >
-      <div class="nav-flyout__inner">
-        <div>
-          <p class="nav-flyout__col-title">Selected Work</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="case-study.html"
-                >Meridian Financial<span
-                  >Editorial interface system for a private wealth
-                  platform</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="case-study.html"
-                >Atlas Journal<span
-                  >Publishing interface and reading experience</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="work.html"
-                >The Work Archive<span
-                  >Browse every case study, filter by discipline</span
-                ></a
-              >
-            </li>
-          </ul>
+      </div>
+      <div class="nav-flyout" id="nav-flyout" data-nav-flyout data-open="false">
+        <div class="nav-flyout__panel" data-nav-panel="work" hidden>
+          <div class="nav-flyout__inner">
+            <div>
+              <p class="nav-flyout__col-title">Selected work</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="case-study.html"
+                    >Meridian Financial<span
+                      >Editorial interface system for a private wealth
+                      platform</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="case-study.html"
+                    >Atlas Journal<span
+                      >Publishing interface and reading experience</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="work.html"
+                    >The work archive<span
+                      >Browse every case study, filter by discipline</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-flyout__col-title">Featured</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="case-study.html"
+                    >See a full case study<span
+                      >Design system, motion, frontend engineering
+                      end-to-end</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="labs.html"
+                    >Studio Labs<span
+                      >Live UI primitives and technical notes</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <div>
-          <p class="nav-flyout__col-title">Featured</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="case-study.html"
-                >See a full case study<span
-                  >Design system, motion, frontend engineering end-to-end</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="labs.html"
-                >Studio Labs<span
-                  >Live UI primitives and technical notes</span
-                ></a
-              >
-            </li>
-          </ul>
+        <div class="nav-flyout__panel" data-nav-panel="capabilities" hidden>
+          <div class="nav-flyout__inner">
+            <div>
+              <p class="nav-flyout__col-title">Capabilities</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="services.html"
+                    >Product design<span
+                      >Interface systems, design language, prototypes</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html"
+                    >Brand identity<span
+                      >Editorial direction, wordmarks, type systems</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html"
+                    >Frontend engineering<span
+                      >Production interfaces, motion, performance</span
+                    ></a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p class="nav-flyout__col-title">How we work</p>
+              <ul class="nav-flyout__list" role="list">
+                <li>
+                  <a href="services.html#pricing"
+                    >Pricing &amp; scope<span
+                      >Three engagement tiers, transparent</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="services.html#configurator"
+                    >Configure your scope<span
+                      >Interactive investment estimator</span
+                    ></a
+                  >
+                </li>
+                <li>
+                  <a href="contact.html"
+                    >Start a project<span>Tell us about your product</span></a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-
-    <div
-      class="nav-flyout"
-      id="flyout-capabilities"
-      data-nav-flyout
-      data-open="false"
-      aria-hidden="true"
-    >
-      <div class="nav-flyout__inner">
-        <div>
-          <p class="nav-flyout__col-title">Capabilities</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="services.html"
-                >Product Design<span
-                  >Interface systems, design language, prototypes</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="services.html"
-                >Brand Identity<span
-                  >Editorial direction, wordmarks, type systems</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="services.html"
-                >Frontend Engineering<span
-                  >Production interfaces, motion, performance</span
-                ></a
-              >
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p class="nav-flyout__col-title">How we work</p>
-          <ul class="nav-flyout__list" role="list">
-            <li>
-              <a href="services.html#process"
-                >Process<span>From concept to shipped product</span></a
-              >
-            </li>
-            <li>
-              <a href="services.html#pricing"
-                >Scope &amp; Investment<span
-                  >Transparent engagement tiers</span
-                ></a
-              >
-            </li>
-            <li>
-              <a href="contact.html"
-                >Start a Project<span>Tell us about your product</span></a
-              >
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div
-      class="nav-scrim"
-      data-nav-scrim
-      data-open="false"
-      aria-hidden="true"
-    ></div>
+    </nav>
+    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <div
       class="nav-curtain"
@@ -257,7 +245,6 @@
         </div>
       </section>
 
-      <!-- ============ Category Pill + Grids ============ -->
       <section
         class="section section--tight section--flush-top"
         aria-label="Work by discipline"
@@ -435,7 +422,6 @@
               </article>
             </div>
           </div>
-
           <div data-cat-grid id="cat-grid-interface" aria-hidden="true" hidden>
             <div class="grid grid-3">
               <article class="hl-card">
@@ -476,7 +462,6 @@
               </article>
             </div>
           </div>
-
           <div data-cat-grid id="cat-grid-brand" aria-hidden="true" hidden>
             <div class="grid grid-3">
               <article class="hl-card">
@@ -505,7 +490,6 @@
               </article>
             </div>
           </div>
-
           <div
             data-cat-grid
             id="cat-grid-engineering"
@@ -530,14 +514,14 @@
         </div>
       </section>
 
-      <!-- ============ Asymmetric Bento Showcase ============ -->
+      <!-- Asymmetric 12-column bento showcase -->
       <section
         class="section section--surface"
         aria-label="Featured case studies"
       >
         <div class="container-wide">
           <div class="section-header">
-            <p class="section-eyebrow">Featured · Bento</p>
+            <p class="section-eyebrow">Featured</p>
             <h2 class="section-title">
               The three projects we recommend starting with.
             </h2>
@@ -546,27 +530,46 @@
               we shipped, and what we would change if we ran it again.
             </p>
           </div>
+
           <div class="bento">
-            <article class="bento__card bento__card--full">
-              <div class="bento__media">
-                <div class="media-frame media-frame--21-9">
-                  <span class="media-label">Meridian Financial · Flagship</span>
+            <!-- Row 1: Full-width hero (span 12) -->
+            <article class="bento__card bento__card--hero">
+              <div class="bento__hero-split">
+                <div class="bento__hero-copy">
+                  <p class="badge">Interface · 2025</p>
+                  <h3 class="bento__title">
+                    Meridian Financial — a private wealth platform rebuilt from
+                    first principles.
+                  </h3>
+                  <p class="bento__sub">
+                    We replaced a table-heavy dashboard with a reading-first
+                    surface. Typography, motion, and state architecture,
+                    engineered end-to-end.
+                  </p>
+                  <div class="bento__specs">
+                    <span>Interface design</span><span>Design system</span
+                    ><span>Frontend engineering</span><span>6 months</span>
+                  </div>
+                  <div
+                    style="
+                      display: flex;
+                      gap: 12px;
+                      flex-wrap: wrap;
+                      margin-top: 8px;
+                    "
+                  >
+                    <a class="pill-btn pill-btn--solid" href="case-study.html"
+                      >Explore case</a
+                    >
+                    <a class="pill-btn pill-btn--outline" href="case-study.html"
+                      >Live preview</a
+                    >
+                  </div>
                 </div>
-              </div>
-              <div class="bento__body">
-                <p class="badge">Interface · 2025</p>
-                <h3 class="bento__title">
-                  Meridian Financial — a private wealth platform rebuilt from
-                  first principles.
-                </h3>
-                <p class="bento__sub">
-                  We replaced a table-heavy dashboard with a reading-first
-                  surface. Typography, motion, and state architecture,
-                  engineered end-to-end.
-                </p>
-                <div class="bento__specs">
-                  <span>Interface design</span><span>Design system</span
-                  ><span>Frontend engineering</span><span>6 months</span>
+                <div class="bento__hero-media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Meridian · Flagship</span>
+                  </div>
                 </div>
               </div>
               <button
@@ -575,7 +578,7 @@
                 data-detail-trigger
                 data-detail-title="Meridian Financial — Case detail"
                 data-detail-eyebrow="Interface · 2025"
-                data-detail-content="Scope: interface design language, complete component system, and handoff into production React + custom CSS layer. The core decision was to replace tables with a reading-first editorial architecture. What we'd change: we would ship the reduced-motion fallback set two sprints earlier than we did."
+                data-detail-content="Scope: interface design language, complete component system, and handoff into production React + custom CSS layer. The core decision was to replace tables with a reading-first editorial architecture."
                 aria-expanded="false"
                 aria-label="Open Meridian Financial case detail"
               >
@@ -592,9 +595,11 @@
                 </svg>
               </button>
             </article>
-            <article class="bento__card">
+
+            <!-- Row 2: 7 + 5 -->
+            <article class="bento__card bento__card--7">
               <div class="bento__media">
-                <div class="media-frame media-frame--4-3">
+                <div class="media-frame media-frame--16-9">
                   <span class="media-label">Atlas Journal</span>
                 </div>
               </div>
@@ -605,6 +610,10 @@
                   A publishing interface and reading experience built around a
                   single feature: sustained focus.
                 </p>
+                <div class="bento__specs">
+                  <span>Publishing</span><span>Reading experience</span
+                  ><span>2024</span>
+                </div>
               </div>
               <button
                 type="button"
@@ -629,9 +638,10 @@
                 </svg>
               </button>
             </article>
-            <article class="bento__card">
+
+            <article class="bento__card bento__card--5">
               <div class="bento__media">
-                <div class="media-frame media-frame--4-3">
+                <div class="media-frame media-frame--1-1">
                   <span class="media-label">Kestrel</span>
                 </div>
               </div>
@@ -642,6 +652,9 @@
                   A mobile-first operations surface for a 24/7 logistics
                   network, designed for one-handed shift work.
                 </p>
+                <div class="bento__specs">
+                  <span>Operations</span><span>Mobile</span><span>2025</span>
+                </div>
               </div>
               <button
                 type="button"
@@ -649,9 +662,95 @@
                 data-detail-trigger
                 data-detail-title="Kestrel — Case detail"
                 data-detail-eyebrow="Interface · Mobile · 2025"
-                data-detail-content="Scope: mobile UI, state model, and frontend architecture for a live operations console. The design constraint was that every interaction must be reachable one-handed while wearing gloves. We eliminated two secondary states entirely rather than compromise primary actions."
+                data-detail-content="Scope: mobile UI, state model, and frontend architecture for a live operations console. The design constraint was that every interaction must be reachable one-handed while wearing gloves."
                 aria-expanded="false"
                 aria-label="Open Kestrel case detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+
+            <!-- Row 3: 5 + 7 (reversed) -->
+            <article class="bento__card bento__card--5">
+              <div class="bento__media">
+                <div class="media-frame media-frame--1-1">
+                  <span class="media-label">Lumen</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">Engineering</p>
+                <h3 class="bento__title">Lumen</h3>
+                <p class="bento__sub">
+                  A frontend architecture rebuild for an analytics platform —
+                  cutting interaction latency by 63% without changing the design
+                  language.
+                </p>
+                <div class="bento__specs">
+                  <span>Analytics</span><span>Architecture</span
+                  ><span>2024</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Lumen — Case detail"
+                data-detail-eyebrow="Engineering · 2024"
+                data-detail-content="Full frontend architecture rebuild with a fresh design system. The original codebase required 4 framework layers; the new one uses semantic HTML, modern CSS, and vanilla JS modules."
+                aria-expanded="false"
+                aria-label="Open Lumen case detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+
+            <article class="bento__card bento__card--7">
+              <div class="bento__media">
+                <div class="media-frame media-frame--16-9">
+                  <span class="media-label">Fieldnotes</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">Brand · Identity</p>
+                <h3 class="bento__title">Fieldnotes</h3>
+                <p class="bento__sub">
+                  A complete identity system for a research studio — wordmark,
+                  type system, editorial direction, and the brand-to-interface
+                  bridge.
+                </p>
+                <div class="bento__specs">
+                  <span>Identity</span><span>Editorial</span><span>2023</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Fieldnotes — Case detail"
+                data-detail-eyebrow="Brand · Identity · 2023"
+                data-detail-content="Full brand system delivered alongside the digital interface. Wordmark, type pairing, editorial direction, and a componentized design system ready for the client's engineering team."
+                aria-expanded="false"
+                aria-label="Open Fieldnotes case detail"
               >
                 <svg
                   width="14"
@@ -670,7 +769,6 @@
         </div>
       </section>
 
-      <!-- ============ Multi-dot Gallery ============ -->
       <section class="section" aria-label="More from the archive">
         <div class="container-wide">
           <div class="section-header">
@@ -678,30 +776,25 @@
             <h2 class="section-title">Selected smaller engagements.</h2>
           </div>
           <div data-gallery>
-            <div class="hl__track" data-gallery-track>
-              <article class="hl-card hl-card--medium">
+            <div class="carousel-track" data-gallery-track>
+              <article
+                class="hl-card hl-card--medium"
+                style="scroll-snap-align: start"
+              >
                 <div class="hl-card__media">
                   <div class="media-frame media-frame--16-9">
-                    <span class="media-label">Lumen</span>
+                    <span class="media-label">Tessellate</span>
                   </div>
                 </div>
                 <div class="hl-card__body">
-                  <h3 class="hl-card__title">Lumen</h3>
-                  <p class="hl-card__sub">Analytics · 2024</p>
+                  <h3 class="hl-card__title">Tessellate</h3>
+                  <p class="hl-card__sub">Prototyping kit · 2023</p>
                 </div>
               </article>
-              <article class="hl-card hl-card--medium">
-                <div class="hl-card__media">
-                  <div class="media-frame media-frame--16-9">
-                    <span class="media-label">Fieldnotes</span>
-                  </div>
-                </div>
-                <div class="hl-card__body">
-                  <h3 class="hl-card__title">Fieldnotes</h3>
-                  <p class="hl-card__sub">Identity · 2023</p>
-                </div>
-              </article>
-              <article class="hl-card hl-card--medium">
+              <article
+                class="hl-card hl-card--medium"
+                style="scroll-snap-align: start"
+              >
                 <div class="hl-card__media">
                   <div class="media-frame media-frame--16-9">
                     <span class="media-label">Halcyon</span>
@@ -712,15 +805,32 @@
                   <p class="hl-card__sub">Care platform · 2024</p>
                 </div>
               </article>
-              <article class="hl-card hl-card--medium">
+              <article
+                class="hl-card hl-card--medium"
+                style="scroll-snap-align: start"
+              >
                 <div class="hl-card__media">
                   <div class="media-frame media-frame--16-9">
-                    <span class="media-label">Tessellate</span>
+                    <span class="media-label">Northwind</span>
                   </div>
                 </div>
                 <div class="hl-card__body">
-                  <h3 class="hl-card__title">Tessellate</h3>
-                  <p class="hl-card__sub">Prototyping kit · 2023</p>
+                  <h3 class="hl-card__title">Northwind</h3>
+                  <p class="hl-card__sub">Logistics · 2024</p>
+                </div>
+              </article>
+              <article
+                class="hl-card hl-card--medium"
+                style="scroll-snap-align: start"
+              >
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--16-9">
+                    <span class="media-label">Corvid</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <h3 class="hl-card__title">Corvid</h3>
+                  <p class="hl-card__sub">Research · 2023</p>
                 </div>
               </article>
             </div>
@@ -828,8 +938,8 @@
             <ul role="list">
               <li><a href="about.html">About</a></li>
               <li><a href="services.html">Capabilities</a></li>
+              <li><a href="services.html#pricing">Pricing</a></li>
               <li><a href="careers.html">Careers</a></li>
-              <li><a href="labs.html">Labs</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -853,7 +963,6 @@
       </div>
     </footer>
 
-    <!-- Detail modal -->
     <div
       class="detail-modal"
       data-detail-modal
