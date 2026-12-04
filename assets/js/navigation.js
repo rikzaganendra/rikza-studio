@@ -200,8 +200,10 @@
 
       if (currentY <= 80 || currentY < lastScrollY) {
         nav.removeAttribute("data-headroom-hidden");
+        nav.classList.remove("nav-hidden");
       } else if (currentY > lastScrollY) {
         nav.setAttribute("data-headroom-hidden", "true");
+        nav.classList.add("nav-hidden");
       }
       lastScrollY = currentY;
     },

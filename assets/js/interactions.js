@@ -410,6 +410,33 @@
         return best;
       }
 
+      function updatePaddles() {
+        const atStart = track.scrollLeft <= 2;
+        const atEnd =
+          track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        [
+          [prev, atStart],
+          [next, atEnd],
+        ].forEach(([button, disabled]) => {
+          if (!button) return;
+          button.disabled = disabled;
+          button.setAttribute("aria-disabled", disabled ? "true" : "false");
+          button.style.opacity = disabled ? "0.35" : "";
+          button.style.pointerEvents = disabled ? "none" : "";
+        });
+      }
+
+      function scrollByCard(direction) {
+        const item = items[activeIdx] || items[0];
+        if (!item) return;
+        const style = getComputedStyle(track);
+        const gap = parseFloat(style.columnGap || style.gap) || 0;
+        track.scrollBy({
+          left: direction * (item.offsetWidth + gap),
+          behavior: prefersReduced() ? "auto" : "smooth",
+        });
+      }
+
       function tick(ts) {
         if (!playing) return;
         if (!startTs) startTs = ts;
@@ -459,16 +486,12 @@
       if (prev)
         prev.addEventListener("click", () => {
           stopAuto();
-          const idx = Math.max(0, activeIdx - 1);
-          setActive(idx);
-          scrollToIndex(idx);
+          scrollByCard(-1);
         });
       if (next)
         next.addEventListener("click", () => {
           stopAuto();
-          const idx = Math.min(items.length - 1, activeIdx + 1);
-          setActive(idx);
-          scrollToIndex(idx);
+          scrollByCard(1);
         });
       dots.forEach((d, i) =>
         d.addEventListener("click", () => {
@@ -478,6 +501,7 @@
         }),
       );
 
+      track.addEventListener("scroll", updatePaddles, { passive: true });
       track.addEventListener(
         "scroll",
         rafPassive(() => {
@@ -487,6 +511,13 @@
         { passive: true },
       );
 
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(updatePaddles);
+        ro.observe(track);
+      } else {
+        window.addEventListener("resize", updatePaddles, { passive: true });
+      }
+      updatePaddles();
       if (footer) watchOverflow(track, footer);
       startAuto();
     });

@@ -168,40 +168,44 @@
 
 /* ---------- Seamless client marquee ---------- */
 .client-marquee {
+  width: 100%;
   overflow: hidden;
-  padding-block: 28px;
-  background: #000000;
-  color: #86868b;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 8%,
-    #000 92%,
-    transparent
-  );
+  box-sizing: border-box;
+  padding: 36px 0;
+  background: #ffffff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
 .client-marquee__track {
   display: flex;
   width: max-content;
-  gap: 56px;
-  animation: client-marquee-scroll 32s linear infinite;
+  gap: 64px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 8%,
+    #000 92%,
+    transparent 100%
+  );
+  animation: client-marquee-scroll 30s linear infinite;
   transform: translate3d(0, 0, 0);
 }
 .client-marquee__group {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 56px;
+  gap: 64px;
 }
 .client-marquee__name {
-  color: rgba(245, 245, 247, 0.62);
+  color: #1d1d1f;
+  opacity: 0.72;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -212,8 +216,11 @@
   animation-play-state: paused;
 }
 @keyframes client-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
   to {
-    transform: translate3d(calc(-50% - 28px), 0, 0);
+    transform: translate3d(calc(-50% - 32px), 0, 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -266,15 +273,19 @@
 /* ---------- Case study subnav ---------- */
 .subnav-local {
   position: sticky;
-  top: var(--nav-height);
-  z-index: var(--z-sticky);
+  top: var(--nav-height, 48px);
+  z-index: 90;
   height: var(--nav-subnav-height);
-  background: var(--nav-glass-solid);
+  background: rgba(255, 255, 255, 0.88);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   display: flex;
   align-items: center;
+  transition: top 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.global-nav.nav-hidden ~ .subnav-local {
+  top: 0px;
 }
 .subnav-local[hidden] {
   display: none;

@@ -128,7 +128,8 @@
     transform 360ms var(--ease-decelerate);
   will-change: transform;
 }
-.global-nav[data-headroom-hidden="true"] {
+.global-nav[data-headroom-hidden="true"],
+.global-nav.nav-hidden {
   transform: translateY(-100%);
 }
 .global-nav[data-scrolled="true"] {
@@ -169,18 +170,88 @@
 .nav-brand:hover {
   opacity: 0.7;
 }
-.nav-brand__mark {
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  background: var(--text-primary);
-  display: grid;
-  place-items: center;
-  color: var(--bg-canvas);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
+.rikza-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.rikza-logo {
+  display: block;
+}
+.rikza-logo .logo-fold,
+.rikza-logo .logo-base,
+.rikza-logo .logo-node {
+  transition: fill 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rikza-brand:hover .logo-fold {
+  fill: #0051a8;
+}
+.rikza-brand:hover .logo-base,
+.rikza-brand:hover .logo-node {
+  fill: #0071e3;
+}
+.brand-logo--animated .logo-base-wrap {
+  animation: rikzaRevealDown 0.7s var(--ease-decelerate) both;
+}
+.brand-logo--animated .logo-fold {
+  animation: rikzaRevealRight 0.7s var(--ease-decelerate) 0.1s both;
+}
+.brand-logo--animated .logo-head {
+  animation: rikzaRevealRight 0.75s var(--ease-decelerate) 0.16s both;
+}
+.brand-logo--animated .logo-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rikzaNodeIn 0.45s var(--ease-decelerate) both;
+}
+.brand-logo--animated .n1 {
+  animation-delay: 0.28s;
+}
+.brand-logo--animated .n2 {
+  animation-delay: 0.34s;
+}
+.brand-logo--animated .n3 {
+  animation-delay: 0.4s;
+}
+.brand-logo--static,
+.brand-logo--static * {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+}
+@keyframes rikzaRevealDown {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes rikzaRevealRight {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes rikzaNodeIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rikza-logo * {
+    animation: none !important;
+    clip-path: none !important;
+  }
 }
 
 .nav-links {
@@ -1078,7 +1149,8 @@
   max-width: var(--container-wide-padded);
   margin-left: max(0px, calc(var(--bleed-offset) - 24px));
   margin-right: auto;
-  padding: 16px 24px 0;
+  margin-top: 28px;
+  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1089,11 +1161,24 @@
 }
 .hl-paddles {
   display: flex;
+  justify-content: flex-end;
   gap: 12px;
+  margin-left: auto;
 }
 .hl-paddles .gal-paddle {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border: 0;
+  background: #e8e8ed;
+  color: #1d1d1f;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+}
+.hl-paddles .gal-paddle:hover {
+  background: #d2d2d7;
 }
 
 .hl-capsule {

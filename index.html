@@ -28,10 +28,32 @@
 
     <nav class="global-nav" data-nav data-nav-global>
       <div class="nav-inner" data-nav-inner>
-        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
-          ><span class="nav-brand__mark" aria-hidden="true">R</span
-          ><span>Studio Rikza</span></a
-        >
+        <a href="index.html" class="brand-logo brand-logo--animated rikza-brand nav-brand" aria-label="Studio Rikza Home">
+          <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
+            <defs>
+              <mask id="rikza-final-mask-nav">
+                <rect x="0" y="0" width="240" height="240" fill="white" />
+                <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="69" cy="158" r="10.5" fill="black" />
+                <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="70" cy="133" r="10.5" fill="black" />
+                <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="103" cy="139" r="10.5" fill="black" />
+              </mask>
+            </defs>
+            <g>
+              <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
+              <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
+              <g class="logo-base-wrap" mask="url(#rikza-final-mask-nav)">
+                <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
+              </g>
+              <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
+            </g>
+          </svg>
+          <span>Studio Rikza</span>
+        </a>
         <ul class="nav-links" role="list">
           <li>
             <button
@@ -256,7 +278,10 @@
         </div>
       </section>
 
-      <section class="client-marquee" data-theme="dark" aria-label="Selected clients and collaborators">
+      <section
+        class="client-marquee"
+        aria-label="Selected clients and collaborators"
+      >
         <div class="client-marquee__track">
           <div class="client-marquee__group">
             <span class="client-marquee__name">Meridian Financial</span>
@@ -294,7 +319,11 @@
             will feel.
           </p>
         </div>
-        <div class="hl__track" data-highlights-track aria-live="polite">
+        <div
+          class="hl__track carousel-track"
+          data-highlights-track
+          aria-live="polite"
+        >
           <article class="hl-card hl-card--full" data-reveal="card">
             <div class="hl-card__media" data-reveal-media>
               <div class="media-frame media-frame--16-9">
@@ -354,7 +383,7 @@
             </div>
           </article>
         </div>
-        <div class="hl-footer">
+        <div class="hl-footer container-wide">
           <div class="hl-capsule">
             <button
               type="button"
@@ -409,37 +438,17 @@
               type="button"
               class="gal-paddle"
               data-highlights-prev
-              aria-label="Previous highlight"
+              aria-label="Previous project"
             >
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                aria-hidden="true"
-              >
-                <path d="M7.5 2.5L4 6l3.5 3.5" />
-              </svg>
+              &lt;
             </button>
             <button
               type="button"
               class="gal-paddle"
               data-highlights-next
-              aria-label="Next highlight"
+              aria-label="Next project"
             >
-              <svg
-                width="12"
-                height="12"
-                viewBox="0 0 12 12"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.6"
-                aria-hidden="true"
-              >
-                <path d="M4.5 2.5L8 6l-3.5 3.5" />
-              </svg>
+              &gt;
             </button>
           </div>
         </div>
@@ -720,7 +729,32 @@
       <div class="site-footer__inner">
         <div class="footer-grid">
           <div class="footer-brand">
-            <p class="footer-brand__name">Studio Rikza</p>
+            <a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Studio Rikza Home">
+              <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
+                <defs>
+                  <mask id="rikza-final-mask-footer">
+                    <rect x="0" y="0" width="240" height="240" fill="white" />
+                    <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                    <circle cx="69" cy="158" r="10.5" fill="black" />
+                    <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                    <circle cx="70" cy="133" r="10.5" fill="black" />
+                    <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                    <circle cx="103" cy="139" r="10.5" fill="black" />
+                  </mask>
+                </defs>
+                <g>
+                  <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
+                  <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
+                  <g class="logo-base-wrap" mask="url(#rikza-final-mask-footer)">
+                    <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
+                  </g>
+                  <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
+                  <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
+                  <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
+                </g>
+              </svg>
+              <span>Studio Rikza</span>
+            </a>
             <p class="footer-brand__tag">
               An independent studio for interface design, product language, and
               frontend engineering. Working since 2019.
