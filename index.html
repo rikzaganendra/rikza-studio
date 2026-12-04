@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
+      content="width=device-width, initial-scale=1.0"
     />
     <meta
       name="description"
@@ -396,8 +396,10 @@
             type="button"
             class="carousel-paddle"
             data-highlights-prev
-            aria-label="Previous"
-          >&lt;</button>
+            aria-label="Previous highlight"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
           <div class="hl-capsule">
             <button
               type="button"
@@ -451,8 +453,10 @@
             type="button"
             class="carousel-paddle"
             data-highlights-next
-            aria-label="Next"
-          >&gt;</button>
+            aria-label="Next highlight"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
         </div>
       </section>
 
@@ -498,14 +502,18 @@
           </article>
         </div>
         <div class="selected-work__controls container-wide carousel-controls">
-          <button type="button" class="carousel-paddle" data-selected-work-prev aria-label="Previous">&lt;</button>
+          <button type="button" class="carousel-paddle" data-selected-work-prev aria-label="Previous project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
           <div class="hl-capsule" role="tablist" aria-label="Selected work pagination">
             <button class="hl-capsule__dot is-active" data-selected-work-dot type="button" role="tab" aria-selected="true" aria-label="Project 1"></button>
             <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 2"></button>
             <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 3"></button>
             <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 4"></button>
           </div>
-          <button type="button" class="carousel-paddle" data-selected-work-next aria-label="Next">&gt;</button>
+          <button type="button" class="carousel-paddle" data-selected-work-next aria-label="Next project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
         </div>
       </section>
 

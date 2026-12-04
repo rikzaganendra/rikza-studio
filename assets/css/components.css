@@ -1020,20 +1020,23 @@
   color: var(--chip-active-text);
 }
 .cat-bar__arrow {
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-hairline);
-  background: transparent;
-  color: var(--text-primary);
-  display: grid;
-  place-items: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 0;
+  background: #e8e8ed;
+  color: #1d1d1f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-morph);
+  transition:
+    background-color var(--dur-fast) var(--ease-morph),
+    opacity var(--dur-fast) var(--ease-morph);
 }
 .cat-bar__arrow:hover {
-  background: var(--bg-control);
+  background: #d2d2d7;
 }
 .cat-bar__arrow[disabled] {
   opacity: 0.35;
@@ -1045,7 +1048,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: 28px;
 }
 .gal-nav[hidden] {
@@ -1054,19 +1057,21 @@
 .gal-paddle {
   width: 36px;
   height: 36px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-hairline);
-  background: transparent;
-  color: var(--text-primary);
-  display: grid;
-  place-items: center;
+  flex: 0 0 36px;
+  border-radius: 50%;
+  border: 0;
+  background: #e8e8ed;
+  color: #1d1d1f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition:
     background-color var(--dur-fast) var(--ease-morph),
     opacity var(--dur-fast) var(--ease-morph);
 }
 .gal-paddle:hover {
-  background: var(--bg-control);
+  background: #d2d2d7;
 }
 .gal-paddle[disabled] {
   opacity: 0.35;
@@ -1349,12 +1354,9 @@
   border-radius: 50%;
   background: #e8e8ed;
   color: #1d1d1f;
-  font-family: var(--font-body);
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition:
     background-color var(--dur-fast) var(--ease-morph),

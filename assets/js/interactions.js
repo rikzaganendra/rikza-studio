@@ -536,7 +536,10 @@
       if (!items.length) return;
 
       function updateBoundaries() {
-        const atStart = track.scrollLeft <= 2;
+        const firstItemLeft = items[0].getBoundingClientRect().left;
+        const trackLeft = track.getBoundingClientRect().left;
+        const atStart =
+          track.scrollLeft <= 2 || Math.abs(firstItemLeft - trackLeft) <= 2;
         const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
         [
           [prev, atStart],
@@ -551,6 +554,9 @@
       }
 
       function activeIndex() {
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
+          return items.length - 1;
+        }
         const trackLeft = track.getBoundingClientRect().left;
         let closest = 0;
         let closestDistance = Infinity;
