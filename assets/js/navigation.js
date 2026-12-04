@@ -5,7 +5,7 @@
    - 0ms instant swap when already open
    - 180ms close delay when leaving triggers + flyout
    - Full-page backdrop blur
-   - Auto-close on scroll (>24px)
+   - Auto-close on scroll (>20px)
    - Escape closes
    ============================================================ */
 
@@ -22,16 +22,24 @@
     : [];
   const backdrop = document.querySelector("[data-nav-backdrop]");
   const triggers = Array.from(nav.querySelectorAll("[data-nav-trigger]"));
+  if (flyout) {
+    flyout.querySelectorAll(".nav-flyout__list").forEach(function (list) {
+      Array.from(list.children).forEach(function (item, index) {
+        item.style.setProperty("--flyout-delay", index * 28 + "ms");
+      });
+    });
+  }
 
   const HOVER_INTENT_MS = 150;
   const CLOSE_DELAY_MS = 180;
-  const SCROLL_CLOSE_PX = 24;
+  const SCROLL_CLOSE_PX = 20;
   const MOBILE_MQ = window.matchMedia("(min-width: 900px)");
 
   let openTimer = null;
   let closeTimer = null;
   let overBar = false;
   let overFlyout = false;
+  let lastScrollY = window.scrollY;
   const state = {
     open: false,
     panel: null,
@@ -178,14 +186,24 @@
     }
   });
 
-  /* ---------- Auto-close on scroll (>24px delta) ---------- */
+  /* ---------- Headroom and flyout scroll behavior ---------- */
   window.addEventListener(
     "scroll",
     function () {
-      if (!state.open) return;
-      if (Math.abs(window.scrollY - state.scrollYAtOpen) > SCROLL_CLOSE_PX) {
+      const currentY = window.scrollY;
+      if (
+        state.open &&
+        Math.abs(currentY - state.scrollYAtOpen) > SCROLL_CLOSE_PX
+      ) {
         closeFlyout();
       }
+
+      if (currentY <= 80 || currentY < lastScrollY) {
+        nav.removeAttribute("data-headroom-hidden");
+      } else if (currentY > lastScrollY) {
+        nav.setAttribute("data-headroom-hidden", "true");
+      }
+      lastScrollY = currentY;
     },
     { passive: true },
   );

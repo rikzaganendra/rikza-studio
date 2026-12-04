@@ -180,10 +180,28 @@
         ? Array.from(gridsWrap.querySelectorAll("[data-cat-grid]"))
         : [];
 
-      let activeIndex = Math.max(
-        0,
-        tabs.findIndex((t) => t.getAttribute("aria-selected") === "true"),
-      );
+      const params = new URLSearchParams(window.location.search);
+      const requestedTab = params.get("category") || params.get("pillar");
+      const tabValue = (tab) => {
+        const explicitValue = tab.getAttribute("data-cat-tab-value");
+        if (explicitValue) return explicitValue.toLowerCase();
+        const controls = tab.getAttribute("aria-controls") || "";
+        if (controls.startsWith("cat-grid-"))
+          return controls.slice("cat-grid-".length).toLowerCase();
+        return (tab.textContent || "").trim().toLowerCase().replace(/\s+/g, "-");
+      };
+      const requestedIndex = requestedTab
+        ? tabs.findIndex((tab) => tabValue(tab) === requestedTab.toLowerCase())
+        : -1;
+      let activeIndex =
+        requestedIndex >= 0
+          ? requestedIndex
+          : Math.max(
+              0,
+              tabs.findIndex(
+                (t) => t.getAttribute("aria-selected") === "true",
+              ),
+            );
 
       function layoutThumb() {
         const tab = tabs[activeIndex];
@@ -773,6 +791,67 @@
     });
   }
 
+  /* ---------- 11. Hero, scroll reveal, and scrub motion ---------- */
+  function initRevealEngine() {
+    if (prefersReduced()) return;
+
+    const heroElements = Array.from(
+      document.querySelectorAll("[data-hero-reveal]"),
+    );
+    const revealElements = Array.from(
+      document.querySelectorAll('[data-reveal="text"], [data-reveal="card"]'),
+    );
+    const scrubElements = Array.from(
+      document.querySelectorAll("[data-scroll-scrub-text]"),
+    );
+    const canObserve = typeof IntersectionObserver !== "undefined";
+
+    if (canObserve && (heroElements.length || revealElements.length)) {
+      document.documentElement.classList.add("motion-ready");
+
+      const heroDelays = [60, 140, 240, 320];
+      heroElements.forEach((element, index) => {
+        const delay = heroDelays[index] ?? 320;
+        element.style.setProperty("--reveal-delay", delay + "ms");
+      });
+      requestAnimationFrame(() => {
+        heroElements.forEach((element) => element.classList.add("is-revealed"));
+      });
+
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          });
+        },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+      );
+      revealElements.forEach((element) => revealObserver.observe(element));
+    }
+
+    if (!scrubElements.length) return;
+
+    function updateScrubText() {
+      const start = window.innerHeight * 0.82;
+      const range = window.innerHeight * 0.54;
+      scrubElements.forEach((element) => {
+        const progress = clamp(
+          (start - element.getBoundingClientRect().top) / range,
+          0,
+          1,
+        );
+        element.style.opacity = (0.22 + progress * 0.78).toFixed(3);
+      });
+    }
+
+    const onScroll = rafPassive(updateScrubText);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateScrubText();
+  }
+
   /* ---------- BOOT ---------- */
   function boot() {
     [
@@ -786,6 +865,7 @@
       initBenchmark,
       initStickyCompare,
       initConfigurator,
+      initRevealEngine,
     ].forEach((fn) => {
       try {
         fn();

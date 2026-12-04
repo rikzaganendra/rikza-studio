@@ -186,33 +186,50 @@
   }
 
   /* ============================================================
-     WORK ARCHIVE HASH SYNC (additive enhancement)
-     Syncs the category pill's active tab with the URL hash so
-     `work.html#interface` deep-links the correct filter state.
-     Safe no-op unless `[data-work-archive]` markup exists.
+     ARCHIVE LOCATION SYNC
+     Restores category/pillar tabs from query parameters and keeps
+     existing hash-based links working.
      ============================================================ */
-  function initArchiveHashSync() {
-    const arch = document.querySelector("[data-work-archive]");
+  function initArchiveLocationSync() {
+    const arch =
+      document.querySelector("[data-work-archive]") ||
+      document.querySelector("[data-cat-bar]");
     if (!arch) return;
 
     const tabs = Array.from(arch.querySelectorAll("[data-cat-tab]"));
     if (!tabs.length) return;
+    let syncingLocation = false;
 
-    function syncFromHash() {
-      const hash = (window.location.hash || "").replace("#", "").trim();
-      if (!hash) return;
-      const tab = tabs.find(function (t) {
-        const val = t.getAttribute("data-cat-tab-value");
-        if (val) return val === hash;
-        return false;
+    function tabValue(tab) {
+      const explicitValue = tab.getAttribute("data-cat-tab-value");
+      if (explicitValue) return explicitValue.toLowerCase();
+      const controls = tab.getAttribute("aria-controls") || "";
+      if (controls.startsWith("cat-grid-"))
+        return controls.slice("cat-grid-".length).toLowerCase();
+      return (tab.textContent || "").trim().toLowerCase().replace(/\s+/g, "-");
+    }
+
+    function syncFromLocation() {
+      const params = new URLSearchParams(window.location.search);
+      const value =
+        params.get("category") ||
+        params.get("pillar") ||
+        (window.location.hash || "").replace("#", "").trim();
+      if (!value) return;
+      const tab = tabs.find(function (item) {
+        return tabValue(item) === value.toLowerCase();
       });
-      if (tab) tab.click();
+      if (tab) {
+        syncingLocation = true;
+        tab.click();
+        syncingLocation = false;
+      }
     }
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        const val = tab.getAttribute("data-cat-tab-value");
-        if (!val) return;
+        if (syncingLocation) return;
+        const val = tabValue(tab);
         try {
           const url = new URL(window.location.href);
           url.hash = val;
@@ -223,8 +240,9 @@
       });
     });
 
-    window.addEventListener("hashchange", syncFromHash, { passive: true });
-    syncFromHash();
+    window.addEventListener("hashchange", syncFromLocation, { passive: true });
+    window.addEventListener("popstate", syncFromLocation);
+    syncFromLocation();
   }
 
   /* ============================================================
@@ -240,7 +258,7 @@
     });
 
     try {
-      initArchiveHashSync();
+      initArchiveLocationSync();
     } catch (e) {
       console.warn("[filters] archive hash sync", e);
     }

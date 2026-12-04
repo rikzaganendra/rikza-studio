@@ -124,7 +124,12 @@
   color: var(--text-primary);
   transition:
     background-color var(--dur-base) var(--ease-morph),
-    border-color var(--dur-base) var(--ease-morph);
+    border-color var(--dur-base) var(--ease-morph),
+    transform 360ms var(--ease-decelerate);
+  will-change: transform;
+}
+.global-nav[data-headroom-hidden="true"] {
+  transform: translateY(-100%);
 }
 .global-nav[data-scrolled="true"] {
   background: var(--nav-glass-solid);
@@ -357,7 +362,7 @@
 .nav-toggle__bars {
   position: relative;
   width: 17px;
-  height: 12px;
+  height: 9px;
   display: block;
 }
 .nav-toggle__bars span {
@@ -590,6 +595,52 @@
 @media (max-width: 640px) {
   .chapter-item span {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-flyout__list > li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 360ms var(--ease-decelerate),
+      transform 360ms var(--ease-decelerate);
+    transition-delay: var(--flyout-delay, 0ms);
+  }
+  .nav-flyout[data-open="true"] .nav-flyout__list > li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .motion-ready [data-hero-reveal],
+  .motion-ready [data-reveal="text"] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity 750ms var(--ease-decelerate),
+      transform 750ms var(--ease-decelerate);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .motion-ready [data-reveal="card"] {
+    opacity: 0;
+    transform: translateY(28px) scale(0.975);
+    transition:
+      opacity 820ms var(--ease-decelerate),
+      transform 820ms var(--ease-decelerate);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .motion-ready [data-hero-reveal].is-revealed,
+  .motion-ready [data-reveal="text"].is-revealed,
+  .motion-ready [data-reveal="card"].is-revealed {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .motion-ready [data-reveal="card"] [data-reveal-media] {
+    transform: scale(1.06);
+    transition: transform 820ms var(--ease-decelerate) 120ms;
+  }
+  .motion-ready [data-reveal="card"].is-revealed [data-reveal-media] {
+    transform: scale(1);
   }
 }
 
@@ -1600,7 +1651,7 @@
   border-radius: 32px;
   padding: 14px;
   box-shadow:
-    0 30px 80px rgba(0, 0, 0, 0.22),
+    0 16px 40px rgba(0, 0, 0, 0.12),
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   aspect-ratio: 4 / 3;
   position: relative;

@@ -308,6 +308,7 @@ a.link:hover {
 
 /* ---------- Universal horizontal carousel track ---------- */
 .carousel-track {
+  /* The containing layout supplies the centered gutter. */
   width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
@@ -315,9 +316,8 @@ a.link:hover {
   -ms-overflow-style: none;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline-start: var(--bleed-offset);
-  padding-left: var(--bleed-offset);
-  padding-right: var(--bleed-offset);
+  scroll-padding-inline: 0;
+  padding-inline: 0;
   display: flex;
   gap: 20px;
 }
