@@ -52,7 +52,6 @@
               <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
             </g>
           </svg>
-          <span>Studio Rikza</span>
         </a>
         <ul class="nav-links" role="list">
           <li>
@@ -221,22 +220,22 @@
           <p class="nav-curtain__label">Navigate</p>
           <ul class="nav-curtain__list" role="list">
             <li style="--i: 0">
-              <a href="work.html">Work <small>01</small></a>
+              <a href="work.html">Work</a>
             </li>
             <li style="--i: 1">
-              <a href="services.html">Capabilities <small>02</small></a>
+              <a href="services.html">Capabilities</a>
             </li>
             <li style="--i: 2">
-              <a href="about.html">Studio <small>03</small></a>
+              <a href="about.html">Studio</a>
             </li>
             <li style="--i: 3">
-              <a href="labs.html">Labs <small>04</small></a>
+              <a href="labs.html">Labs</a>
             </li>
             <li style="--i: 4">
-              <a href="careers.html">Careers <small>05</small></a>
+              <a href="careers.html">Careers</a>
             </li>
             <li style="--i: 5">
-              <a href="contact.html">Contact <small>06</small></a>
+              <a href="contact.html">Contact</a>
             </li>
           </ul>
         </div>
@@ -278,26 +277,35 @@
         </div>
       </section>
 
-      <section
-        class="client-marquee"
-        aria-label="Selected clients and collaborators"
-      >
-        <div class="client-marquee__track">
-          <div class="client-marquee__group">
-            <span class="client-marquee__name">Meridian Financial</span>
-            <span class="client-marquee__name">Atlas Journal</span>
-            <span class="client-marquee__name">Kestrel</span>
-            <span class="client-marquee__name">Lumen</span>
-            <span class="client-marquee__name">Fieldnotes</span>
-            <span class="client-marquee__name">Halcyon</span>
+      <section class="marquee-viewport" aria-label="Selected clients and collaborators">
+        <div class="marquee-track">
+          <div class="marquee-half">
+            <span class="marquee-name">Meridian Financial</span>
+            <span class="marquee-name">Atlas Journal</span>
+            <span class="marquee-name">Kestrel</span>
+            <span class="marquee-name">Lumen</span>
+            <span class="marquee-name">Fieldnotes</span>
+            <span class="marquee-name">Halcyon</span>
+            <span class="marquee-name">Meridian Financial</span>
+            <span class="marquee-name">Atlas Journal</span>
+            <span class="marquee-name">Kestrel</span>
+            <span class="marquee-name">Lumen</span>
+            <span class="marquee-name">Fieldnotes</span>
+            <span class="marquee-name">Halcyon</span>
           </div>
-          <div class="client-marquee__group" aria-hidden="true">
-            <span class="client-marquee__name">Meridian Financial</span>
-            <span class="client-marquee__name">Atlas Journal</span>
-            <span class="client-marquee__name">Kestrel</span>
-            <span class="client-marquee__name">Lumen</span>
-            <span class="client-marquee__name">Fieldnotes</span>
-            <span class="client-marquee__name">Halcyon</span>
+          <div class="marquee-half marquee-half--duplicate" aria-hidden="true">
+            <span class="marquee-name">Meridian Financial</span>
+            <span class="marquee-name">Atlas Journal</span>
+            <span class="marquee-name">Kestrel</span>
+            <span class="marquee-name">Lumen</span>
+            <span class="marquee-name">Fieldnotes</span>
+            <span class="marquee-name">Halcyon</span>
+            <span class="marquee-name">Meridian Financial</span>
+            <span class="marquee-name">Atlas Journal</span>
+            <span class="marquee-name">Kestrel</span>
+            <span class="marquee-name">Lumen</span>
+            <span class="marquee-name">Fieldnotes</span>
+            <span class="marquee-name">Halcyon</span>
           </div>
         </div>
       </section>
@@ -309,9 +317,9 @@
         aria-label="Interface highlights gallery"
       >
         <div class="container-wide" style="margin-bottom: 32px">
-          <p class="section-eyebrow">Chapter 01 · Interface</p>
-          <h2 class="section-title" data-scroll-scrub-text>
-            A studio practice, captured frame by frame.
+          <h2 class="editorial-headline" data-scroll-scrub-text>
+            <strong>A studio practice, captured frame by frame.</strong>
+            <span>Small decisions, considered all the way through.</span>
           </h2>
           <p class="section-lede" data-reveal="text">
             Fragments of shipped work — the surfaces, the states, the small
@@ -383,7 +391,13 @@
             </div>
           </article>
         </div>
-        <div class="hl-footer container-wide">
+        <div class="hl-footer container-wide carousel-controls">
+          <button
+            type="button"
+            class="carousel-paddle"
+            data-highlights-prev
+            aria-label="Previous"
+          >&lt;</button>
           <div class="hl-capsule">
             <button
               type="button"
@@ -433,24 +447,65 @@
               ></button>
             </div>
           </div>
-          <div class="hl-paddles">
-            <button
-              type="button"
-              class="gal-paddle"
-              data-highlights-prev
-              aria-label="Previous project"
-            >
-              &lt;
-            </button>
-            <button
-              type="button"
-              class="gal-paddle"
-              data-highlights-next
-              aria-label="Next project"
-            >
-              &gt;
-            </button>
+          <button
+            type="button"
+            class="carousel-paddle"
+            data-highlights-next
+            aria-label="Next"
+          >&gt;</button>
+        </div>
+      </section>
+
+      <section class="selected-work" data-selected-work aria-label="Selected work">
+        <div class="container-wide selected-work__header">
+          <h2 class="editorial-headline" data-reveal="text">
+            <strong>Work made to move things forward.</strong>
+            <span>A few collaborations, from first principle to final detail.</span>
+          </h2>
+        </div>
+        <div class="selected-work__track carousel-track" data-selected-work-track>
+          <article class="selected-work-card">
+            <div class="selected-work-card__visual"><span>Meridian</span></div>
+            <div class="selected-work-card__copy">
+              <span class="selected-work-card__category">Interface</span>
+              <h3 class="selected-work-card__title"><a href="case-study.html">A wealth platform shaped around reading.</a></h3>
+              <p class="selected-work-card__description">Editorial clarity for a more considered financial experience.</p>
+            </div>
+          </article>
+          <article class="selected-work-card">
+            <div class="selected-work-card__visual selected-work-card__visual--atlas"><span>Atlas</span></div>
+            <div class="selected-work-card__copy">
+              <span class="selected-work-card__category">Publishing</span>
+              <h3 class="selected-work-card__title"><a href="case-study.html">A journal that gives every story room.</a></h3>
+              <p class="selected-work-card__description">A quiet reading system for a curious audience.</p>
+            </div>
+          </article>
+          <article class="selected-work-card">
+            <div class="selected-work-card__visual selected-work-card__visual--kestrel"><span>Kestrel</span></div>
+            <div class="selected-work-card__copy">
+              <span class="selected-work-card__category">Operations</span>
+              <h3 class="selected-work-card__title"><a href="case-study.html?project=kestrel">A clearer view of work in motion.</a></h3>
+              <p class="selected-work-card__description">Mobile-first tools for teams working across a shift.</p>
+            </div>
+          </article>
+          <article class="selected-work-card">
+            <div class="selected-work-card__visual selected-work-card__visual--lumen"><span>Lumen</span></div>
+            <div class="selected-work-card__copy">
+              <span class="selected-work-card__category">Product</span>
+              <h3 class="selected-work-card__title"><a href="work.html?category=engineering">A warmer way to understand energy.</a></h3>
+              <p class="selected-work-card__description">Useful insight, made approachable through a responsive system.</p>
+            </div>
+          </article>
+        </div>
+        <div class="selected-work__controls container-wide carousel-controls">
+          <button type="button" class="carousel-paddle" data-selected-work-prev aria-label="Previous">&lt;</button>
+          <div class="hl-capsule" role="tablist" aria-label="Selected work pagination">
+            <button class="hl-capsule__dot is-active" data-selected-work-dot type="button" role="tab" aria-selected="true" aria-label="Project 1"></button>
+            <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 2"></button>
+            <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 3"></button>
+            <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 4"></button>
           </div>
+          <button type="button" class="carousel-paddle" data-selected-work-next aria-label="Next">&gt;</button>
         </div>
       </section>
 
@@ -675,7 +730,6 @@
           </div>
           <div class="scrolly__narratives">
             <div class="scrolly__narrative" data-scrolly-narrative>
-              <p class="scrolly__eyebrow">Motion · 01</p>
               <h3 class="scrolly__title">Surface first.</h3>
               <p class="scrolly__copy">
                 An interface should resolve into a single, coherent surface
@@ -683,7 +737,6 @@
               </p>
             </div>
             <div class="scrolly__narrative" data-scrolly-narrative>
-              <p class="scrolly__eyebrow">Motion · 02</p>
               <h3 class="scrolly__title">Explain the change.</h3>
               <p class="scrolly__copy">
                 Every transition answers a question the user hasn't asked yet:
@@ -691,7 +744,6 @@
               </p>
             </div>
             <div class="scrolly__narrative" data-scrolly-narrative>
-              <p class="scrolly__eyebrow">Motion · 03</p>
               <h3 class="scrolly__title">Then, quietly rest.</h3>
               <p class="scrolly__copy">
                 When the interface has nothing more to say, it stops. Silence is

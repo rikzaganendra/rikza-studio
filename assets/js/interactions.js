@@ -523,7 +523,107 @@
     });
   }
 
-  /* ---------- 6. Exclusive accordion ---------- */
+  /* ---------- 6. Selected work carousel ---------- */
+  function initSelectedWorkCarousel() {
+    document.querySelectorAll("[data-selected-work]").forEach((root) => {
+      const track = root.querySelector("[data-selected-work-track]");
+      const prev = root.querySelector("[data-selected-work-prev]");
+      const next = root.querySelector("[data-selected-work-next]");
+      const dots = Array.from(root.querySelectorAll("[data-selected-work-dot]"));
+      if (!track) return;
+
+      const items = Array.from(track.children);
+      if (!items.length) return;
+
+      function updateBoundaries() {
+        const atStart = track.scrollLeft <= 2;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        [
+          [prev, atStart],
+          [next, atEnd],
+        ].forEach(([button, disabled]) => {
+          if (!button) return;
+          button.disabled = disabled;
+          button.setAttribute("aria-disabled", disabled ? "true" : "false");
+          button.style.opacity = disabled ? "0.35" : "";
+          button.style.pointerEvents = disabled ? "none" : "";
+        });
+      }
+
+      function activeIndex() {
+        const trackLeft = track.getBoundingClientRect().left;
+        let closest = 0;
+        let closestDistance = Infinity;
+        items.forEach((item, index) => {
+          const distance = Math.abs(item.getBoundingClientRect().left - trackLeft);
+          if (distance < closestDistance) {
+            closest = index;
+            closestDistance = distance;
+          }
+        });
+        return closest;
+      }
+
+      function updateDots() {
+        const index = activeIndex();
+        dots.forEach((dot, dotIndex) => {
+          const active = dotIndex === index;
+          dot.classList.toggle("is-active", active);
+          dot.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+
+      function scrollByCard(direction) {
+        const item = items[activeIndex()] || items[0];
+        const style = getComputedStyle(track);
+        const gap = parseFloat(style.columnGap || style.gap) || 0;
+        track.scrollBy({
+          left: direction * (item.getBoundingClientRect().width + gap),
+          behavior: prefersReduced() ? "auto" : "smooth",
+        });
+      }
+
+      function scrollToIndex(index) {
+        const item = items[index];
+        if (!item) return;
+        const left =
+          track.scrollLeft +
+          item.getBoundingClientRect().left -
+          track.getBoundingClientRect().left;
+        track.scrollTo({
+          left,
+          behavior: prefersReduced() ? "auto" : "smooth",
+        });
+      }
+
+      prev?.addEventListener("click", () => scrollByCard(-1));
+      next?.addEventListener("click", () => scrollByCard(1));
+      dots.forEach((dot, index) =>
+        dot.addEventListener("click", () => scrollToIndex(index)),
+      );
+      track.addEventListener(
+        "scroll",
+        rafPassive(() => {
+          updateBoundaries();
+          updateDots();
+        }),
+        { passive: true },
+      );
+      if (typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(() => {
+          updateBoundaries();
+          updateDots();
+        });
+        observer.observe(track);
+      } else {
+        window.addEventListener("resize", updateBoundaries, { passive: true });
+      }
+      updateBoundaries();
+      updateDots();
+    });
+  }
+
+  /* ---------- 7. Exclusive accordion ---------- */
   function initExclusiveAccordion() {
     document.querySelectorAll("[data-xacc]").forEach((root) => {
       const rows = Array.from(root.querySelectorAll("[data-xacc-row]"));
@@ -577,7 +677,7 @@
     });
   }
 
-  /* ---------- 7. Detail modal ---------- */
+  /* ---------- 8. Detail modal ---------- */
   function initDetailModal() {
     document.querySelectorAll("[data-detail-modal]").forEach((modal) => {
       const dialog = modal.querySelector("[data-detail-dialog]");
@@ -631,7 +731,101 @@
     });
   }
 
-  /* ---------- 8. Scrollytelling ---------- */
+  /* ---------- 9. Labs playground ---------- */
+  function initLabsPlayground() {
+    document.querySelectorAll("[data-labs-motion-card]").forEach((card) => {
+      const root = card.closest(".labs-sandbox");
+      const replay = root?.querySelector("[data-labs-replay]");
+      const tabs = root
+        ? Array.from(root.querySelectorAll("[data-cat-tab]"))
+        : [];
+      const easing = {
+        decelerate: "cubic-bezier(0.16, 1, 0.3, 1)",
+        morph: "cubic-bezier(0.4, 0, 0.2, 1)",
+        curtain: "cubic-bezier(0.77, 0, 0.175, 1)",
+      };
+
+      function setEasing(tab) {
+        const preset = tab.getAttribute("data-cat-tab-value") || "decelerate";
+        card.style.setProperty(
+          "--labs-ease",
+          easing[preset] || easing.decelerate,
+        );
+      }
+
+      tabs.forEach((tab) =>
+        tab.addEventListener("click", () => {
+          setEasing(tab);
+          replayMotion();
+        }),
+      );
+      function replayMotion() {
+        card.classList.remove("is-replaying");
+        void card.offsetWidth;
+        card.classList.add("is-replaying");
+      }
+      replay?.addEventListener("click", replayMotion);
+      card.addEventListener("animationend", () =>
+        card.classList.remove("is-replaying"),
+      );
+      if (tabs.length) {
+        setEasing(
+          tabs.find((tab) => tab.getAttribute("aria-selected") === "true") ||
+            tabs[0],
+        );
+      }
+    });
+
+    document.querySelectorAll("[data-labs-before-after]").forEach((stage) => {
+      const range = stage.querySelector("[data-labs-compare-range]");
+      if (!range) return;
+      const update = () => {
+        const value = Number(range.value);
+        stage.style.setProperty("--position", value + "%");
+        range.setAttribute("aria-valuetext", value + " percent polished");
+      };
+      range.addEventListener("input", update);
+      update();
+    });
+
+    document.querySelectorAll("[data-labs-accordion]").forEach((accordion) => {
+      const preview = accordion
+        .closest(".labs-mini-accordion")
+        ?.querySelector("[data-labs-accordion-preview]");
+      const triggers = Array.from(
+        accordion.querySelectorAll("[data-labs-preview-state]"),
+      );
+      if (!preview || !triggers.length) return;
+
+      function show(trigger) {
+        const state =
+          trigger.getAttribute("data-labs-preview-state") || "interface";
+        const label =
+          trigger.querySelector(".xacc__title")?.textContent?.trim() || "";
+        preview.classList.remove("is-visible");
+        preview.dataset.state = state;
+        preview.dataset.label = label;
+        requestAnimationFrame(() => preview.classList.add("is-visible"));
+      }
+
+      triggers.forEach((trigger) =>
+        trigger.addEventListener("click", () => {
+          const expanded = triggers.find(
+            (item) => item.getAttribute("aria-expanded") === "true",
+          );
+          show(expanded || triggers[0]);
+        }),
+      );
+      show(
+        triggers.find(
+          (trigger) => trigger.getAttribute("aria-expanded") === "true",
+        ) ||
+          triggers[0],
+      );
+    });
+  }
+
+  /* ---------- 10. Scrollytelling ---------- */
   function initScrollytelling() {
     document.querySelectorAll("[data-scrolly]").forEach((root) => {
       const narratives = Array.from(
@@ -675,7 +869,7 @@
     });
   }
 
-  /* ---------- 9. Benchmark + device frame ---------- */
+  /* ---------- 11. Benchmark + device frame ---------- */
   function initBenchmark() {
     document.querySelectorAll("[data-bench]").forEach((root) => {
       const select = root.querySelector("[data-bench-select]");
@@ -755,7 +949,7 @@
     });
   }
 
-  /* ---------- 10. Compare sticky + generic configurator ---------- */
+  /* ---------- 12. Compare sticky + generic configurator ---------- */
   function initStickyCompare() {
     document.querySelectorAll("[data-compare]").forEach((root) => {
       const header = root.querySelector("[data-compare-header]");
@@ -822,7 +1016,7 @@
     });
   }
 
-  /* ---------- 11. Hero, scroll reveal, and scrub motion ---------- */
+  /* ---------- 13. Hero, scroll reveal, and scrub motion ---------- */
   function initRevealEngine() {
     if (prefersReduced()) return;
 
@@ -917,8 +1111,10 @@
       initCategoryPill,
       initDotCapsule,
       initHighlightsGallery,
+      initSelectedWorkCarousel,
       initExclusiveAccordion,
       initDetailModal,
+      initLabsPlayground,
       initScrollytelling,
       initBenchmark,
       initStickyCompare,

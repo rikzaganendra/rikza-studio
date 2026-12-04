@@ -43,7 +43,6 @@
               <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
             </g>
           </svg>
-          <span>Studio Rikza</span>
         </a>
         <ul class="nav-links" role="list">
           <li>
@@ -212,22 +211,22 @@
           <p class="nav-curtain__label">Navigate</p>
           <ul class="nav-curtain__list" role="list">
             <li style="--i: 0">
-              <a href="work.html">Work <small>01</small></a>
+              <a href="work.html">Work</a>
             </li>
             <li style="--i: 1">
-              <a href="services.html">Capabilities <small>02</small></a>
+              <a href="services.html">Capabilities</a>
             </li>
             <li style="--i: 2">
-              <a href="about.html">Studio <small>03</small></a>
+              <a href="about.html">Studio</a>
             </li>
             <li style="--i: 3">
-              <a href="labs.html">Labs <small>04</small></a>
+              <a href="labs.html">Labs</a>
             </li>
             <li style="--i: 4">
-              <a href="careers.html">Careers <small>05</small></a>
+              <a href="careers.html">Careers</a>
             </li>
             <li style="--i: 5">
-              <a href="contact.html">Contact <small>06</small></a>
+              <a href="contact.html">Contact</a>
             </li>
           </ul>
         </div>
@@ -243,100 +242,245 @@
     </div>
 
     <main id="main">
+      <section class="page-intro labs-intro" data-theme="dark">
+        <div class="page-intro__inner">
+          <h1 class="page-intro__title editorial-headline" data-reveal="text">
+            <strong>A live playground.</strong>
+            <span>Motion, interfaces, and the details between them.</span>
+          </h1>
+          <p class="page-intro__lede" data-reveal="text">
+            Explore working prototypes built with native browser primitives,
+            thoughtful motion, and no external dependencies.
+          </p>
+        </div>
+      </section>
 
-<section class="page-intro" data-theme="dark" style="background:#000;color:#f5f5f7;">
-<div class="page-intro__inner">
-<span class="page-intro__eyebrow" style="color:rgba(245,245,247,0.55);">Labs · Dark Mode</span>
-<h1 class="page-intro__title" data-reveal="text" style="color:#f5f5f7;">A live playground for the primitives we ship.</h1>
-<p class="page-intro__lede" data-reveal="text" style="color:rgba(245,245,247,0.72);">Interface experiments, motion studies, and technical notes from inside the studio. Everything here runs on vanilla CSS and JS — no framework required.</p>
-</div>
-</section>
+      <section class="labs-section" data-theme="dark" aria-label="Motion and easing sandbox">
+        <div class="container-wide">
+          <div class="labs-section__heading">
+            <h2 class="editorial-headline" data-reveal="text">
+              <strong>Motion has a point of view.</strong>
+              <span>Choose an easing and replay the transition.</span>
+            </h2>
+            <p class="labs-section__lede">
+              The same card responds to three timing curves used across the studio.
+            </p>
+          </div>
+          <div class="labs-sandbox">
+            <div class="labs-sandbox__top">
+              <h3 class="labs-sandbox__title">Motion and easing</h3>
+              <div class="cat-bar labs-easing-bar" data-cat-bar>
+                <div
+                  class="cat-pill"
+                  data-cat-pill
+                  role="tablist"
+                  aria-label="Easing preset"
+                  tabindex="0"
+                >
+                  <span class="cat-pill__thumb" data-cat-thumb></span>
+                  <button
+                    type="button"
+                    class="cat-pill__tab is-active"
+                    data-cat-tab
+                    data-cat-tab-value="decelerate"
+                    role="tab"
+                    aria-selected="true"
+                  >Apple Decelerate</button>
+                  <button
+                    type="button"
+                    class="cat-pill__tab"
+                    data-cat-tab
+                    data-cat-tab-value="morph"
+                    role="tab"
+                    aria-selected="false"
+                  >Container Morph</button>
+                  <button
+                    type="button"
+                    class="cat-pill__tab"
+                    data-cat-tab
+                    data-cat-tab-value="curtain"
+                    role="tab"
+                    aria-selected="false"
+                  >Nav Curtain</button>
+                </div>
+              </div>
+            </div>
+            <div class="labs-motion-stage">
+              <div class="labs-motion-card" data-labs-motion-card>
+                <span class="labs-motion-card__label">Studio Rikza</span>
+                <h4 class="labs-motion-card__title">A little movement. A lot of clarity.</h4>
+              </div>
+            </div>
+            <button type="button" class="pill-btn pill-btn--frosted labs-sandbox__replay" data-labs-replay>
+              Replay motion
+            </button>
+          </div>
+        </div>
+      </section>
 
-<section class="labs-section" data-theme="dark" aria-label="Color tokens">
-<div class="container-wide">
-<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Primitive · 01</p>
-<h2 class="section-title" style="color:#f5f5f7;">Surface &amp; accent tokens</h2>
-<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Our dark surface palette. Every value below is exposed as a CSS custom property on `[data-theme="dark"]`.</p>
-<div class="labs-swatch-grid">
-<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#000000;"></div><span class="labs-swatch__label">bg-canvas</span><span class="labs-swatch__value">#000000</span></div>
-<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#1d1d1f;"></div><span class="labs-swatch__label">bg-surface</span><span class="labs-swatch__value">#1D1D1F</span></div>
-<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#2c2c2e;"></div><span class="labs-swatch__label">bg-control</span><span class="labs-swatch__value">#2C2C2E</span></div>
-<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#0071e3;"></div><span class="labs-swatch__label">accent-blue</span><span class="labs-swatch__value">#0071E3</span></div>
-<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#bf4800;"></div><span class="labs-swatch__label">accent-badge</span><span class="labs-swatch__value">#BF4800</span></div>
-<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#f5f5f7;"></div><span class="labs-swatch__label">text-primary</span><span class="labs-swatch__value">#F5F5F7</span></div>
-</div>
-</div>
-</section>
+      <section class="labs-section" data-theme="dark" aria-label="Live component testbench">
+        <div class="container-wide">
+          <div class="labs-section__heading">
+            <h2 class="editorial-headline" data-reveal="text">
+              <strong>Try the interface.</strong>
+              <span>Small interactions, made tangible.</span>
+            </h2>
+          </div>
+          <div class="labs-testbench">
+            <article class="labs-test-card labs-test-card--compare">
+              <h3 class="labs-test-card__heading">From wireframe to finished surface.</h3>
+              <div class="labs-compare__stage" data-labs-before-after>
+                <span class="labs-compare__legend">Wireframe</span>
+                <span class="labs-compare__legend labs-compare__legend--after">Polished</span>
+                <div class="labs-compare__layer labs-compare__layer--raw" aria-hidden="true">
+                  <div class="labs-compare__mock">
+                    <div class="labs-compare__mock-bar"></div>
+                    <div class="labs-compare__mock-title">A useful place to begin.</div>
+                    <div class="labs-compare__mock-line"></div>
+                    <div class="labs-compare__mock-line"></div>
+                    <div class="labs-compare__mock-line"></div>
+                  </div>
+                </div>
+                <div class="labs-compare__layer labs-compare__layer--polished" aria-hidden="true">
+                  <div class="labs-compare__mock">
+                    <div class="labs-compare__mock-bar"></div>
+                    <div class="labs-compare__mock-title">A useful place to begin.</div>
+                    <div class="labs-compare__mock-line"></div>
+                    <div class="labs-compare__mock-line"></div>
+                    <div class="labs-compare__mock-line"></div>
+                  </div>
+                </div>
+                <label class="sr-only" for="labs-compare-range">Reveal the polished interface</label>
+                <input
+                  class="labs-compare__range"
+                  id="labs-compare-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-valuetext="50 percent polished"
+                  data-labs-compare-range
+                >
+              </div>
+            </article>
+            <article class="labs-test-card labs-test-card--accordion">
+              <h3 class="labs-test-card__heading">One choice opens a new view.</h3>
+              <div class="labs-mini-accordion">
+                <div
+                  class="labs-mini-accordion__preview is-visible"
+                  data-labs-accordion-preview
+                  data-state="interface"
+                  data-label="Interface"
+                  aria-hidden="true"
+                ></div>
+                <div class="xacc" data-xacc data-xacc-exclusive="true" data-labs-accordion>
+                  <div class="xacc__row" data-xacc-row>
+                    <button class="xacc__trigger" type="button" data-xacc-trigger data-labs-preview-state="interface" aria-expanded="true">
+                      <span class="xacc__label"><span class="xacc__title">Interface</span><span class="xacc__sub">Clear paths through complex products.</span></span>
+                      <span class="xacc__chev" aria-hidden="true"></span>
+                    </button>
+                    <div class="xacc__panel" data-xacc-panel>
+                      <div class="xacc__panel-inner"><p class="xacc__panel-copy">A responsive preview that changes with each selection.</p></div>
+                    </div>
+                  </div>
+                  <div class="xacc__row" data-xacc-row>
+                    <button class="xacc__trigger" type="button" data-xacc-trigger data-labs-preview-state="motion" aria-expanded="false">
+                      <span class="xacc__label"><span class="xacc__title">Motion</span><span class="xacc__sub">Transitions that clarify what changed.</span></span>
+                      <span class="xacc__chev" aria-hidden="true"></span>
+                    </button>
+                    <div class="xacc__panel" data-xacc-panel>
+                      <div class="xacc__panel-inner"><p class="xacc__panel-copy">A measured transition gives every action a clear result.</p></div>
+                    </div>
+                  </div>
+                  <div class="xacc__row" data-xacc-row>
+                    <button class="xacc__trigger" type="button" data-xacc-trigger data-labs-preview-state="systems" aria-expanded="false">
+                      <span class="xacc__label"><span class="xacc__title">Systems</span><span class="xacc__sub">A language that holds together.</span></span>
+                      <span class="xacc__chev" aria-hidden="true"></span>
+                    </button>
+                    <div class="xacc__panel" data-xacc-panel>
+                      <div class="xacc__panel-inner"><p class="xacc__panel-copy">Reusable decisions keep the whole product coherent.</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
 
-<section class="labs-section" data-theme="dark" aria-label="Type scale">
-<div class="container-wide">
-<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Primitive · 02</p>
-<h2 class="section-title" style="color:#f5f5f7;">Type scale</h2>
-<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Plus Jakarta Sans provides a consistent voice across display, body, and interface labels.</p>
-<div class="labs-type-sample"><p class="labs-type-sample__label">Display · 56 / 700</p><p class="labs-type-sample__demo" style="font-size:56px;font-weight:700;letter-spacing:-0.035em;line-height:1.05;">The interface is the argument.</p></div>
-<div class="labs-type-sample"><p class="labs-type-sample__label">Title · 40 / 700</p><p class="labs-type-sample__demo" style="font-size:40px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;">A small studio, by design.</p></div>
-<div class="labs-type-sample"><p class="labs-type-sample__label">Lead · 21 / 400</p><p class="labs-type-sample__demo" style="font-size:21px;font-weight:400;line-height:1.5;color:rgba(245,245,247,0.72);">We design surfaces that feel inevitable from the moment they load.</p></div>
-<div class="labs-type-sample"><p class="labs-type-sample__label">Interface labels · 13 / 500</p><p class="labs-type-sample__demo" style="font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:0.02em;">01 / 02 / 03 — Index · Specs · Notes</p></div>
-</div>
-</section>
+      <section class="labs-section" data-theme="dark" aria-label="Engineering craft notes">
+        <div class="container-wide">
+          <div class="labs-section__heading">
+            <h2 class="editorial-headline" data-reveal="text">
+              <strong>Craft is what holds up.</strong>
+              <span>Principles behind the things we ship.</span>
+            </h2>
+          </div>
+          <div class="labs-craft-grid">
+            <article class="labs-craft-card labs-craft-card--architecture">
+              <div>
+                <h3 class="labs-craft-card__title">Scroll should feel native.</h3>
+                <p class="labs-craft-card__copy">
+                  Our 60fps approach keeps scroll on the browser’s compositor
+                  and lets native scrolling do its job, preserving responsive
+                  input and steady frame pacing.
+                </p>
+              </div>
+              <button
+                class="bento__trigger"
+                type="button"
+                data-detail-trigger
+                data-detail-eyebrow="Performance"
+                data-detail-title="Native motion, measured carefully."
+                data-detail-content="Scroll-linked work stays lightweight: passive input listeners, requestAnimationFrame scheduling, transform and opacity for visual updates, and no main-thread animation loops that block interaction. The browser remains responsible for scrolling and compositing."
+                aria-label="Read the performance notes"
+                aria-expanded="false"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v10M2 7h10" /></svg>
+              </button>
+            </article>
+            <article class="labs-craft-card labs-craft-card--philosophy">
+              <div>
+                <h3 class="labs-craft-card__title">Less software between an idea and the screen.</h3>
+                <p class="labs-craft-card__copy">
+                  Zero runtime dependencies. Semantic HTML, modern CSS, and a
+                  small set of explicit JavaScript behaviors keep every
+                  interaction understandable and easy to maintain.
+                </p>
+              </div>
+              <button
+                class="bento__trigger"
+                type="button"
+                data-detail-trigger
+                data-detail-eyebrow="Engineering"
+                data-detail-title="A small, deliberate foundation."
+                data-detail-content="The site uses browser-native APIs and a small amount of vanilla JavaScript. That means no runtime framework, no dependency updates, and no abstraction layer between the markup, styles, and interactions. Each behavior has a clear boundary and can be inspected directly."
+                aria-label="Read the engineering notes"
+                aria-expanded="false"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 2v10M2 7h10" /></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
 
-<section class="labs-section" data-theme="dark" aria-label="Interactive primitives">
-<div class="container-wide">
-<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Primitive · 03</p>
-<h2 class="section-title" style="color:#f5f5f7;">Interactive primitives</h2>
-<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">The exact pill buttons, circular controls, and badges used across Studio Rikza surfaces. Try them here.</p>
-<div class="flex gap-3" style="flex-wrap:wrap;margin-bottom:20px;">
-<button type="button" class="pill-btn pill-btn--solid">Solid pill</button>
-<button type="button" class="pill-btn pill-btn--frosted" style="background:rgba(255,255,255,0.14);">Frosted pill</button>
-<button type="button" class="pill-btn pill-btn--outline" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);">Outline pill</button>
-<span class="badge badge--solid">Featured</span>
-</div>
-<div class="flex gap-3" style="margin-bottom:20px;">
-<button type="button" class="circular-control" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);" aria-label="Previous">
-<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
-</button>
-<button type="button" class="circular-control" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);" aria-label="Next">
-<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
-</button>
-<button type="button" class="circular-control" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);" aria-label="Previous" disabled>
-<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
-</button>
-</div>
-</div>
-</section>
-
-<section class="labs-section" data-theme="dark" aria-label="Technical notes">
-<div class="container-wide">
-<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Notes · 04</p>
-<h2 class="section-title" style="color:#f5f5f7;">Technical notes</h2>
-<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Short notes from inside the studio. Written to be useful to the next person who has to defend a similar decision.</p>
-<div class="xacc" data-xacc data-xacc-exclusive="true" style="background:#1d1d1f;color:#f5f5f7;">
-<div class="xacc__row" data-xacc-row style="border-color:rgba(255,255,255,0.08);">
-<button type="button" class="xacc__trigger" data-xacc-trigger aria-expanded="true" style="color:#f5f5f7;">
-<span class="xacc__label"><span class="xacc__title" style="color:#f5f5f7;">The two-phase hamburger morph, explained.</span><span class="xacc__sub" style="color:rgba(245,245,247,0.55);">Sequenced transition timing in CSS.</span></span>
-<span class="xacc__chev" aria-hidden="true"></span>
-</button>
-<div class="xacc__panel" data-xacc-panel><div class="xacc__panel-inner"><div class="xacc__panel-copy" style="color:rgba(245,245,247,0.72);">Most hamburger morphs rotate the bars immediately, which reads as a spin. Apple's pattern is different: the two bars translate to center first (0–160ms), then rotate into the × shape (160–320ms). The reverse plays the same phases in the opposite direction. Achieving this in CSS requires sequencing transition delays per property — top/bottom first on the open path, transform first on the close path — which we implement via the base-state transition declarations.</div></div></div>
-</div>
-<div class="xacc__row" data-xacc-row style="border-color:rgba(255,255,255,0.08);">
-<button type="button" class="xacc__trigger" data-xacc-trigger aria-expanded="false" style="color:#f5f5f7;">
-<span class="xacc__label"><span class="xacc__title" style="color:#f5f5f7;">The bell-curve opacity problem in scrollytelling.</span><span class="xacc__sub" style="color:rgba(245,245,247,0.55);">Why most pinned narratives feel wrong.</span></span>
-<span class="xacc__chev" aria-hidden="true"></span>
-</button>
-<div class="xacc__panel" data-xacc-panel><div class="xacc__panel-inner"><div class="xacc__panel-copy" style="color:rgba(245,245,247,0.72);">Pinned scrollytelling sections look best when the narrative opacity follows a bell curve, not a linear fade. A linear fade holds the text at partial opacity for too long, which reads as uncertain. A bell curve peaks at the mid-point of each narrative and drops to zero by the time the next one begins. Our implementation computes `Math.abs(sectionProgress - i)` for each narrative and maps that to opacity via `Math.max(0, 1 - dist)`, which produces exactly this curve without any easing library.</div></div></div>
-</div>
-<div class="xacc__row" data-xacc-row style="border-color:rgba(255,255,255,0.08);">
-<button type="button" class="xacc__trigger" data-xacc-trigger aria-expanded="false" style="color:#f5f5f7;">
-<span class="xacc__label"><span class="xacc__title" style="color:#f5f5f7;">Coupled carousels share one active index, not one state machine.</span><span class="xacc__sub" style="color:rgba(245,245,247,0.55);">Dual-track choreography without libraries.</span></span>
-<span class="xacc__chev" aria-hidden="true"></span>
-</button>
-<div class="xacc__panel" data-xacc-panel><div class="xacc__panel-inner"><div class="xacc__panel-copy" style="color:rgba(245,245,247,0.72);">When two carousels need to stay synchronized — a hero stage and its thumbnail strip, for example — the temptation is to build a shared state machine. A simpler approach: both tracks compute their current active index from their own scroll position, and both compare that to a shared `activeIndex` variable. Advancing one advances the other via a controlled scroll. The coupling lives in the `setActive` function, not in the scroll listener. This is why drag, auto-advance, and thumbnail click all feel identical to the user: they call the same function.</div></div></div>
-</div>
-</div>
-</div>
-</section>
-
-</main>
+      <div class="detail-modal" data-detail-modal aria-hidden="true">
+        <div
+          class="detail-modal__dialog"
+          data-detail-dialog
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="labs-detail-title"
+          tabindex="-1"
+        >
+          <button class="detail-modal__close" type="button" data-detail-close aria-label="Close details">×</button>
+          <p class="detail-modal__eyebrow" data-detail-eyebrow></p>
+          <h2 class="detail-modal__title" id="labs-detail-title" data-detail-title></h2>
+          <p class="detail-modal__body" data-detail-body></p>
+        </div>
+      </div>
+    </main>
 
 <footer class="site-footer" data-theme="dark" style="background:#1d1d1f;color:#f5f5f7;border-top:1px solid rgba(255,255,255,0.08);">
 <div class="site-footer__inner">
