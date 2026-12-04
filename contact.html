@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Start a project with Studio Rikza — an Apple-style intake form for interface design, brand and frontend engineering engagements."
+    />
+    <title>Start a project — Studio Rikza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-global" data-nav-global>
+      <nav class="nav-inner" aria-label="Global">
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
+          ><span class="nav-brand__mark" aria-hidden="true">R</span
+          ><span>Studio Rikza</span></a
+        >
+        <ul class="nav-links" role="list">
+          <li>
+            <a
+              class="nav-link"
+              href="work.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-work"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Work<span class="nav-link__chev" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href="services.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-capabilities"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Capabilities<span
+                class="nav-link__chev"
+                aria-hidden="true"
+              ></span
+            ></a>
+          </li>
+          <li><a class="nav-link" href="about.html">Studio</a></li>
+          <li><a class="nav-link" href="labs.html">Labs</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-curtain"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
+        </button>
+      </nav>
+    </header>
+
+    <div
+      class="nav-flyout"
+      id="flyout-work"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Selected Work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >Meridian Financial<span
+                  >Editorial interface system for a private wealth
+                  platform</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="case-study.html"
+                >Atlas Journal<span
+                  >Publishing interface and reading experience</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="work.html"
+                >The Work Archive<span
+                  >Browse every case study, filter by discipline</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">Featured</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >See a full case study<span
+                  >Design system, motion, frontend engineering end-to-end</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="labs.html"
+                >Studio Labs<span
+                  >Live UI primitives and technical notes</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-flyout"
+      id="flyout-capabilities"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Capabilities</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html"
+                >Product Design<span
+                  >Interface systems, design language, prototypes</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Brand Identity<span
+                  >Editorial direction, wordmarks, type systems</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Frontend Engineering<span
+                  >Production interfaces, motion, performance</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">How we work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html#process"
+                >Process<span>From concept to shipped product</span></a
+              >
+            </li>
+            <li>
+              <a href="services.html#pricing"
+                >Scope &amp; Investment<span
+                  >Transparent engagement tiers</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="contact.html"
+                >Start a Project<span>Tell us about your product</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-scrim"
+      data-nav-scrim
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="nav-curtain"
+      id="mobile-curtain"
+      data-nav-curtain
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-curtain__inner">
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Navigate</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 0">
+              <a href="work.html">Work <small>01</small></a>
+            </li>
+            <li style="--i: 1">
+              <a href="services.html">Capabilities <small>02</small></a>
+            </li>
+            <li style="--i: 2">
+              <a href="about.html">Studio <small>03</small></a>
+            </li>
+            <li style="--i: 3">
+              <a href="labs.html">Labs <small>04</small></a>
+            </li>
+            <li style="--i: 4">
+              <a href="careers.html">Careers <small>05</small></a>
+            </li>
+            <li style="--i: 5">
+              <a href="contact.html">Contact <small>06</small></a>
+            </li>
+          </ul>
+        </div>
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Begin</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 6">
+              <a href="contact.html">Start a project <small>→</small></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="page-intro">
+        <div class="page-intro__inner">
+          <span class="page-intro__eyebrow"
+            >Start a project · Q1 2026 openings</span
+          >
+          <h1 class="page-intro__title">Tell us what you are building.</h1>
+          <p class="page-intro__lede">
+            We take on a small number of engagements each quarter. The most
+            useful first step is a short intake — we will reply within two
+            business days with either a scope review or a gentle no.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="section section--flush-top"
+        aria-label="Project intake form"
+      >
+        <div class="container-wide" style="max-width: 820px">
+          <form class="intake-form" id="intakeForm" novalidate>
+            <div class="intake-group">
+              <p class="intake-group__label">
+                <span class="intake-group__index">01</span>What do you need
+                most?
+              </p>
+              <div
+                class="pill-selector"
+                role="radiogroup"
+                aria-label="Primary service"
+              >
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="service"
+                    id="svc-interface"
+                    value="interface"
+                    required
+                  /><label for="svc-interface">Interface design</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="service"
+                    id="svc-brand"
+                    value="brand"
+                  /><label for="svc-brand">Brand identity</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="service"
+                    id="svc-frontend"
+                    value="frontend"
+                  /><label for="svc-frontend">Frontend engineering</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="service"
+                    id="svc-full"
+                    value="full"
+                  /><label for="svc-full">Full product surface</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="intake-group">
+              <p class="intake-group__label">
+                <span class="intake-group__index">02</span>When do you want to
+                start?
+              </p>
+              <div
+                class="pill-selector"
+                role="radiogroup"
+                aria-label="Timeline"
+              >
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="timeline"
+                    id="tl-now"
+                    value="now"
+                    required
+                  /><label for="tl-now">Now</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="timeline"
+                    id="tl-month"
+                    value="month"
+                  /><label for="tl-month">This month</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="timeline"
+                    id="tl-quarter"
+                    value="quarter"
+                  /><label for="tl-quarter">This quarter</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="timeline"
+                    id="tl-explore"
+                    value="explore"
+                  /><label for="tl-explore">Just exploring</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="intake-group">
+              <p class="intake-group__label">
+                <span class="intake-group__index">03</span>What is your
+                investment range?
+              </p>
+              <div
+                class="pill-selector"
+                role="radiogroup"
+                aria-label="Investment range"
+              >
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="investment"
+                    id="inv-20"
+                    value="20-40"
+                    required
+                  /><label for="inv-20">$20k – $40k</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="investment"
+                    id="inv-40"
+                    value="40-80"
+                  /><label for="inv-40">$40k – $80k</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="investment"
+                    id="inv-80"
+                    value="80-150"
+                  /><label for="inv-80">$80k – $150k</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="investment"
+                    id="inv-150"
+                    value="150+"
+                  /><label for="inv-150">$150k+</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="intake-group">
+              <div class="intake-row">
+                <div class="intake-field">
+                  <label for="intake-name">Your name</label>
+                  <input
+                    type="text"
+                    id="intake-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                    aria-describedby="intake-name-error"
+                  />
+                  <span
+                    class="intake-field__error"
+                    id="intake-name-error"
+                    aria-live="polite"
+                  ></span>
+                </div>
+                <div class="intake-field">
+                  <label for="intake-email">Email</label>
+                  <input
+                    type="email"
+                    id="intake-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                    aria-describedby="intake-email-error"
+                  />
+                  <span
+                    class="intake-field__error"
+                    id="intake-email-error"
+                    aria-live="polite"
+                  ></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="intake-group">
+              <div class="intake-field">
+                <label for="intake-company">Company / product</label>
+                <input
+                  type="text"
+                  id="intake-company"
+                  name="company"
+                  autocomplete="organization"
+                />
+              </div>
+            </div>
+
+            <div class="intake-group">
+              <div class="intake-field">
+                <label for="intake-brief">What are you building?</label>
+                <textarea
+                  id="intake-brief"
+                  name="brief"
+                  placeholder="A short paragraph is enough. What does the product do? Who is it for? What is the current state of the surface?"
+                  aria-describedby="intake-brief-error"
+                ></textarea>
+                <span
+                  class="intake-field__error"
+                  id="intake-brief-error"
+                  aria-live="polite"
+                ></span>
+              </div>
+            </div>
+
+            <div class="intake-submit">
+              <p class="intake-summary" id="intakeSummary">
+                Complete the fields above to send your brief.
+              </p>
+              <button type="submit" class="pill-btn pill-btn--solid">
+                Send brief
+              </button>
+            </div>
+            <p
+              id="intakeSuccess"
+              aria-live="polite"
+              style="
+                display: none;
+                font-size: 14px;
+                color: var(--accent-green);
+                margin-top: 16px;
+              "
+            >
+              Thanks — your brief has been recorded locally. We will reply
+              within two business days.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section section--surface" aria-label="Direct contact">
+        <div class="container-wide" style="max-width: 820px">
+          <p class="section-eyebrow">Direct contact</p>
+          <h2 class="section-title">Prefer email?</h2>
+          <p class="section-lede">
+            You can skip the form and email us at
+            <a class="link" href="mailto:hello@studio-rikza.com"
+              >hello@studio-rikza.com</a
+            >. Include a short paragraph about the product and a link if you
+            have one. We reply to every email.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Studio Rikza</p>
+            <p class="footer-brand__tag">
+              An independent studio for interface design, product language, and
+              frontend engineering. Working since 2019.
+            </p>
+            <p class="footer-brand__meta">
+              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Work</p>
+            <ul role="list">
+              <li><a href="work.html">Archive</a></li>
+              <li><a href="case-study.html">Meridian Financial</a></li>
+              <li><a href="case-study.html">Atlas Journal</a></li>
+              <li><a href="case-study.html">Kestrel</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Studio</p>
+            <ul role="list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Capabilities</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="labs.html">Labs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Connect</p>
+            <ul role="list">
+              <li><a href="contact.html">Start a project</a></li>
+              <li>
+                <a href="mailto:hello@studio-rikza.com"
+                  >hello@studio-rikza.com</a
+                >
+              </li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Studio Rikza. All rights reserved.</span
+          ><span>Design &amp; code in-house.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
+    <script src="assets/js/forms.js" defer></script>
+  </body>
+</html>

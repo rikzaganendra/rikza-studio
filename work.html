@@ -1,0 +1,904 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Studio Rikza — a curated archive of interface design, brand identity and frontend engineering work."
+    />
+    <title>Work — Studio Rikza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-global" data-nav-global>
+      <nav class="nav-inner" aria-label="Global">
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
+          ><span class="nav-brand__mark" aria-hidden="true">R</span
+          ><span>Studio Rikza</span></a
+        >
+        <ul class="nav-links" role="list">
+          <li>
+            <a
+              class="nav-link"
+              href="work.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-work"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Work<span class="nav-link__chev" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href="services.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-capabilities"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Capabilities<span
+                class="nav-link__chev"
+                aria-hidden="true"
+              ></span
+            ></a>
+          </li>
+          <li><a class="nav-link" href="about.html">Studio</a></li>
+          <li><a class="nav-link" href="labs.html">Labs</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-curtain"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
+        </button>
+      </nav>
+    </header>
+
+    <div
+      class="nav-flyout"
+      id="flyout-work"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Selected Work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >Meridian Financial<span
+                  >Editorial interface system for a private wealth
+                  platform</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="case-study.html"
+                >Atlas Journal<span
+                  >Publishing interface and reading experience</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="work.html"
+                >The Work Archive<span
+                  >Browse every case study, filter by discipline</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">Featured</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >See a full case study<span
+                  >Design system, motion, frontend engineering end-to-end</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="labs.html"
+                >Studio Labs<span
+                  >Live UI primitives and technical notes</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-flyout"
+      id="flyout-capabilities"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Capabilities</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html"
+                >Product Design<span
+                  >Interface systems, design language, prototypes</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Brand Identity<span
+                  >Editorial direction, wordmarks, type systems</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Frontend Engineering<span
+                  >Production interfaces, motion, performance</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">How we work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html#process"
+                >Process<span>From concept to shipped product</span></a
+              >
+            </li>
+            <li>
+              <a href="services.html#pricing"
+                >Scope &amp; Investment<span
+                  >Transparent engagement tiers</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="contact.html"
+                >Start a Project<span>Tell us about your product</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-scrim"
+      data-nav-scrim
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="nav-curtain"
+      id="mobile-curtain"
+      data-nav-curtain
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-curtain__inner">
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Navigate</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 0">
+              <a href="work.html">Work <small>01</small></a>
+            </li>
+            <li style="--i: 1">
+              <a href="services.html">Capabilities <small>02</small></a>
+            </li>
+            <li style="--i: 2">
+              <a href="about.html">Studio <small>03</small></a>
+            </li>
+            <li style="--i: 3">
+              <a href="labs.html">Labs <small>04</small></a>
+            </li>
+            <li style="--i: 4">
+              <a href="careers.html">Careers <small>05</small></a>
+            </li>
+            <li style="--i: 5">
+              <a href="contact.html">Contact <small>06</small></a>
+            </li>
+          </ul>
+        </div>
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Begin</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 6">
+              <a href="contact.html">Start a project <small>→</small></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="page-intro">
+        <div class="page-intro__inner">
+          <span class="page-intro__eyebrow">Archive · 2019 — 2026</span>
+          <h1 class="page-intro__title">
+            Every project is a small argument about how interfaces should feel.
+          </h1>
+          <p class="page-intro__lede">
+            A filtered archive of shipped work. Each case study is written to be
+            useful to the next person who has to defend a similar decision.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ Category Pill + Grids ============ -->
+      <section
+        class="section section--tight section--flush-top"
+        aria-label="Work by discipline"
+      >
+        <div class="container-wide">
+          <div data-cat-bar class="cat-bar">
+            <button
+              type="button"
+              class="cat-bar__arrow"
+              data-cat-prev
+              aria-label="Previous category"
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M7.5 2.5L4 6l3.5 3.5" />
+              </svg>
+            </button>
+            <div
+              class="cat-pill"
+              data-cat-pill
+              role="tablist"
+              aria-label="Filter work by discipline"
+            >
+              <span
+                class="cat-pill__thumb"
+                data-cat-thumb
+                aria-hidden="true"
+              ></span>
+              <button
+                type="button"
+                class="cat-pill__tab is-active"
+                data-cat-tab
+                role="tab"
+                aria-selected="true"
+                aria-controls="cat-grid-all"
+              >
+                All work
+              </button>
+              <button
+                type="button"
+                class="cat-pill__tab"
+                data-cat-tab
+                role="tab"
+                aria-selected="false"
+                aria-controls="cat-grid-interface"
+                tabindex="-1"
+              >
+                Interface
+              </button>
+              <button
+                type="button"
+                class="cat-pill__tab"
+                data-cat-tab
+                role="tab"
+                aria-selected="false"
+                aria-controls="cat-grid-brand"
+                tabindex="-1"
+              >
+                Brand
+              </button>
+              <button
+                type="button"
+                class="cat-pill__tab"
+                data-cat-tab
+                role="tab"
+                aria-selected="false"
+                aria-controls="cat-grid-engineering"
+                tabindex="-1"
+              >
+                Engineering
+              </button>
+            </div>
+            <button
+              type="button"
+              class="cat-bar__arrow"
+              data-cat-next
+              aria-label="Next category"
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M4.5 2.5L8 6l-3.5 3.5" />
+              </svg>
+            </button>
+          </div>
+
+          <div data-cat-grid id="cat-grid-all" aria-hidden="false">
+            <div class="grid grid-3">
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Meridian Financial</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Interface</p>
+                  <h3 class="hl-card__title">Meridian Financial</h3>
+                  <p class="hl-card__sub">
+                    Wealth platform · Design system · Frontend
+                  </p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Atlas Journal</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Brand</p>
+                  <h3 class="hl-card__title">Atlas Journal</h3>
+                  <p class="hl-card__sub">Publishing · Reading experience</p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Kestrel</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Interface</p>
+                  <h3 class="hl-card__title">Kestrel</h3>
+                  <p class="hl-card__sub">Operations · Mobile · Frontend</p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Lumen</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Engineering</p>
+                  <h3 class="hl-card__title">Lumen</h3>
+                  <p class="hl-card__sub">Analytics · Frontend architecture</p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Fieldnotes</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Brand</p>
+                  <h3 class="hl-card__title">Fieldnotes</h3>
+                  <p class="hl-card__sub">Identity · Editorial system</p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Halcyon</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Interface</p>
+                  <h3 class="hl-card__title">Halcyon</h3>
+                  <p class="hl-card__sub">Care platform · Design system</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div data-cat-grid id="cat-grid-interface" aria-hidden="true" hidden>
+            <div class="grid grid-3">
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Meridian Financial</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Interface</p>
+                  <h3 class="hl-card__title">Meridian Financial</h3>
+                  <p class="hl-card__sub">Wealth platform</p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Kestrel</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Interface</p>
+                  <h3 class="hl-card__title">Kestrel</h3>
+                  <p class="hl-card__sub">Operations · Mobile</p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Halcyon</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Interface</p>
+                  <h3 class="hl-card__title">Halcyon</h3>
+                  <p class="hl-card__sub">Care platform</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div data-cat-grid id="cat-grid-brand" aria-hidden="true" hidden>
+            <div class="grid grid-3">
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Atlas Journal</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Brand</p>
+                  <h3 class="hl-card__title">Atlas Journal</h3>
+                  <p class="hl-card__sub">Publishing</p>
+                </div>
+              </article>
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Fieldnotes</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Brand</p>
+                  <h3 class="hl-card__title">Fieldnotes</h3>
+                  <p class="hl-card__sub">Identity system</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div
+            data-cat-grid
+            id="cat-grid-engineering"
+            aria-hidden="true"
+            hidden
+          >
+            <div class="grid grid-3">
+              <article class="hl-card">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--4-3">
+                    <span class="media-label">Lumen</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <p class="badge">Engineering</p>
+                  <h3 class="hl-card__title">Lumen</h3>
+                  <p class="hl-card__sub">Analytics architecture</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Asymmetric Bento Showcase ============ -->
+      <section
+        class="section section--surface"
+        aria-label="Featured case studies"
+      >
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">Featured · Bento</p>
+            <h2 class="section-title">
+              The three projects we recommend starting with.
+            </h2>
+            <p class="section-lede">
+              Each card opens a short-form detail on what we were solving, what
+              we shipped, and what we would change if we ran it again.
+            </p>
+          </div>
+          <div class="bento">
+            <article class="bento__card bento__card--full">
+              <div class="bento__media">
+                <div class="media-frame media-frame--21-9">
+                  <span class="media-label">Meridian Financial · Flagship</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">Interface · 2025</p>
+                <h3 class="bento__title">
+                  Meridian Financial — a private wealth platform rebuilt from
+                  first principles.
+                </h3>
+                <p class="bento__sub">
+                  We replaced a table-heavy dashboard with a reading-first
+                  surface. Typography, motion, and state architecture,
+                  engineered end-to-end.
+                </p>
+                <div class="bento__specs">
+                  <span>Interface design</span><span>Design system</span
+                  ><span>Frontend engineering</span><span>6 months</span>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Meridian Financial — Case detail"
+                data-detail-eyebrow="Interface · 2025"
+                data-detail-content="Scope: interface design language, complete component system, and handoff into production React + custom CSS layer. The core decision was to replace tables with a reading-first editorial architecture. What we'd change: we would ship the reduced-motion fallback set two sprints earlier than we did."
+                aria-expanded="false"
+                aria-label="Open Meridian Financial case detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+            <article class="bento__card">
+              <div class="bento__media">
+                <div class="media-frame media-frame--4-3">
+                  <span class="media-label">Atlas Journal</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">Brand · Editorial</p>
+                <h3 class="bento__title">Atlas Journal</h3>
+                <p class="bento__sub">
+                  A publishing interface and reading experience built around a
+                  single feature: sustained focus.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Atlas Journal — Case detail"
+                data-detail-eyebrow="Brand · Editorial · 2024"
+                data-detail-content="Scope: reading experience, responsive type system, brand identity for the journal's digital surface. Delivered as semantic HTML + minimal JS. The typography scale is set so that no line ever exceeds 68 characters at any breakpoint."
+                aria-expanded="false"
+                aria-label="Open Atlas Journal case detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+            <article class="bento__card">
+              <div class="bento__media">
+                <div class="media-frame media-frame--4-3">
+                  <span class="media-label">Kestrel</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">Interface · Mobile</p>
+                <h3 class="bento__title">Kestrel</h3>
+                <p class="bento__sub">
+                  A mobile-first operations surface for a 24/7 logistics
+                  network, designed for one-handed shift work.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Kestrel — Case detail"
+                data-detail-eyebrow="Interface · Mobile · 2025"
+                data-detail-content="Scope: mobile UI, state model, and frontend architecture for a live operations console. The design constraint was that every interaction must be reachable one-handed while wearing gloves. We eliminated two secondary states entirely rather than compromise primary actions."
+                aria-expanded="false"
+                aria-label="Open Kestrel case detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Multi-dot Gallery ============ -->
+      <section class="section" aria-label="More from the archive">
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">More from the archive</p>
+            <h2 class="section-title">Selected smaller engagements.</h2>
+          </div>
+          <div data-gallery>
+            <div class="hl__track" data-gallery-track>
+              <article class="hl-card hl-card--medium">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--16-9">
+                    <span class="media-label">Lumen</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <h3 class="hl-card__title">Lumen</h3>
+                  <p class="hl-card__sub">Analytics · 2024</p>
+                </div>
+              </article>
+              <article class="hl-card hl-card--medium">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--16-9">
+                    <span class="media-label">Fieldnotes</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <h3 class="hl-card__title">Fieldnotes</h3>
+                  <p class="hl-card__sub">Identity · 2023</p>
+                </div>
+              </article>
+              <article class="hl-card hl-card--medium">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--16-9">
+                    <span class="media-label">Halcyon</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <h3 class="hl-card__title">Halcyon</h3>
+                  <p class="hl-card__sub">Care platform · 2024</p>
+                </div>
+              </article>
+              <article class="hl-card hl-card--medium">
+                <div class="hl-card__media">
+                  <div class="media-frame media-frame--16-9">
+                    <span class="media-label">Tessellate</span>
+                  </div>
+                </div>
+                <div class="hl-card__body">
+                  <h3 class="hl-card__title">Tessellate</h3>
+                  <p class="hl-card__sub">Prototyping kit · 2023</p>
+                </div>
+              </article>
+            </div>
+            <div class="gal-nav">
+              <button
+                type="button"
+                class="gal-paddle"
+                data-gallery-prev
+                aria-label="Previous"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7.5 2.5L4 6l3.5 3.5" />
+                </svg>
+              </button>
+              <div
+                class="dot-capsule"
+                role="tablist"
+                aria-label="Gallery pagination"
+              >
+                <button
+                  class="dot-capsule__dot is-active"
+                  data-gallery-dot
+                  role="tab"
+                  aria-selected="true"
+                  aria-label="Slide 1"
+                ></button>
+                <button
+                  class="dot-capsule__dot"
+                  data-gallery-dot
+                  role="tab"
+                  aria-selected="false"
+                  aria-label="Slide 2"
+                ></button>
+                <button
+                  class="dot-capsule__dot"
+                  data-gallery-dot
+                  role="tab"
+                  aria-selected="false"
+                  aria-label="Slide 3"
+                ></button>
+                <button
+                  class="dot-capsule__dot"
+                  data-gallery-dot
+                  role="tab"
+                  aria-selected="false"
+                  aria-label="Slide 4"
+                ></button>
+              </div>
+              <button
+                type="button"
+                class="gal-paddle"
+                data-gallery-next
+                aria-label="Next"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M4.5 2.5L8 6l-3.5 3.5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Studio Rikza</p>
+            <p class="footer-brand__tag">
+              An independent studio for interface design, product language, and
+              frontend engineering. Working since 2019.
+            </p>
+            <p class="footer-brand__meta">
+              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Work</p>
+            <ul role="list">
+              <li><a href="work.html">Archive</a></li>
+              <li><a href="case-study.html">Meridian Financial</a></li>
+              <li><a href="case-study.html">Atlas Journal</a></li>
+              <li><a href="case-study.html">Kestrel</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Studio</p>
+            <ul role="list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Capabilities</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="labs.html">Labs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Connect</p>
+            <ul role="list">
+              <li><a href="contact.html">Start a project</a></li>
+              <li>
+                <a href="mailto:hello@studio-rikza.com"
+                  >hello@studio-rikza.com</a
+                >
+              </li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Studio Rikza. All rights reserved.</span
+          ><span>Design &amp; code in-house.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Detail modal -->
+    <div
+      class="detail-modal"
+      data-detail-modal
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+    >
+      <div
+        class="detail-modal__dialog"
+        data-detail-dialog
+        tabindex="-1"
+        role="document"
+      >
+        <button
+          type="button"
+          class="detail-modal__close"
+          data-detail-close
+          aria-label="Close detail"
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M2 2l8 8M10 2l-8 8" />
+          </svg>
+        </button>
+        <p class="detail-modal__eyebrow" data-detail-eyebrow>Detail</p>
+        <h2
+          class="detail-modal__title"
+          id="detail-modal-title"
+          data-detail-title
+        >
+          Project
+        </h2>
+        <p class="detail-modal__body" data-detail-body></p>
+      </div>
+    </div>
+
+    <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
+  </body>
+</html>

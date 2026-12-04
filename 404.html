@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="description" content="Page not found — Studio Rikza" />
+    <title>Not found — Studio Rikza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-global" data-nav-global>
+      <nav class="nav-inner" aria-label="Global">
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
+          ><span class="nav-brand__mark" aria-hidden="true">R</span
+          ><span>Studio Rikza</span></a
+        >
+        <ul class="nav-links" role="list">
+          <li>
+            <a
+              class="nav-link"
+              href="work.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-work"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Work<span class="nav-link__chev" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href="services.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-capabilities"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Capabilities<span
+                class="nav-link__chev"
+                aria-hidden="true"
+              ></span
+            ></a>
+          </li>
+          <li><a class="nav-link" href="about.html">Studio</a></li>
+          <li><a class="nav-link" href="labs.html">Labs</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-curtain"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
+        </button>
+      </nav>
+    </header>
+
+    <div
+      class="nav-flyout"
+      id="flyout-work"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Selected Work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >Meridian Financial<span
+                  >Editorial interface system for a private wealth
+                  platform</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="case-study.html"
+                >Atlas Journal<span
+                  >Publishing interface and reading experience</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="work.html"
+                >The Work Archive<span
+                  >Browse every case study, filter by discipline</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">Featured</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >See a full case study<span
+                  >Design system, motion, frontend engineering end-to-end</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="labs.html"
+                >Studio Labs<span
+                  >Live UI primitives and technical notes</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-flyout"
+      id="flyout-capabilities"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Capabilities</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html"
+                >Product Design<span
+                  >Interface systems, design language, prototypes</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Brand Identity<span
+                  >Editorial direction, wordmarks, type systems</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Frontend Engineering<span
+                  >Production interfaces, motion, performance</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">How we work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html#process"
+                >Process<span>From concept to shipped product</span></a
+              >
+            </li>
+            <li>
+              <a href="services.html#pricing"
+                >Scope &amp; Investment<span
+                  >Transparent engagement tiers</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="contact.html"
+                >Start a Project<span>Tell us about your product</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-scrim"
+      data-nav-scrim
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="nav-curtain"
+      id="mobile-curtain"
+      data-nav-curtain
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-curtain__inner">
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Navigate</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 0">
+              <a href="work.html">Work <small>01</small></a>
+            </li>
+            <li style="--i: 1">
+              <a href="services.html">Capabilities <small>02</small></a>
+            </li>
+            <li style="--i: 2">
+              <a href="about.html">Studio <small>03</small></a>
+            </li>
+            <li style="--i: 3">
+              <a href="labs.html">Labs <small>04</small></a>
+            </li>
+            <li style="--i: 4">
+              <a href="careers.html">Careers <small>05</small></a>
+            </li>
+            <li style="--i: 5">
+              <a href="contact.html">Contact <small>06</small></a>
+            </li>
+          </ul>
+        </div>
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Begin</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 6">
+              <a href="contact.html">Start a project <small>→</small></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="error-page" aria-label="Page not found">
+        <div class="error-page__inner">
+          <p class="error-page__code">404</p>
+          <h1 class="error-page__title">This page has moved on.</h1>
+          <p class="error-page__lede">
+            The page you were looking for does not exist here — maybe it moved,
+            maybe it was never written, maybe the link is old. The work is still
+            where you left it.
+          </p>
+          <div class="flex-center gap-3" style="flex-wrap: wrap">
+            <a class="pill-btn pill-btn--solid" href="index.html"
+              >Back to home</a
+            >
+            <a class="pill-btn pill-btn--outline" href="work.html"
+              >See the archive</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Studio Rikza</p>
+            <p class="footer-brand__tag">
+              An independent studio for interface design, product language, and
+              frontend engineering. Working since 2019.
+            </p>
+            <p class="footer-brand__meta">
+              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Work</p>
+            <ul role="list">
+              <li><a href="work.html">Archive</a></li>
+              <li><a href="case-study.html">Meridian Financial</a></li>
+              <li><a href="case-study.html">Atlas Journal</a></li>
+              <li><a href="case-study.html">Kestrel</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Studio</p>
+            <ul role="list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Capabilities</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="labs.html">Labs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Connect</p>
+            <ul role="list">
+              <li><a href="contact.html">Start a project</a></li>
+              <li>
+                <a href="mailto:hello@studio-rikza.com"
+                  >hello@studio-rikza.com</a
+                >
+              </li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Studio Rikza. All rights reserved.</span
+          ><span>Design &amp; code in-house.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
+  </body>
+</html>

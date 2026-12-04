@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="About Studio Rikza — an independent studio for interface design, brand identity and frontend engineering."
+    />
+    <title>Studio — Studio Rikza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-global" data-nav-global>
+      <nav class="nav-inner" aria-label="Global">
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
+          ><span class="nav-brand__mark" aria-hidden="true">R</span
+          ><span>Studio Rikza</span></a
+        >
+        <ul class="nav-links" role="list">
+          <li>
+            <a
+              class="nav-link"
+              href="work.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-work"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Work<span class="nav-link__chev" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href="services.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-capabilities"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Capabilities<span
+                class="nav-link__chev"
+                aria-hidden="true"
+              ></span
+            ></a>
+          </li>
+          <li><a class="nav-link" href="about.html">Studio</a></li>
+          <li><a class="nav-link" href="labs.html">Labs</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-curtain"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
+        </button>
+      </nav>
+    </header>
+
+    <div
+      class="nav-flyout"
+      id="flyout-work"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Selected Work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >Meridian Financial<span
+                  >Editorial interface system for a private wealth
+                  platform</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="case-study.html"
+                >Atlas Journal<span
+                  >Publishing interface and reading experience</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="work.html"
+                >The Work Archive<span
+                  >Browse every case study, filter by discipline</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">Featured</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >See a full case study<span
+                  >Design system, motion, frontend engineering end-to-end</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="labs.html"
+                >Studio Labs<span
+                  >Live UI primitives and technical notes</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-flyout"
+      id="flyout-capabilities"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Capabilities</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html"
+                >Product Design<span
+                  >Interface systems, design language, prototypes</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Brand Identity<span
+                  >Editorial direction, wordmarks, type systems</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Frontend Engineering<span
+                  >Production interfaces, motion, performance</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">How we work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html#process"
+                >Process<span>From concept to shipped product</span></a
+              >
+            </li>
+            <li>
+              <a href="services.html#pricing"
+                >Scope &amp; Investment<span
+                  >Transparent engagement tiers</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="contact.html"
+                >Start a Project<span>Tell us about your product</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-scrim"
+      data-nav-scrim
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="nav-curtain"
+      id="mobile-curtain"
+      data-nav-curtain
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-curtain__inner">
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Navigate</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 0">
+              <a href="work.html">Work <small>01</small></a>
+            </li>
+            <li style="--i: 1">
+              <a href="services.html">Capabilities <small>02</small></a>
+            </li>
+            <li style="--i: 2">
+              <a href="about.html">Studio <small>03</small></a>
+            </li>
+            <li style="--i: 3">
+              <a href="labs.html">Labs <small>04</small></a>
+            </li>
+            <li style="--i: 4">
+              <a href="careers.html">Careers <small>05</small></a>
+            </li>
+            <li style="--i: 5">
+              <a href="contact.html">Contact <small>06</small></a>
+            </li>
+          </ul>
+        </div>
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Begin</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 6">
+              <a href="contact.html">Start a project <small>→</small></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="page-intro">
+        <div class="page-intro__inner">
+          <span class="page-intro__eyebrow">Studio &amp; Culture</span>
+          <h1 class="page-intro__title">A small studio, by design.</h1>
+          <p class="page-intro__lede">
+            Studio Rikza is run by a compact team of designers who write code
+            and engineers who draw interfaces. This is who we are, what we
+            believe, and how we work.
+          </p>
+        </div>
+      </section>
+
+      <!-- Manifesto (light editorial) -->
+      <section class="editorial-band">
+        <div class="editorial-band__inner">
+          <span class="editorial-band__eyebrow">Manifesto · 01</span>
+          <h2 class="editorial-band__title">The interface is the argument.</h2>
+          <div class="editorial-band__body">
+            <p>
+              Every product makes a claim about the world it wants the user to
+              live in. Some claim speed. Some claim care. Some claim
+              <strong
+                >that you, the user, are an adult who can be trusted with
+                complexity</strong
+              >.
+            </p>
+            <p>
+              We design for the last one. Our work is slower, denser, more
+              legible, and more likely to survive a change of leadership than
+              the average surface. That is deliberate. Interfaces age quickly.
+              The ones that age well are the ones with a coherent point of view
+              that does not depend on the current year's palette.
+            </p>
+            <p>
+              We do not have a house style. We have a house temperament: quiet,
+              precise, structurally sound. Everything else is in service of the
+              project.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dark editorial band -->
+      <section class="editorial-band editorial-band--dark">
+        <div class="editorial-band__inner">
+          <span class="editorial-band__eyebrow">Manifesto · 02</span>
+          <h2 class="editorial-band__title">The diff is the deliverable.</h2>
+          <div class="editorial-band__body">
+            <p>
+              A design system that lives only in Figma is a wish. The thing we
+              actually ship is code — semantic HTML, modern CSS, and vanilla JS
+              that another team can read, extend, and defend six months later
+              without talking to us.
+            </p>
+            <p>
+              That is why we do not throw our work over a wall. The people
+              drawing the interface are the people writing the CSS. This is the
+              only way we have found to keep the intent intact from first sketch
+              to shipped build.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Value Cards with Modals -->
+      <section class="editorial-band editorial-band--surface">
+        <div class="editorial-band__inner">
+          <span class="editorial-band__eyebrow">Standards · 03</span>
+          <h2 class="editorial-band__title">
+            Four working standards we hold to on every project.
+          </h2>
+          <div class="value-cards">
+            <article class="value-card">
+              <p class="value-card__num">01</p>
+              <h3 class="value-card__title">Semantic HTML first.</h3>
+              <p class="value-card__body">
+                Every interface begins as valid, semantic HTML. Structure before
+                style. Structure before motion. Structure before the marketing
+                team sees it.
+              </p>
+              <button
+                type="button"
+                class="value-card__trigger"
+                data-detail-trigger
+                data-detail-title="Semantic HTML first"
+                data-detail-eyebrow="Standard · 01"
+                data-detail-content="We write markup before CSS. Screen readers and search engines see exactly the same structure a sighted user does. This is why our builds hold up under Lighthouse, keyboard testing, and a plain-text render."
+                aria-expanded="false"
+                aria-label="Open semantic HTML detail"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M6 1.5v9M1.5 6h9" />
+                </svg>
+              </button>
+            </article>
+            <article class="value-card">
+              <p class="value-card__num">02</p>
+              <h3 class="value-card__title">Motion is a spec.</h3>
+              <p class="value-card__body">
+                Every transition has a duration, an easing curve, and a reason.
+                Motion is delivered in the design system, not improvised in the
+                browser.
+              </p>
+              <button
+                type="button"
+                class="value-card__trigger"
+                data-detail-trigger
+                data-detail-title="Motion is a spec"
+                data-detail-eyebrow="Standard · 02"
+                data-detail-content="Our motion vocabulary is three curves and four durations. Reduced-motion fallbacks are defined at the curve level, so accessibility is not an afterthought — it is a first-class property of the system."
+                aria-expanded="false"
+                aria-label="Open motion detail"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M6 1.5v9M1.5 6h9" />
+                </svg>
+              </button>
+            </article>
+            <article class="value-card">
+              <p class="value-card__num">03</p>
+              <h3 class="value-card__title">Zero dependencies.</h3>
+              <p class="value-card__body">
+                Vanilla JS, modern CSS, no build step unless the project already
+                has one. Every line we ship, we can explain.
+              </p>
+              <button
+                type="button"
+                class="value-card__trigger"
+                data-detail-trigger
+                data-detail-title="Zero dependencies"
+                data-detail-eyebrow="Standard · 03"
+                data-detail-content="We do not add a framework unless the project already has one. Vanilla JS and modern CSS cover every interaction pattern we ship. Fewer dependencies means fewer future compromises and more legible code."
+                aria-expanded="false"
+                aria-label="Open zero dependencies detail"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M6 1.5v9M1.5 6h9" />
+                </svg>
+              </button>
+            </article>
+            <article class="value-card">
+              <p class="value-card__num">04</p>
+              <h3 class="value-card__title">Accessibility by default.</h3>
+              <p class="value-card__body">
+                Keyboard navigation, ARIA states, contrast, and reduced motion
+                are acceptance criteria — not QA.
+              </p>
+              <button
+                type="button"
+                class="value-card__trigger"
+                data-detail-trigger
+                data-detail-title="Accessibility by default"
+                data-detail-eyebrow="Standard · 04"
+                data-detail-content="Every interactive element is reachable by keyboard, announced correctly by screen readers, and honors prefers-reduced-motion. These are checked at design time, not at delivery, because retrofitting accessibility is more expensive than designing for it."
+                aria-expanded="false"
+                aria-label="Open accessibility detail"
+              >
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M6 1.5v9M1.5 6h9" />
+                </svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tech Standards editorial -->
+      <section class="editorial-band">
+        <div class="editorial-band__inner">
+          <span class="editorial-band__eyebrow">Tech Standards · 04</span>
+          <h2 class="editorial-band__title">What we build with.</h2>
+          <div class="editorial-band__body">
+            <p>
+              Semantic HTML5. Modern CSS3 — custom properties, grid, flexbox,
+              `scroll-snap`, `backdrop-filter`. Vanilla ES2020+ JavaScript. Zero
+              runtime dependencies unless the project already has one.
+              Lighthouse 95+ on all four categories as an acceptance criterion.
+            </p>
+            <p>
+              If a project requires React, Svelte, Vue, or an existing design
+              system, we adapt to it. We do not adapt to it by adding three more
+              frameworks on top.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Studio Rikza</p>
+            <p class="footer-brand__tag">
+              An independent studio for interface design, product language, and
+              frontend engineering. Working since 2019.
+            </p>
+            <p class="footer-brand__meta">
+              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Work</p>
+            <ul role="list">
+              <li><a href="work.html">Archive</a></li>
+              <li><a href="case-study.html">Meridian Financial</a></li>
+              <li><a href="case-study.html">Atlas Journal</a></li>
+              <li><a href="case-study.html">Kestrel</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Studio</p>
+            <ul role="list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Capabilities</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="labs.html">Labs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Connect</p>
+            <ul role="list">
+              <li><a href="contact.html">Start a project</a></li>
+              <li>
+                <a href="mailto:hello@studio-rikza.com"
+                  >hello@studio-rikza.com</a
+                >
+              </li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Studio Rikza. All rights reserved.</span
+          ><span>Design &amp; code in-house.</span>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      class="detail-modal"
+      data-detail-modal
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+    >
+      <div
+        class="detail-modal__dialog"
+        data-detail-dialog
+        tabindex="-1"
+        role="document"
+      >
+        <button
+          type="button"
+          class="detail-modal__close"
+          data-detail-close
+          aria-label="Close detail"
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M2 2l8 8M10 2l-8 8" />
+          </svg>
+        </button>
+        <p class="detail-modal__eyebrow" data-detail-eyebrow>Detail</p>
+        <h2
+          class="detail-modal__title"
+          id="detail-modal-title"
+          data-detail-title
+        >
+          Standard
+        </h2>
+        <p class="detail-modal__body" data-detail-body></p>
+      </div>
+    </div>
+
+    <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
+  </body>
+</html>

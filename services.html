@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Studio Rikza capabilities — product design, brand identity, frontend engineering. Scope, process, and engagement tiers."
+    />
+    <title>Capabilities — Studio Rikza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-global" data-nav-global>
+      <nav class="nav-inner" aria-label="Global">
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
+          ><span class="nav-brand__mark" aria-hidden="true">R</span
+          ><span>Studio Rikza</span></a
+        >
+        <ul class="nav-links" role="list">
+          <li>
+            <a
+              class="nav-link"
+              href="work.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-work"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Work<span class="nav-link__chev" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href="services.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-capabilities"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Capabilities<span
+                class="nav-link__chev"
+                aria-hidden="true"
+              ></span
+            ></a>
+          </li>
+          <li><a class="nav-link" href="about.html">Studio</a></li>
+          <li><a class="nav-link" href="labs.html">Labs</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-curtain"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
+        </button>
+      </nav>
+    </header>
+
+    <div
+      class="nav-flyout"
+      id="flyout-work"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Selected Work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >Meridian Financial<span
+                  >Editorial interface system for a private wealth
+                  platform</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="case-study.html"
+                >Atlas Journal<span
+                  >Publishing interface and reading experience</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="work.html"
+                >The Work Archive<span
+                  >Browse every case study, filter by discipline</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">Featured</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >See a full case study<span
+                  >Design system, motion, frontend engineering end-to-end</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="labs.html"
+                >Studio Labs<span
+                  >Live UI primitives and technical notes</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-flyout"
+      id="flyout-capabilities"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Capabilities</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html"
+                >Product Design<span
+                  >Interface systems, design language, prototypes</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Brand Identity<span
+                  >Editorial direction, wordmarks, type systems</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Frontend Engineering<span
+                  >Production interfaces, motion, performance</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">How we work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html#process"
+                >Process<span>From concept to shipped product</span></a
+              >
+            </li>
+            <li>
+              <a href="services.html#pricing"
+                >Scope &amp; Investment<span
+                  >Transparent engagement tiers</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="contact.html"
+                >Start a Project<span>Tell us about your product</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-scrim"
+      data-nav-scrim
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="nav-curtain"
+      id="mobile-curtain"
+      data-nav-curtain
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-curtain__inner">
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Navigate</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 0">
+              <a href="work.html">Work <small>01</small></a>
+            </li>
+            <li style="--i: 1">
+              <a href="services.html">Capabilities <small>02</small></a>
+            </li>
+            <li style="--i: 2">
+              <a href="about.html">Studio <small>03</small></a>
+            </li>
+            <li style="--i: 3">
+              <a href="labs.html">Labs <small>04</small></a>
+            </li>
+            <li style="--i: 4">
+              <a href="careers.html">Careers <small>05</small></a>
+            </li>
+            <li style="--i: 5">
+              <a href="contact.html">Contact <small>06</small></a>
+            </li>
+          </ul>
+        </div>
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Begin</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 6">
+              <a href="contact.html">Start a project <small>→</small></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="page-intro">
+        <div class="page-intro__inner">
+          <span class="page-intro__eyebrow">Capabilities &amp; Process</span>
+          <h1 class="page-intro__title">Three practices, one conversation.</h1>
+          <p class="page-intro__lede">
+            Interface design, brand identity, and frontend engineering —
+            delivered by the same people who design the work. Below: what we do,
+            how we scope, and how much it costs.
+          </p>
+        </div>
+      </section>
+
+      <!-- Compare Dual-State Sticky Header + Lineup -->
+      <section
+        class="section section--tight section--flush-top"
+        id="pricing"
+        aria-label="Engagement comparison"
+        data-compare
+      >
+        <div class="compare-header" data-compare-header>
+          <div class="compare-header__inner">
+            <h2 class="compare-header__title">Engagement tiers</h2>
+            <a
+              href="contact.html"
+              class="pill-btn pill-btn--solid"
+              style="padding: 10px 20px; font-size: 13px"
+              >Start a project</a
+            >
+          </div>
+          <div
+            class="compare-header__cols container-wide"
+            style="
+              display: grid;
+              grid-template-columns: 1.3fr repeat(3, 1fr);
+              gap: 0;
+              padding: 0 var(--gutter);
+            "
+          ></div>
+        </div>
+
+        <div class="container-wide">
+          <div
+            class="compare-table"
+            role="table"
+            aria-label="Compare engagement tiers"
+          >
+            <div class="compare-table__head">Scope</div>
+            <div class="compare-table__head">Studio Sprint</div>
+            <div class="compare-table__head is-featured">Full Engagement</div>
+            <div class="compare-table__head">Ongoing Partner</div>
+
+            <div class="compare-table__row-label">Best for</div>
+            <div class="compare-table__cell">
+              Focused single-page or prototype
+            </div>
+            <div class="compare-table__cell is-featured">
+              Full product surface, end-to-end
+            </div>
+            <div class="compare-table__cell">Sustained multi-quarter work</div>
+
+            <div class="compare-table__row-label">Duration</div>
+            <div class="compare-table__cell">2–4 weeks</div>
+            <div class="compare-table__cell is-featured">8–16 weeks</div>
+            <div class="compare-table__cell">3+ months, rolling</div>
+
+            <div class="compare-table__row-label">Design</div>
+            <div class="compare-table__cell">Interface, one direction</div>
+            <div class="compare-table__cell is-featured">
+              Full design system + motion
+            </div>
+            <div class="compare-table__cell">All surfaces, ongoing</div>
+
+            <div class="compare-table__row-label">Engineering</div>
+            <div class="compare-table__cell">Prototype only</div>
+            <div class="compare-table__cell is-featured">
+              Production frontend included
+            </div>
+            <div class="compare-table__cell">Production frontend, ongoing</div>
+
+            <div class="compare-table__row-label">From</div>
+            <div class="compare-table__cell">$18k</div>
+            <div class="compare-table__cell is-featured">$48k</div>
+            <div class="compare-table__cell">Monthly retainer</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scope Configurator -->
+      <section class="section section--surface" aria-label="Scope configurator">
+        <div class="container-wide" style="max-width: 980px">
+          <div class="section-header">
+            <p class="section-eyebrow">Scope configurator</p>
+            <h2 class="section-title">Sketch your engagement.</h2>
+            <p class="section-lede">
+              Answer three questions. We will use this to shape a working scope
+              review — no obligation.
+            </p>
+          </div>
+          <div class="configurator" data-configurator>
+            <div class="configurator__step" data-config-step>
+              <div class="configurator__head" data-config-toggle>
+                <span class="configurator__index">01</span>
+                <span class="configurator__title">Primary focus</span>
+                <span class="configurator__chev" aria-hidden="true"></span>
+              </div>
+              <div class="configurator__options">
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="focus"
+                    value="interface"
+                    data-label="Interface design"
+                  /><span class="configurator__option-label"
+                    >Interface design</span
+                  ><span class="configurator__option-price"
+                    >from $18k</span
+                  ></label
+                >
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="focus"
+                    value="brand"
+                    data-label="Brand identity"
+                  /><span class="configurator__option-label"
+                    >Brand identity</span
+                  ><span class="configurator__option-price"
+                    >from $22k</span
+                  ></label
+                >
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="focus"
+                    value="engineering"
+                    data-label="Frontend engineering"
+                  /><span class="configurator__option-label"
+                    >Frontend engineering</span
+                  ><span class="configurator__option-price"
+                    >from $24k</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="configurator__step" data-config-step>
+              <div class="configurator__head" data-config-toggle>
+                <span class="configurator__index">02</span>
+                <span class="configurator__title">Timeline</span>
+                <span class="configurator__chev" aria-hidden="true"></span>
+              </div>
+              <div class="configurator__options">
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="timeline"
+                    value="sprint"
+                    data-label="Studio sprint"
+                  /><span class="configurator__option-label"
+                    >Studio sprint · 2–4 weeks</span
+                  ></label
+                >
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="timeline"
+                    value="full"
+                    data-label="Full engagement"
+                  /><span class="configurator__option-label"
+                    >Full engagement · 8–16 weeks</span
+                  ></label
+                >
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="timeline"
+                    value="partner"
+                    data-label="Ongoing partner"
+                  /><span class="configurator__option-label"
+                    >Ongoing partner · 3+ months</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="configurator__step" data-config-step>
+              <div class="configurator__head" data-config-toggle>
+                <span class="configurator__index">03</span>
+                <span class="configurator__title"
+                  >Team size you have today</span
+                >
+                <span class="configurator__chev" aria-hidden="true"></span>
+              </div>
+              <div class="configurator__options">
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="team"
+                    value="solo"
+                    data-label="Founder-led"
+                  /><span class="configurator__option-label"
+                    >Founder-led</span
+                  ></label
+                >
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="team"
+                    value="small"
+                    data-label="Small product team"
+                  /><span class="configurator__option-label"
+                    >Small product team · 2–5</span
+                  ></label
+                >
+                <label class="configurator__option"
+                  ><input
+                    type="radio"
+                    name="team"
+                    value="large"
+                    data-label="Larger engineering team"
+                  /><span class="configurator__option-label"
+                    >Larger engineering team · 6+</span
+                  ></label
+                >
+              </div>
+            </div>
+            <div class="configurator__summary">
+              <span class="configurator__summary-label">Selected</span>
+              <span class="configurator__summary-text" data-config-summary-text
+                >Select your scope</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" aria-label="Frequently asked questions">
+        <div class="container-wide" style="max-width: 980px">
+          <div class="section-header">
+            <p class="section-eyebrow">FAQ</p>
+            <h2 class="section-title">Questions worth answering in writing.</h2>
+          </div>
+          <div class="xacc" data-xacc data-xacc-exclusive="true">
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="true"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title"
+                    >What does a project actually cost?</span
+                  ><span class="xacc__sub"
+                    >Concrete numbers, not ranges that hide the answer.</span
+                  ></span
+                ><span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div class="xacc__panel" data-xacc-panel>
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    Studio Sprints start at $18k. Full engagements start at
+                    $48k. Ongoing partnerships are monthly retainers sized to
+                    the actual weekly involvement — typically between $12k and
+                    $28k per month. All scopes are fixed-fee once we have agreed
+                    the brief; we do not work hourly.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="false"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title">Do you ship production code?</span
+                  ><span class="xacc__sub">Yes. Always.</span></span
+                ><span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div class="xacc__panel" data-xacc-panel>
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    Every Full Engagement includes production frontend
+                    engineering. We deliver semantic HTML, modern CSS, and
+                    vanilla JS (or your existing framework — React, Svelte,
+                    whatever the project already uses). Design is done in the
+                    browser, and the browser is the source of truth.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="false"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title"
+                    >How many projects do you run at once?</span
+                  ><span class="xacc__sub">Two at most.</span></span
+                ><span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div class="xacc__panel" data-xacc-panel>
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    We run a maximum of two active engagements at any time.
+                    Everything else is scoped to start after an existing project
+                    ships. This is why we ask for six to eight weeks of lead
+                    time on new engagements.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="false"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title"
+                    >What about accessibility and performance?</span
+                  ><span class="xacc__sub"
+                    >Scoped into the brief, not bolted on.</span
+                  ></span
+                ><span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div class="xacc__panel" data-xacc-panel>
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    Every engagement ships with WCAG 2.2 AA compliance, keyboard
+                    navigation, `prefers-reduced-motion` fallbacks, and a
+                    Lighthouse budget of 95+ on all categories. These are
+                    acceptance criteria, not upsells.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Studio Rikza</p>
+            <p class="footer-brand__tag">
+              An independent studio for interface design, product language, and
+              frontend engineering. Working since 2019.
+            </p>
+            <p class="footer-brand__meta">
+              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Work</p>
+            <ul role="list">
+              <li><a href="work.html">Archive</a></li>
+              <li><a href="case-study.html">Meridian Financial</a></li>
+              <li><a href="case-study.html">Atlas Journal</a></li>
+              <li><a href="case-study.html">Kestrel</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Studio</p>
+            <ul role="list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Capabilities</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="labs.html">Labs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Connect</p>
+            <ul role="list">
+              <li><a href="contact.html">Start a project</a></li>
+              <li>
+                <a href="mailto:hello@studio-rikza.com"
+                  >hello@studio-rikza.com</a
+                >
+              </li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Studio Rikza. All rights reserved.</span
+          ><span>Design &amp; code in-house.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
+  </body>
+</html>

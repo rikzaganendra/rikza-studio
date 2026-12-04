@@ -8,33 +8,30 @@
     />
     <meta
       name="description"
-      content="Studio Rikza — an independent web design, UI/UX, and frontend engineering studio crafting Apple-grade digital products."
+      content="Studio Rikza — independent web design, UI/UX and frontend engineering studio. Apple-grade interfaces from concept to shipped code."
     />
     <meta name="theme-color" content="#FFFFFF" />
     <title>Studio Rikza — Design, Interface &amp; Frontend Engineering</title>
-
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- ===================== Global Nav ===================== -->
     <header class="nav-global" data-nav-global>
       <nav class="nav-inner" aria-label="Global">
-        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home">
-          <span class="nav-brand__mark" aria-hidden="true">R</span>
-          <span>Studio Rikza</span>
-        </a>
-
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
+          ><span class="nav-brand__mark" aria-hidden="true">R</span
+          ><span>Studio Rikza</span></a
+        >
         <ul class="nav-links" role="list">
           <li>
             <a
@@ -44,10 +41,8 @@
               aria-controls="flyout-work"
               aria-expanded="false"
               aria-haspopup="true"
-            >
-              Work
-              <span class="nav-link__chev" aria-hidden="true"></span>
-            </a>
+              >Work<span class="nav-link__chev" aria-hidden="true"></span
+            ></a>
           </li>
           <li>
             <a
@@ -57,21 +52,18 @@
               aria-controls="flyout-capabilities"
               aria-expanded="false"
               aria-haspopup="true"
-            >
-              Capabilities
-              <span class="nav-link__chev" aria-hidden="true"></span>
-            </a>
+              >Capabilities<span
+                class="nav-link__chev"
+                aria-hidden="true"
+              ></span
+            ></a>
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
           <li><a class="nav-link" href="careers.html">Careers</a></li>
           <li><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
-
-        <div class="nav-meta">
-          <a href="contact.html">Start a project →</a>
-        </div>
-
+        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
         <button
           class="nav-toggle"
           type="button"
@@ -80,15 +72,13 @@
           aria-controls="mobile-curtain"
           aria-label="Open navigation menu"
         >
-          <span class="nav-toggle__bars" aria-hidden="true">
-            <span></span>
-            <span></span>
-          </span>
+          <span class="nav-toggle__bars" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
         </button>
       </nav>
     </header>
 
-    <!-- ===================== Flyout: Work ===================== -->
     <div
       class="nav-flyout"
       id="flyout-work"
@@ -101,25 +91,26 @@
           <p class="nav-flyout__col-title">Selected Work</p>
           <ul class="nav-flyout__list" role="list">
             <li>
-              <a href="case-study.html">
-                Meridian Financial
-                <span
+              <a href="case-study.html"
+                >Meridian Financial<span
                   >Editorial interface system for a private wealth
                   platform</span
-                >
-              </a>
+                ></a
+              >
             </li>
             <li>
-              <a href="case-study.html">
-                Atlas Journal
-                <span>Publishing interface and reading experience</span>
-              </a>
+              <a href="case-study.html"
+                >Atlas Journal<span
+                  >Publishing interface and reading experience</span
+                ></a
+              >
             </li>
             <li>
-              <a href="work.html">
-                The Work Archive
-                <span>Browse every case study, filter by discipline</span>
-              </a>
+              <a href="work.html"
+                >The Work Archive<span
+                  >Browse every case study, filter by discipline</span
+                ></a
+              >
             </li>
           </ul>
         </div>
@@ -127,26 +118,24 @@
           <p class="nav-flyout__col-title">Featured</p>
           <ul class="nav-flyout__list" role="list">
             <li>
-              <a href="case-study.html">
-                See a full case study
-                <span
-                  >Design system, motion, and frontend engineering
-                  end-to-end</span
-                >
-              </a>
+              <a href="case-study.html"
+                >See a full case study<span
+                  >Design system, motion, frontend engineering end-to-end</span
+                ></a
+              >
             </li>
             <li>
-              <a href="labs.html">
-                Studio Labs
-                <span>Live UI primitives and technical notes</span>
-              </a>
+              <a href="labs.html"
+                >Studio Labs<span
+                  >Live UI primitives and technical notes</span
+                ></a
+              >
             </li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- ===================== Flyout: Capabilities ===================== -->
     <div
       class="nav-flyout"
       id="flyout-capabilities"
@@ -159,22 +148,25 @@
           <p class="nav-flyout__col-title">Capabilities</p>
           <ul class="nav-flyout__list" role="list">
             <li>
-              <a href="services.html">
-                Product Design
-                <span>Interface systems, design language, prototypes</span>
-              </a>
+              <a href="services.html"
+                >Product Design<span
+                  >Interface systems, design language, prototypes</span
+                ></a
+              >
             </li>
             <li>
-              <a href="services.html">
-                Brand Identity
-                <span>Editorial direction, wordmarks, type systems</span>
-              </a>
+              <a href="services.html"
+                >Brand Identity<span
+                  >Editorial direction, wordmarks, type systems</span
+                ></a
+              >
             </li>
             <li>
-              <a href="services.html">
-                Frontend Engineering
-                <span>Production interfaces, motion, performance</span>
-              </a>
+              <a href="services.html"
+                >Frontend Engineering<span
+                  >Production interfaces, motion, performance</span
+                ></a
+              >
             </li>
           </ul>
         </div>
@@ -182,29 +174,27 @@
           <p class="nav-flyout__col-title">How we work</p>
           <ul class="nav-flyout__list" role="list">
             <li>
-              <a href="services.html#process">
-                Process
-                <span>From concept to shipped product</span>
-              </a>
+              <a href="services.html#process"
+                >Process<span>From concept to shipped product</span></a
+              >
             </li>
             <li>
-              <a href="services.html#pricing">
-                Scope &amp; Investment
-                <span>Transparent engagement tiers</span>
-              </a>
+              <a href="services.html#pricing"
+                >Scope &amp; Investment<span
+                  >Transparent engagement tiers</span
+                ></a
+              >
             </li>
             <li>
-              <a href="contact.html">
-                Start a Project
-                <span>Tell us about your product</span>
-              </a>
+              <a href="contact.html"
+                >Start a Project<span>Tell us about your product</span></a
+              >
             </li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- ===================== Scrim ===================== -->
     <div
       class="nav-scrim"
       data-nav-scrim
@@ -212,7 +202,6 @@
       aria-hidden="true"
     ></div>
 
-    <!-- ===================== Mobile Curtain ===================== -->
     <div
       class="nav-curtain"
       id="mobile-curtain"
@@ -255,15 +244,14 @@
       </div>
     </div>
 
-    <!-- ===================== Chapter Strip ===================== -->
     <aside
       class="chapter-strip"
       data-chapter-strip
       aria-label="Discipline chapters"
     >
       <div class="chapter-strip__inner">
-        <a class="chapter-item" href="#chapter-interface">
-          <svg
+        <a class="chapter-item" href="#chapter-interface"
+          ><svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -271,12 +259,11 @@
             aria-hidden="true"
           >
             <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="M3 9h18" />
-          </svg>
-          <span>Interface</span>
-        </a>
-        <a class="chapter-item" href="#chapter-motion">
-          <svg
+            <path d="M3 9h18" /></svg
+          ><span>Interface</span></a
+        >
+        <a class="chapter-item" href="#chapter-motion"
+          ><svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -284,12 +271,11 @@
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="8" />
-            <path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none" />
-          </svg>
-          <span>Motion</span>
-        </a>
-        <a class="chapter-item" href="#chapter-systems">
-          <svg
+            <path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none" /></svg
+          ><span>Motion</span></a
+        >
+        <a class="chapter-item" href="#chapter-systems"
+          ><svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -299,12 +285,11 @@
             <rect x="3" y="3" width="7" height="7" rx="1.5" />
             <rect x="14" y="3" width="7" height="7" rx="1.5" />
             <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            <rect x="14" y="14" width="7" height="7" rx="1.5" />
-          </svg>
-          <span>Systems</span>
-        </a>
-        <a class="chapter-item" href="#chapter-brand">
-          <svg
+            <rect x="14" y="14" width="7" height="7" rx="1.5" /></svg
+          ><span>Systems</span></a
+        >
+        <a class="chapter-item" href="#chapter-brand"
+          ><svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -312,24 +297,22 @@
             aria-hidden="true"
           >
             <circle cx="12" cy="12" r="8" />
-            <path d="M8 12h8M12 8v8" />
-          </svg>
-          <span>Brand</span>
-        </a>
-        <a class="chapter-item" href="#chapter-engineering">
-          <svg
+            <path d="M8 12h8M12 8v8" /></svg
+          ><span>Brand</span></a
+        >
+        <a class="chapter-item" href="#chapter-engineering"
+          ><svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             stroke-width="1.5"
             aria-hidden="true"
           >
-            <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
-          </svg>
-          <span>Engineering</span>
-        </a>
-        <a class="chapter-item" href="#chapter-labs">
-          <svg
+            <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" /></svg
+          ><span>Engineering</span></a
+        >
+        <a class="chapter-item" href="labs.html"
+          ><svg
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -339,10 +322,9 @@
             <path
               d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"
             />
-            <path d="M7 14h10" />
-          </svg>
-          <span>Labs</span>
-        </a>
+            <path d="M7 14h10" /></svg
+          ><span>Labs</span></a
+        >
       </div>
       <button
         class="chapter-strip__arrow"
@@ -363,32 +345,711 @@
       </button>
     </aside>
 
-    <!-- ===================== Main ===================== -->
     <main id="main">
+      <!-- ============ Hero Curtain ============ -->
+      <section class="hero-curtain" aria-label="Studio Rikza introduction">
+        <div class="hero-curtain__inner">
+          <div>
+            <span class="hero-curtain__eyebrow"
+              >Independent Studio · Est. 2019</span
+            >
+            <h1 class="hero-curtain__title">
+              Interfaces that feel <em>inevitable.</em>
+            </h1>
+            <p class="hero-curtain__lede">
+              Studio Rikza designs and engineers digital surfaces that carry the
+              same quiet confidence as the products our clients admire. We work
+              with founders and product teams who care equally about the diagram
+              and the diff.
+            </p>
+            <div class="hero-curtain__actions">
+              <a class="pill-btn pill-btn--solid" href="work.html">View work</a>
+              <a class="pill-btn pill-btn--frosted" href="contact.html"
+                >Start a project</a
+              >
+            </div>
+          </div>
+          <div
+            class="hero-curtain__media"
+            role="img"
+            aria-label="Featured studio artwork — Meridian Financial interface, 2025"
+          >
+            <span class="hero-curtain__media-label"
+              >Featured · Meridian Financial · 2025</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Entertainment Coupled Carousel ============ -->
       <section
-        class="section section--tight"
-        aria-label="Studio Rikza introduction"
-        style="
-          padding-top: calc(
-            var(--nav-height) + var(--nav-chapter-height) + 88px
-          );
-        "
+        class="ent section"
+        data-carousel
+        aria-label="Featured studio work, coupled carousel"
+      >
+        <div class="ent-stage" data-carousel-stage aria-live="off">
+          <article class="ent-slide" data-carousel-slide aria-hidden="false">
+            <div class="ent-slide__bg" aria-hidden="true"></div>
+            <div class="ent-slide__content">
+              <span class="ent-slide__badge">Featured · Case Study</span>
+              <h2 class="ent-slide__title">
+                Meridian Financial — a private wealth platform, rebuilt from
+                first principles.
+              </h2>
+              <div class="ent-slide__actions">
+                <a class="pill-btn pill-btn--solid" href="case-study.html"
+                  >Explore Case</a
+                >
+                <a class="pill-btn pill-btn--frosted" href="case-study.html"
+                  >Live Preview</a
+                >
+              </div>
+            </div>
+            <span class="ent-slide__watermark">01 / Meridian Financial</span>
+          </article>
+          <article class="ent-slide" data-carousel-slide aria-hidden="true">
+            <div
+              class="ent-slide__bg"
+              style="
+                background:
+                  radial-gradient(
+                    120% 80% at 80% 20%,
+                    rgba(191, 72, 0, 0.4) 0%,
+                    transparent 55%
+                  ),
+                  radial-gradient(
+                    100% 70% at 20% 80%,
+                    rgba(0, 113, 227, 0.3) 0%,
+                    transparent 60%
+                  ),
+                  #0a0a0a;
+              "
+              aria-hidden="true"
+            ></div>
+            <div class="ent-slide__content">
+              <span class="ent-slide__badge">Featured · Case Study</span>
+              <h2 class="ent-slide__title">
+                Atlas Journal — a publishing interface built for reading,
+                quietly.
+              </h2>
+              <div class="ent-slide__actions">
+                <a class="pill-btn pill-btn--solid" href="case-study.html"
+                  >Explore Case</a
+                >
+                <a class="pill-btn pill-btn--frosted" href="case-study.html"
+                  >Live Preview</a
+                >
+              </div>
+            </div>
+            <span class="ent-slide__watermark">02 / Atlas Journal</span>
+          </article>
+          <article class="ent-slide" data-carousel-slide aria-hidden="true">
+            <div
+              class="ent-slide__bg"
+              style="
+                background:
+                  radial-gradient(
+                    120% 80% at 30% 70%,
+                    rgba(48, 209, 88, 0.3) 0%,
+                    transparent 55%
+                  ),
+                  radial-gradient(
+                    100% 70% at 70% 20%,
+                    rgba(0, 113, 227, 0.35) 0%,
+                    transparent 60%
+                  ),
+                  #0a0a0a;
+              "
+              aria-hidden="true"
+            ></div>
+            <div class="ent-slide__content">
+              <span class="ent-slide__badge">Featured · Case Study</span>
+              <h2 class="ent-slide__title">
+                Kestrel — a mobile-first operations surface for a logistics
+                network.
+              </h2>
+              <div class="ent-slide__actions">
+                <a class="pill-btn pill-btn--solid" href="case-study.html"
+                  >Explore Case</a
+                >
+                <a class="pill-btn pill-btn--frosted" href="case-study.html"
+                  >Live Preview</a
+                >
+              </div>
+            </div>
+            <span class="ent-slide__watermark">03 / Kestrel</span>
+          </article>
+        </div>
+        <div
+          class="ent-thumbs"
+          data-carousel-thumbs
+          role="tablist"
+          aria-label="Project thumbnails"
+        >
+          <button
+            type="button"
+            class="ent-thumb is-active"
+            data-carousel-thumb
+            role="tab"
+            aria-selected="true"
+          >
+            <div class="ent-thumb__media media-frame media-frame--16-9">
+              <span class="media-label">Meridian</span>
+            </div>
+            <span class="ent-thumb__title">Meridian Financial</span>
+            <span class="ent-thumb__sub"
+              >Interface · Design System · Frontend</span
+            >
+          </button>
+          <button
+            type="button"
+            class="ent-thumb"
+            data-carousel-thumb
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <div class="ent-thumb__media media-frame media-frame--16-9">
+              <span class="media-label">Atlas</span>
+            </div>
+            <span class="ent-thumb__title">Atlas Journal</span>
+            <span class="ent-thumb__sub">Publishing · Reading Experience</span>
+          </button>
+          <button
+            type="button"
+            class="ent-thumb"
+            data-carousel-thumb
+            role="tab"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <div class="ent-thumb__media media-frame media-frame--16-9">
+              <span class="media-label">Kestrel</span>
+            </div>
+            <span class="ent-thumb__title">Kestrel</span>
+            <span class="ent-thumb__sub">Product · Mobile · Operations</span>
+          </button>
+        </div>
+        <div class="ent-controls">
+          <button
+            type="button"
+            class="ent-play"
+            data-carousel-play
+            aria-label="Pause carousel"
+            aria-pressed="true"
+          >
+            <svg
+              class="ent-play__icon-pause"
+              viewBox="0 0 14 14"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <rect x="2" y="1" width="3.2" height="12" rx="0.6" />
+              <rect x="8.8" y="1" width="3.2" height="12" rx="0.6" />
+            </svg>
+            <svg
+              class="ent-play__icon-play"
+              viewBox="0 0 14 14"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M3 1.5v11l10-5.5z" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ Highlights Gallery + Sticky Progress ============ -->
+      <section
+        id="chapter-interface"
+        class="hl anchor-target"
+        data-highlights
+        aria-label="Interface highlights gallery"
+      >
+        <div class="container-wide" style="margin-bottom: 32px">
+          <p class="section-eyebrow">Chapter 01 — Interface</p>
+          <h2 class="section-title">
+            A studio practice, captured frame by frame.
+          </h2>
+          <p class="section-lede">
+            Fragments of shipped work — the surfaces, the states, the small
+            decisions that most users will never notice, and every one of them
+            will feel.
+          </p>
+        </div>
+        <div class="hl__track" data-highlights-track aria-live="polite">
+          <article class="hl-card hl-card--full">
+            <div class="hl-card__media">
+              <div class="media-frame media-frame--16-9">
+                <span class="media-label">Meridian · Product surface</span>
+              </div>
+            </div>
+            <div class="hl-card__body">
+              <p class="badge">Interface</p>
+              <h3 class="hl-card__title">
+                A wealth platform that reads like a letter, not a dashboard.
+              </h3>
+              <p class="hl-card__sub">
+                Reading-first typography, editorial rhythm, and a control
+                surface that stays silent until summoned.
+              </p>
+            </div>
+          </article>
+          <article class="hl-card hl-card--medium">
+            <div class="hl-card__media">
+              <div class="media-frame media-frame--16-9">
+                <span class="media-label">Atlas · Reader</span>
+              </div>
+            </div>
+            <div class="hl-card__body">
+              <p class="badge">Editorial</p>
+              <h3 class="hl-card__title">A reader with weight.</h3>
+              <p class="hl-card__sub">
+                Measured measure · hairline rules · sustained focus.
+              </p>
+            </div>
+          </article>
+          <article class="hl-card hl-card--medium">
+            <div class="hl-card__media">
+              <div class="media-frame media-frame--16-9">
+                <span class="media-label">Kestrel · Ops</span>
+              </div>
+            </div>
+            <div class="hl-card__body">
+              <p class="badge">Operations</p>
+              <h3 class="hl-card__title">
+                A mobile ops surface built for a moving shift.
+              </h3>
+              <p class="hl-card__sub">
+                One-handed navigation · status legibility · zero ambiguous
+                states.
+              </p>
+            </div>
+          </article>
+          <article class="hl-card hl-card--medium hl-card--media-only">
+            <div class="hl-card__media">
+              <div class="media-frame media-frame--16-9">
+                <span class="media-label">Motion study</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="hl-footer">
+          <div class="hl-paddles">
+            <button
+              type="button"
+              class="gal-paddle"
+              data-highlights-prev
+              aria-label="Previous highlight"
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M7.5 2.5L4 6l3.5 3.5" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="gal-paddle"
+              data-highlights-next
+              aria-label="Next highlight"
+            >
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                aria-hidden="true"
+              >
+                <path d="M4.5 2.5L8 6l-3.5 3.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="hl-capsule">
+          <button
+            type="button"
+            class="hl-capsule__play"
+            data-highlights-play
+            aria-label="Pause highlights autoplay"
+            aria-pressed="true"
+          >
+            <svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <rect x="2" y="1.2" width="2.6" height="9.6" rx="0.5" />
+              <rect x="7.4" y="1.2" width="2.6" height="9.6" rx="0.5" />
+            </svg>
+          </button>
+          <div
+            class="hl-capsule__dots"
+            data-highlights-dots
+            role="tablist"
+            aria-label="Highlight pagination"
+          >
+            <button
+              class="hl-capsule__dot is-active"
+              data-highlights-dot
+              role="tab"
+              aria-selected="true"
+              aria-label="Highlight 1"
+            ></button>
+            <button
+              class="hl-capsule__dot"
+              data-highlights-dot
+              role="tab"
+              aria-selected="false"
+              aria-label="Highlight 2"
+            ></button>
+            <button
+              class="hl-capsule__dot"
+              data-highlights-dot
+              role="tab"
+              aria-selected="false"
+              aria-label="Highlight 3"
+            ></button>
+            <button
+              class="hl-capsule__dot"
+              data-highlights-dot
+              role="tab"
+              aria-selected="false"
+              aria-label="Highlight 4"
+            ></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Exclusive Accordion ============ -->
+      <section
+        id="chapter-systems"
+        class="section section--surface anchor-target"
+        aria-label="Why Studio Rikza"
       >
         <div class="container-wide">
-          <p class="section-eyebrow">Independent Studio · Est. 2019</p>
-          <h1 class="section-title" style="max-width: 18ch">
-            Interfaces that feel inevitable.
-          </h1>
-          <p class="section-lede">
-            Studio Rikza is an independent studio for interface design, product
-            language, and frontend engineering. We partner with founders and
-            product teams to shape surfaces that feel quiet, precise, and
-            structurally sound — from the first sketch to shipped code.
+          <div class="section-header">
+            <p class="section-eyebrow">Why Studio Rikza</p>
+            <h2 class="section-title">Four working principles we hold to.</h2>
+            <p class="section-lede">
+              We are a small studio by design. What we ship is what we can
+              defend — the architecture, the type, the motion, and the diff.
+            </p>
+          </div>
+          <div class="xacc" data-xacc data-xacc-exclusive="true">
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="true"
+                aria-controls="xacc-panel-1"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title"
+                    >Design and engineering are one conversation.</span
+                  ><span class="xacc__sub"
+                    >No handoff. No translation loss.</span
+                  ></span
+                >
+                <span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div
+                class="xacc__panel"
+                data-xacc-panel
+                id="xacc-panel-1"
+                role="region"
+              >
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    The people who design the interface are the people who write
+                    the CSS. There is no clean handoff, no comp-to-code
+                    translation loss, and no place for a spec to quietly rot.
+                    Decisions ship as live code and are reviewed in the browser,
+                    not the deck.
+                  </div>
+                  <div class="xacc__visual">
+                    <div class="media-frame media-frame--16-9">
+                      <span class="media-label">Design → Code</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="false"
+                aria-controls="xacc-panel-2"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title"
+                    >Restraint is a feature, not a limitation.</span
+                  ><span class="xacc__sub"
+                    >Every pixel earns its place.</span
+                  ></span
+                >
+                <span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div
+                class="xacc__panel"
+                data-xacc-panel
+                id="xacc-panel-2"
+                role="region"
+              >
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    We use one accent color. One radius family. One easing
+                    vocabulary. Restraint is how surfaces stay legible at 10,000
+                    feet and quiet at 10 inches. Everything you remove is a
+                    decision you no longer have to defend six months from now.
+                  </div>
+                  <div class="xacc__visual">
+                    <div class="media-frame media-frame--16-9">
+                      <span class="media-label">Restraint</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="false"
+                aria-controls="xacc-panel-3"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title"
+                    >Motion is choreography, not decoration.</span
+                  ><span class="xacc__sub"
+                    >Timing is part of the spec.</span
+                  ></span
+                >
+                <span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div
+                class="xacc__panel"
+                data-xacc-panel
+                id="xacc-panel-3"
+                role="region"
+              >
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    Every transition in a Studio Rikza interface has a duration,
+                    an easing curve, and a reason. Nothing animates by default.
+                    Motion exists to explain spatial change, to signal
+                    causality, and to make the interface feel like a physical
+                    object rather than a rendering of one.
+                  </div>
+                  <div class="xacc__visual">
+                    <div class="media-frame media-frame--16-9">
+                      <span class="media-label">Choreography</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="xacc__row" data-xacc-row>
+              <button
+                type="button"
+                class="xacc__trigger"
+                data-xacc-trigger
+                aria-expanded="false"
+                aria-controls="xacc-panel-4"
+              >
+                <span class="xacc__label"
+                  ><span class="xacc__title"
+                    >Accessibility is not a review, it is the brief.</span
+                  ><span class="xacc__sub"
+                    >Ship it correct the first time.</span
+                  ></span
+                >
+                <span class="xacc__chev" aria-hidden="true"></span>
+              </button>
+              <div
+                class="xacc__panel"
+                data-xacc-panel
+                id="xacc-panel-4"
+                role="region"
+              >
+                <div class="xacc__panel-inner">
+                  <div class="xacc__panel-copy">
+                    Keyboard navigation, `prefers-reduced-motion`, correct ARIA,
+                    focus management, contrast, and reduced-motion fallbacks are
+                    scoped into the design — not bolted on at QA. If an
+                    interaction cannot survive a screen reader or a keyboard, we
+                    do not ship it.
+                  </div>
+                  <div class="xacc__visual">
+                    <div class="media-frame media-frame--16-9">
+                      <span class="media-label">Accessibility</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Vision Pro Scrollytelling ============ -->
+      <section
+        id="chapter-motion"
+        class="scrolly anchor-target"
+        data-scrolly
+        aria-label="Motion philosophy scrollytelling"
+      >
+        <div class="scrolly__stage">
+          <div class="scrolly__layers" aria-hidden="true">
+            <div class="scrolly__layer" data-scrolly-layer>
+              <svg
+                viewBox="0 0 400 400"
+                fill="none"
+                stroke="rgba(255,255,255,0.35)"
+                stroke-width="1"
+              >
+                <circle cx="200" cy="200" r="160" />
+                <circle cx="200" cy="200" r="110" opacity="0.6" />
+                <circle cx="200" cy="200" r="60" opacity="0.4" />
+              </svg>
+            </div>
+            <div class="scrolly__layer" data-scrolly-layer>
+              <svg
+                viewBox="0 0 400 400"
+                fill="none"
+                stroke="rgba(0,113,227,0.5)"
+                stroke-width="1"
+              >
+                <rect x="60" y="100" width="280" height="200" rx="24" />
+                <line x1="60" y1="140" x2="340" y2="140" />
+              </svg>
+            </div>
+            <div class="scrolly__layer" data-scrolly-layer>
+              <svg
+                viewBox="0 0 400 400"
+                fill="none"
+                stroke="rgba(191,72,0,0.5)"
+                stroke-width="1"
+              >
+                <path d="M80 200 Q200 80 320 200 T400 200" />
+                <path d="M80 240 Q200 120 320 240 T400 240" opacity="0.5" />
+              </svg>
+            </div>
+          </div>
+          <div class="scrolly__narratives">
+            <div class="scrolly__narrative" data-scrolly-narrative>
+              <p class="scrolly__eyebrow">Motion · 01</p>
+              <h3 class="scrolly__title">Surface first.</h3>
+              <p class="scrolly__copy">
+                An interface should resolve into a single, coherent surface
+                before it ever moves. Motion begins from stillness.
+              </p>
+            </div>
+            <div class="scrolly__narrative" data-scrolly-narrative>
+              <p class="scrolly__eyebrow">Motion · 02</p>
+              <h3 class="scrolly__title">Explain the change.</h3>
+              <p class="scrolly__copy">
+                Every transition answers a question the user hasn't asked yet:
+                where did I come from, and where am I going now.
+              </p>
+            </div>
+            <div class="scrolly__narrative" data-scrolly-narrative>
+              <p class="scrolly__eyebrow">Motion · 03</p>
+              <h3 class="scrolly__title">Then, quietly rest.</h3>
+              <p class="scrolly__copy">
+                When the interface has nothing more to say, it stops. Silence is
+                part of the choreography.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Closing CTA ============ -->
+      <section class="cta-close" aria-label="Start a project">
+        <div class="cta-close__inner">
+          <p class="cta-close__eyebrow">Start a project · Q1 2026 openings</p>
+          <h2 class="cta-close__title">
+            If the product matters, we should talk.
+          </h2>
+          <p class="cta-close__lede">
+            Tell us what you are building. We take on a small number of
+            engagements each quarter — most begin with a two-week scope review,
+            no obligation.
           </p>
+          <div class="cta-close__actions">
+            <a class="pill-btn pill-btn--solid" href="contact.html"
+              >Start a project</a
+            >
+            <a class="pill-btn pill-btn--outline" href="work.html"
+              >See the archive</a
+            >
+          </div>
         </div>
       </section>
     </main>
 
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Studio Rikza</p>
+            <p class="footer-brand__tag">
+              An independent studio for interface design, product language, and
+              frontend engineering. Working since 2019.
+            </p>
+            <p class="footer-brand__meta">
+              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Work</p>
+            <ul role="list">
+              <li><a href="work.html">Archive</a></li>
+              <li><a href="case-study.html">Meridian Financial</a></li>
+              <li><a href="case-study.html">Atlas Journal</a></li>
+              <li><a href="case-study.html">Kestrel</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Studio</p>
+            <ul role="list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Capabilities</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="labs.html">Labs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Connect</p>
+            <ul role="list">
+              <li><a href="contact.html">Start a project</a></li>
+              <li>
+                <a href="mailto:hello@studio-rikza.com"
+                  >hello@studio-rikza.com</a
+                >
+              </li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Studio Rikza. All rights reserved.</span>
+          <span>Design &amp; code in-house.</span>
+        </div>
+      </div>
+    </footer>
+
     <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
   </body>
 </html>

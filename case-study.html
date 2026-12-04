@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Meridian Financial — a full case study from Studio Rikza: interface design, design system, and frontend engineering end-to-end."
+    />
+    <title>Meridian Financial — Case Study — Studio Rikza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+    <link rel="stylesheet" href="assets/css/pages.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav-global" data-nav-global>
+      <nav class="nav-inner" aria-label="Global">
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home"
+          ><span class="nav-brand__mark" aria-hidden="true">R</span
+          ><span>Studio Rikza</span></a
+        >
+        <ul class="nav-links" role="list">
+          <li>
+            <a
+              class="nav-link"
+              href="work.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-work"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Work<span class="nav-link__chev" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href="services.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-capabilities"
+              aria-expanded="false"
+              aria-haspopup="true"
+              >Capabilities<span
+                class="nav-link__chev"
+                aria-hidden="true"
+              ></span
+            ></a>
+          </li>
+          <li><a class="nav-link" href="about.html">Studio</a></li>
+          <li><a class="nav-link" href="labs.html">Labs</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-curtain"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true"
+            ><span></span><span></span
+          ></span>
+        </button>
+      </nav>
+    </header>
+
+    <div
+      class="nav-flyout"
+      id="flyout-work"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Selected Work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >Meridian Financial<span
+                  >Editorial interface system for a private wealth
+                  platform</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="case-study.html"
+                >Atlas Journal<span
+                  >Publishing interface and reading experience</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="work.html"
+                >The Work Archive<span
+                  >Browse every case study, filter by discipline</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">Featured</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html"
+                >See a full case study<span
+                  >Design system, motion, frontend engineering end-to-end</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="labs.html"
+                >Studio Labs<span
+                  >Live UI primitives and technical notes</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-flyout"
+      id="flyout-capabilities"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Capabilities</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html"
+                >Product Design<span
+                  >Interface systems, design language, prototypes</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Brand Identity<span
+                  >Editorial direction, wordmarks, type systems</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="services.html"
+                >Frontend Engineering<span
+                  >Production interfaces, motion, performance</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">How we work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html#process"
+                >Process<span>From concept to shipped product</span></a
+              >
+            </li>
+            <li>
+              <a href="services.html#pricing"
+                >Scope &amp; Investment<span
+                  >Transparent engagement tiers</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="contact.html"
+                >Start a Project<span>Tell us about your product</span></a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="nav-scrim"
+      data-nav-scrim
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="nav-curtain"
+      id="mobile-curtain"
+      data-nav-curtain
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-curtain__inner">
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Navigate</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 0">
+              <a href="work.html">Work <small>01</small></a>
+            </li>
+            <li style="--i: 1">
+              <a href="services.html">Capabilities <small>02</small></a>
+            </li>
+            <li style="--i: 2">
+              <a href="about.html">Studio <small>03</small></a>
+            </li>
+            <li style="--i: 3">
+              <a href="labs.html">Labs <small>04</small></a>
+            </li>
+            <li style="--i: 4">
+              <a href="careers.html">Careers <small>05</small></a>
+            </li>
+            <li style="--i: 5">
+              <a href="contact.html">Contact <small>06</small></a>
+            </li>
+          </ul>
+        </div>
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Begin</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 6">
+              <a href="contact.html">Start a project <small>→</small></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 52px sticky local sub-nav -->
+    <nav class="subnav-local" aria-label="Case study sections">
+      <div class="subnav-local__inner">
+        <a href="work.html" class="subnav-local__back">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M7.5 2.5L4 6l3.5 3.5" />
+          </svg>
+          Archive
+        </a>
+        <div class="subnav-local__links" role="list">
+          <a href="#overview" class="is-current">Overview</a>
+          <a href="#before-after">Before / After</a>
+          <a href="#live">Live UI</a>
+          <a href="#benchmark">Benchmark</a>
+          <a href="#system">System</a>
+        </div>
+        <a
+          href="contact.html"
+          class="pill-btn pill-btn--solid subnav-local__cta"
+          style="padding: 8px 16px; font-size: 12px"
+          >Start a project</a
+        >
+      </div>
+    </nav>
+
+    <main id="main">
+      <!-- Hero -->
+      <section
+        class="section section--tight"
+        style="
+          padding-top: calc(
+            var(--nav-height) + var(--nav-subnav-height) + 56px
+          );
+        "
+        id="overview"
+      >
+        <div class="container-wide">
+          <p class="section-eyebrow">Case Study · Meridian Financial · 2025</p>
+          <h1
+            class="section-title"
+            style="max-width: 16ch; font-size: clamp(40px, 6.4vw, 80px)"
+          >
+            A private wealth platform rebuilt from first principles.
+          </h1>
+          <p class="section-lede" style="max-width: 62ch; font-size: 21px">
+            We replaced a table-heavy dashboard with a reading-first editorial
+            surface — then engineered it end-to-end so the type, motion, and
+            state architecture survive contact with real accounts.
+          </p>
+          <div class="media-frame media-frame--21-9" style="margin-top: 48px">
+            <span class="media-label">Meridian Financial · Hero</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Before / After -->
+      <section class="section section--surface" id="before-after">
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">Before / After</p>
+            <h2 class="section-title">Drag to compare the surface.</h2>
+            <p class="section-lede">
+              The original interface pushed every metric above the fold. The new
+              surface lets a client read their position the way they would read
+              a letter from their advisor.
+            </p>
+          </div>
+          <div class="ba-slider" data-ba-slider style="--pos: 50%">
+            <div class="ba-slider__before">
+              <span class="ba-slider__label">Before</span>
+              <div class="ba-slider__content">
+                12 charts · 47 columns · no whitespace
+              </div>
+            </div>
+            <div class="ba-slider__after">
+              <span class="ba-slider__label">After</span>
+              <div class="ba-slider__content">
+                One question · one answer · one action
+              </div>
+            </div>
+            <div class="ba-slider__handle" aria-hidden="true">
+              <span class="ba-slider__knob">↔</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              class="ba-slider__input"
+              aria-label="Compare before and after"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- Live UI + Benchmark -->
+      <section class="section" id="live">
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">Live UI · Simulated Frame</p>
+            <h2 class="section-title">
+              The shipped interface, simulated in frame.
+            </h2>
+          </div>
+          <div class="bench" data-bench>
+            <div>
+              <div class="bench__head">
+                <span class="bench__head-label">Compare with</span>
+                <select
+                  class="bench__select"
+                  data-bench-select
+                  aria-label="Compare performance with another approach"
+                >
+                  <option value="agency">Conventional Agency</option>
+                  <option value="template">Generic Template</option>
+                  <option value="inhouse">In-house Build</option>
+                </select>
+              </div>
+              <p class="bench__multiplier" data-bench-multiplier>
+                <span>2.8x</span> faster
+              </p>
+              <div class="bench__rows">
+                <div
+                  class="bench__row is-hero"
+                  data-bench-row
+                  data-bench-key="rikza"
+                  data-target="78"
+                >
+                  <span class="bench__row-label">Studio Rikza</span>
+                  <div class="bench__bar-track">
+                    <div class="bench__bar" data-bench-bar></div>
+                  </div>
+                  <span class="bench__value" data-bench-value>78%</span>
+                </div>
+                <div
+                  class="bench__row"
+                  data-bench-row
+                  data-bench-key="other"
+                  data-target="28"
+                >
+                  <span class="bench__row-label">Comparison</span>
+                  <div class="bench__bar-track">
+                    <div class="bench__bar" data-bench-bar></div>
+                  </div>
+                  <span class="bench__value" data-bench-value>28%</span>
+                </div>
+              </div>
+              <p
+                style="
+                  margin-top: 20px;
+                  font-size: 13px;
+                  color: var(--text-secondary);
+                  line-height: 1.5;
+                  max-width: 50ch;
+                "
+              >
+                Benchmark scores reflect time-to-interactive, first-input delay,
+                and interaction-latency averages captured on a reference
+                mid-tier laptop against a matched workload.
+              </p>
+            </div>
+            <div>
+              <div class="device-frame" data-device-frame>
+                <div class="device-frame__screen">
+                  <div class="device-frame__bar">
+                    <span class="device-frame__dot"></span
+                    ><span class="device-frame__dot"></span
+                    ><span class="device-frame__dot"></span>
+                  </div>
+                  <div class="device-frame__ui">
+                    <p class="device-frame__title">Meridian · Position</p>
+                    <div class="device-frame__row">
+                      <span>Portfolio value</span
+                      ><span class="device-frame__pulse"></span
+                      ><strong
+                        style="font-family: var(--font-mono); font-size: 11px"
+                        >$4.28M</strong
+                      >
+                    </div>
+                    <div class="device-frame__row">
+                      <span>Change · YTD</span
+                      ><strong
+                        style="font-family: var(--font-mono); font-size: 11px"
+                        >+11.4%</strong
+                      >
+                    </div>
+                    <div class="device-frame__row">
+                      <span>Next review</span
+                      ><strong
+                        style="font-family: var(--font-mono); font-size: 11px"
+                        >12 May</strong
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- System Breakdown (Bento) -->
+      <section class="section section--surface" id="system">
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">System Breakdown</p>
+            <h2 class="section-title">What we actually shipped.</h2>
+            <p class="section-lede">
+              Every card opens a short spec. The full design system is
+              documented and delivered in the same repository as the code.
+            </p>
+          </div>
+          <div class="bento">
+            <article class="bento__card bento__card--full">
+              <div class="bento__media">
+                <div class="media-frame media-frame--21-9">
+                  <span class="media-label">Type &amp; tone</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">System · 01</p>
+                <h3 class="bento__title">
+                  A type system that reads as conversation.
+                </h3>
+                <p class="bento__sub">
+                  One display family, one body family, one monospace. Seven size
+                  stops. Every combination tested at three breakpoints against
+                  the reading measure.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Type system"
+                data-detail-eyebrow="System · 01"
+                data-detail-content="Plus Jakarta Sans display, Plus Jakarta Sans body at 500, JetBrains Mono for data. Seven stops, three breakpoints, one reading measure of 62ch. Scale implemented as CSS custom properties, mirrored to design tokens for handoff."
+                aria-expanded="false"
+                aria-label="Open type system detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+            <article class="bento__card">
+              <div class="bento__media">
+                <div class="media-frame media-frame--4-3">
+                  <span class="media-label">Motion</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">System · 02</p>
+                <h3 class="bento__title">Motion with three curves.</h3>
+                <p class="bento__sub">
+                  Every transition in the product uses one of three easing
+                  curves and one of four durations. Nothing else exists.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="Motion vocabulary"
+                data-detail-eyebrow="System · 02"
+                data-detail-content="Three curves — decelerate, morph, apple-nav — and four durations: 160ms, 220ms, 320ms, 560ms. All choreography composed from this set. Reduced-motion fallbacks are per-curve, not per-transition, which keeps maintenance honest."
+                aria-expanded="false"
+                aria-label="Open motion detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+            <article class="bento__card">
+              <div class="bento__media">
+                <div class="media-frame media-frame--4-3">
+                  <span class="media-label">State model</span>
+                </div>
+              </div>
+              <div class="bento__body">
+                <p class="badge">System · 03</p>
+                <h3 class="bento__title">Three states, always legible.</h3>
+                <p class="bento__sub">
+                  Every action shows the same three states — pending, resolved,
+                  and error — designed once and reused everywhere.
+                </p>
+              </div>
+              <button
+                type="button"
+                class="bento__trigger"
+                data-detail-trigger
+                data-detail-title="State architecture"
+                data-detail-eyebrow="System · 03"
+                data-detail-content="Pending, resolved, error. The same visual vocabulary across the platform. State transitions are choreographed against the motion set so they feel like the interface settling rather than reacting. Screen reader announcements are announced once, quietly, never redundantly."
+                aria-expanded="false"
+                aria-label="Open state model detail"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 14 14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  aria-hidden="true"
+                >
+                  <path d="M7 2v10M2 7h10" />
+                </svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Next project -->
+      <section class="next-project" aria-label="Next project">
+        <div class="next-project__inner">
+          <p class="next-project__eyebrow">Next project</p>
+          <h2 class="next-project__title">Atlas Journal</h2>
+          <a href="case-study.html" class="next-project__link"
+            >Continue to Atlas Journal <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-brand__name">Studio Rikza</p>
+            <p class="footer-brand__tag">
+              An independent studio for interface design, product language, and
+              frontend engineering. Working since 2019.
+            </p>
+            <p class="footer-brand__meta">
+              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+            </p>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Work</p>
+            <ul role="list">
+              <li><a href="work.html">Archive</a></li>
+              <li><a href="case-study.html">Meridian Financial</a></li>
+              <li><a href="case-study.html">Atlas Journal</a></li>
+              <li><a href="case-study.html">Kestrel</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Studio</p>
+            <ul role="list">
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Capabilities</a></li>
+              <li><a href="careers.html">Careers</a></li>
+              <li><a href="labs.html">Labs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col__label">Connect</p>
+            <ul role="list">
+              <li><a href="contact.html">Start a project</a></li>
+              <li>
+                <a href="mailto:hello@studio-rikza.com"
+                  >hello@studio-rikza.com</a
+                >
+              </li>
+              <li><a href="#">LinkedIn</a></li>
+              <li><a href="#">Dribbble</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-meta">
+          <span>© 2026 Studio Rikza. All rights reserved.</span
+          ><span>Design &amp; code in-house.</span>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      class="detail-modal"
+      data-detail-modal
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detail-modal-title"
+    >
+      <div
+        class="detail-modal__dialog"
+        data-detail-dialog
+        tabindex="-1"
+        role="document"
+      >
+        <button
+          type="button"
+          class="detail-modal__close"
+          data-detail-close
+          aria-label="Close detail"
+        >
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            aria-hidden="true"
+          >
+            <path d="M2 2l8 8M10 2l-8 8" />
+          </svg>
+        </button>
+        <p class="detail-modal__eyebrow" data-detail-eyebrow>Detail</p>
+        <h2
+          class="detail-modal__title"
+          id="detail-modal-title"
+          data-detail-title
+        >
+          Project
+        </h2>
+        <p class="detail-modal__body" data-detail-body></p>
+      </div>
+    </div>
+
+    <script src="assets/js/navigation.js" defer></script>
+    <script src="assets/js/interactions.js" defer></script>
+    <script>
+      (function () {
+        var s = document.querySelector("[data-ba-slider]");
+        if (!s) return;
+        var i = s.querySelector("input");
+        i.addEventListener("input", function () {
+          s.style.setProperty("--pos", i.value + "%");
+        });
+      })();
+    </script>
+  </body>
+</html>

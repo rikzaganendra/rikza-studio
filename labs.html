@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="Studio Rikza Labs — a dark-mode playground of UI primitives, technical notes, and interface experiments." />
+<meta name="theme-color" content="#000000" />
+<title>Labs — Studio Rikza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/tokens.css" />
+<link rel="stylesheet" href="assets/css/layout.css" />
+<link rel="stylesheet" href="assets/css/components.css" />
+<link rel="stylesheet" href="assets/css/pages.css" />
+</head>
+<body class="labs-body" data-theme="dark">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav-global" data-nav-global>
+<nav class="nav-inner" aria-label="Global">
+<a class="nav-brand" href="index.html" aria-label="Studio Rikza home"><span class="nav-brand__mark" aria-hidden="true">R</span><span>Studio Rikza</span></a>
+<ul class="nav-links" role="list">
+<li><a class="nav-link" href="work.html" data-nav-flyout-trigger aria-controls="flyout-work" aria-expanded="false" aria-haspopup="true">Work<span class="nav-link__chev" aria-hidden="true"></span></a></li>
+<li><a class="nav-link" href="services.html" data-nav-flyout-trigger aria-controls="flyout-capabilities" aria-expanded="false" aria-haspopup="true">Capabilities<span class="nav-link__chev" aria-hidden="true"></span></a></li>
+<li><a class="nav-link" href="about.html">Studio</a></li>
+<li><a class="nav-link" href="labs.html">Labs</a></li>
+<li><a class="nav-link" href="careers.html">Careers</a></li>
+<li><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+<div class="nav-meta"><a href="contact.html">Start a project →</a></div>
+<button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-curtain" aria-label="Open navigation menu"><span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span></span></button>
+</nav>
+</header>
+
+<div class="nav-flyout" id="flyout-work" data-nav-flyout data-open="false" aria-hidden="true">
+<div class="nav-flyout__inner">
+<div><p class="nav-flyout__col-title">Selected Work</p><ul class="nav-flyout__list" role="list">
+<li><a href="case-study.html">Meridian Financial<span>Editorial interface system for a private wealth platform</span></a></li>
+<li><a href="case-study.html">Atlas Journal<span>Publishing interface and reading experience</span></a></li>
+<li><a href="work.html">The Work Archive<span>Browse every case study, filter by discipline</span></a></li>
+</ul></div>
+<div><p class="nav-flyout__col-title">Featured</p><ul class="nav-flyout__list" role="list">
+<li><a href="case-study.html">See a full case study<span>Design system, motion, frontend engineering end-to-end</span></a></li>
+<li><a href="labs.html">Studio Labs<span>Live UI primitives and technical notes</span></a></li>
+</ul></div>
+</div>
+</div>
+
+<div class="nav-flyout" id="flyout-capabilities" data-nav-flyout data-open="false" aria-hidden="true">
+<div class="nav-flyout__inner">
+<div><p class="nav-flyout__col-title">Capabilities</p><ul class="nav-flyout__list" role="list">
+<li><a href="services.html">Product Design<span>Interface systems, design language, prototypes</span></a></li>
+<li><a href="services.html">Brand Identity<span>Editorial direction, wordmarks, type systems</span></a></li>
+<li><a href="services.html">Frontend Engineering<span>Production interfaces, motion, performance</span></a></li>
+</ul></div>
+<div><p class="nav-flyout__col-title">How we work</p><ul class="nav-flyout__list" role="list">
+<li><a href="services.html#process">Process<span>From concept to shipped product</span></a></li>
+<li><a href="services.html#pricing">Scope &amp; Investment<span>Transparent engagement tiers</span></a></li>
+<li><a href="contact.html">Start a Project<span>Tell us about your product</span></a></li>
+</ul></div>
+</div>
+</div>
+
+<div class="nav-scrim" data-nav-scrim data-open="false" aria-hidden="true"></div>
+
+<div class="nav-curtain" id="mobile-curtain" data-nav-curtain data-open="false" aria-hidden="true">
+<div class="nav-curtain__inner">
+<div class="nav-curtain__group"><p class="nav-curtain__label">Navigate</p><ul class="nav-curtain__list" role="list">
+<li style="--i:0"><a href="work.html">Work <small>01</small></a></li>
+<li style="--i:1"><a href="services.html">Capabilities <small>02</small></a></li>
+<li style="--i:2"><a href="about.html">Studio <small>03</small></a></li>
+<li style="--i:3"><a href="labs.html">Labs <small>04</small></a></li>
+<li style="--i:4"><a href="careers.html">Careers <small>05</small></a></li>
+<li style="--i:5"><a href="contact.html">Contact <small>06</small></a></li>
+</ul></div>
+<div class="nav-curtain__group"><p class="nav-curtain__label">Begin</p><ul class="nav-curtain__list" role="list">
+<li style="--i:6"><a href="contact.html">Start a project <small>→</small></a></li>
+</ul></div>
+</div>
+</div>
+
+<main id="main">
+
+<section class="page-intro" data-theme="dark" style="background:#000;color:#f5f5f7;">
+<div class="page-intro__inner">
+<span class="page-intro__eyebrow" style="color:rgba(245,245,247,0.55);">Labs · Dark Mode</span>
+<h1 class="page-intro__title" style="color:#f5f5f7;">A live playground for the primitives we ship.</h1>
+<p class="page-intro__lede" style="color:rgba(245,245,247,0.72);">Interface experiments, motion studies, and technical notes from inside the studio. Everything here runs on vanilla CSS and JS — no framework required.</p>
+</div>
+</section>
+
+<section class="labs-section" data-theme="dark" aria-label="Color tokens">
+<div class="container-wide">
+<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Primitive · 01</p>
+<h2 class="section-title" style="color:#f5f5f7;">Surface &amp; accent tokens</h2>
+<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Our dark surface palette. Every value below is exposed as a CSS custom property on `[data-theme="dark"]`.</p>
+<div class="labs-swatch-grid">
+<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#000000;"></div><span class="labs-swatch__label">bg-canvas</span><span class="labs-swatch__value">#000000</span></div>
+<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#1d1d1f;"></div><span class="labs-swatch__label">bg-surface</span><span class="labs-swatch__value">#1D1D1F</span></div>
+<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#2c2c2e;"></div><span class="labs-swatch__label">bg-control</span><span class="labs-swatch__value">#2C2C2E</span></div>
+<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#0071e3;"></div><span class="labs-swatch__label">accent-blue</span><span class="labs-swatch__value">#0071E3</span></div>
+<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#bf4800;"></div><span class="labs-swatch__label">accent-badge</span><span class="labs-swatch__value">#BF4800</span></div>
+<div class="labs-swatch"><div class="labs-swatch__chip" style="background:#f5f5f7;"></div><span class="labs-swatch__label">text-primary</span><span class="labs-swatch__value">#F5F5F7</span></div>
+</div>
+</div>
+</section>
+
+<section class="labs-section" data-theme="dark" aria-label="Type scale">
+<div class="container-wide">
+<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Primitive · 02</p>
+<h2 class="section-title" style="color:#f5f5f7;">Type scale</h2>
+<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Plus Jakarta Sans for display and body; JetBrains Mono reserved for numeric indices and specs.</p>
+<div class="labs-type-sample"><p class="labs-type-sample__label">Display · 56 / 700</p><p class="labs-type-sample__demo" style="font-size:56px;font-weight:700;letter-spacing:-0.035em;line-height:1.05;">The interface is the argument.</p></div>
+<div class="labs-type-sample"><p class="labs-type-sample__label">Title · 40 / 700</p><p class="labs-type-sample__demo" style="font-size:40px;font-weight:700;letter-spacing:-0.02em;line-height:1.15;">A small studio, by design.</p></div>
+<div class="labs-type-sample"><p class="labs-type-sample__label">Lead · 21 / 400</p><p class="labs-type-sample__demo" style="font-size:21px;font-weight:400;line-height:1.5;color:rgba(245,245,247,0.72);">We design surfaces that feel inevitable from the moment they load.</p></div>
+<div class="labs-type-sample"><p class="labs-type-sample__label">Mono · 13 / 500</p><p class="labs-type-sample__demo" style="font-family:var(--font-mono);font-size:13px;font-weight:500;letter-spacing:0.06em;">01 / 02 / 03 — INDEX · SPECS · NOTES</p></div>
+</div>
+</section>
+
+<section class="labs-section" data-theme="dark" aria-label="Interactive primitives">
+<div class="container-wide">
+<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Primitive · 03</p>
+<h2 class="section-title" style="color:#f5f5f7;">Interactive primitives</h2>
+<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">The exact pill buttons, circular controls, and badges used across Studio Rikza surfaces. Try them here.</p>
+<div class="flex gap-3" style="flex-wrap:wrap;margin-bottom:20px;">
+<button type="button" class="pill-btn pill-btn--solid">Solid pill</button>
+<button type="button" class="pill-btn pill-btn--frosted" style="background:rgba(255,255,255,0.14);">Frosted pill</button>
+<button type="button" class="pill-btn pill-btn--outline" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);">Outline pill</button>
+<span class="badge badge--solid">Featured</span>
+</div>
+<div class="flex gap-3" style="margin-bottom:20px;">
+<button type="button" class="circular-control" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);" aria-label="Previous">
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+</button>
+<button type="button" class="circular-control" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);" aria-label="Next">
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5"/></svg>
+</button>
+<button type="button" class="circular-control" style="color:#f5f5f7;border-color:rgba(255,255,255,0.22);" aria-label="Previous" disabled>
+<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7.5 2.5L4 6l3.5 3.5"/></svg>
+</button>
+</div>
+</div>
+</section>
+
+<section class="labs-section" data-theme="dark" aria-label="Technical notes">
+<div class="container-wide">
+<p class="section-eyebrow" style="color:rgba(245,245,247,0.55);">Notes · 04</p>
+<h2 class="section-title" style="color:#f5f5f7;">Technical notes</h2>
+<p class="section-lede" style="color:rgba(245,245,247,0.72);margin-bottom:32px;">Short notes from inside the studio. Written to be useful to the next person who has to defend a similar decision.</p>
+<div class="xacc" data-xacc data-xacc-exclusive="true" style="background:#1d1d1f;color:#f5f5f7;">
+<div class="xacc__row" data-xacc-row style="border-color:rgba(255,255,255,0.08);">
+<button type="button" class="xacc__trigger" data-xacc-trigger aria-expanded="true" style="color:#f5f5f7;">
+<span class="xacc__label"><span class="xacc__title" style="color:#f5f5f7;">The two-phase hamburger morph, explained.</span><span class="xacc__sub" style="color:rgba(245,245,247,0.55);">Sequenced transition timing in CSS.</span></span>
+<span class="xacc__chev" aria-hidden="true"></span>
+</button>
+<div class="xacc__panel" data-xacc-panel><div class="xacc__panel-inner"><div class="xacc__panel-copy" style="color:rgba(245,245,247,0.72);">Most hamburger morphs rotate the bars immediately, which reads as a spin. Apple's pattern is different: the two bars translate to center first (0–160ms), then rotate into the × shape (160–320ms). The reverse plays the same phases in the opposite direction. Achieving this in CSS requires sequencing transition delays per property — top/bottom first on the open path, transform first on the close path — which we implement via the base-state transition declarations.</div></div></div>
+</div>
+<div class="xacc__row" data-xacc-row style="border-color:rgba(255,255,255,0.08);">
+<button type="button" class="xacc__trigger" data-xacc-trigger aria-expanded="false" style="color:#f5f5f7;">
+<span class="xacc__label"><span class="xacc__title" style="color:#f5f5f7;">The bell-curve opacity problem in scrollytelling.</span><span class="xacc__sub" style="color:rgba(245,245,247,0.55);">Why most pinned narratives feel wrong.</span></span>
+<span class="xacc__chev" aria-hidden="true"></span>
+</button>
+<div class="xacc__panel" data-xacc-panel><div class="xacc__panel-inner"><div class="xacc__panel-copy" style="color:rgba(245,245,247,0.72);">Pinned scrollytelling sections look best when the narrative opacity follows a bell curve, not a linear fade. A linear fade holds the text at partial opacity for too long, which reads as uncertain. A bell curve peaks at the mid-point of each narrative and drops to zero by the time the next one begins. Our implementation computes `Math.abs(sectionProgress - i)` for each narrative and maps that to opacity via `Math.max(0, 1 - dist)`, which produces exactly this curve without any easing library.</div></div></div>
+</div>
+<div class="xacc__row" data-xacc-row style="border-color:rgba(255,255,255,0.08);">
+<button type="button" class="xacc__trigger" data-xacc-trigger aria-expanded="false" style="color:#f5f5f7;">
+<span class="xacc__label"><span class="xacc__title" style="color:#f5f5f7;">Coupled carousels share one active index, not one state machine.</span><span class="xacc__sub" style="color:rgba(245,245,247,0.55);">Dual-track choreography without libraries.</span></span>
+<span class="xacc__chev" aria-hidden="true"></span>
+</button>
+<div class="xacc__panel" data-xacc-panel><div class="xacc__panel-inner"><div class="xacc__panel-copy" style="color:rgba(245,245,247,0.72);">When two carousels need to stay synchronized — a hero stage and its thumbnail strip, for example — the temptation is to build a shared state machine. A simpler approach: both tracks compute their current active index from their own scroll position, and both compare that to a shared `activeIndex` variable. Advancing one advances the other via a controlled scroll. The coupling lives in the `setActive` function, not in the scroll listener. This is why drag, auto-advance, and thumbnail click all feel identical to the user: they call the same function.</div></div></div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer" data-theme="dark" style="background:#1d1d1f;color:#f5f5f7;border-top:1px solid rgba(255,255,255,0.08);">
+<div class="site-footer__inner">
+<div class="footer-grid">
+<div class="footer-brand">
+<p class="footer-brand__name" style="color:#f5f5f7;">Studio Rikza</p>
+<p class="footer-brand__tag" style="color:rgba(245,245,247,0.6);">An independent studio for interface design, product language, and frontend engineering. Working since 2019.</p>
+<p class="footer-brand__meta" style="color:rgba(245,245,247,0.4);">Remote · New York · 40.7128° N<br/>hello@studio-rikza.com</p>
+</div>
+<div class="footer-col"><p class="footer-col__label" style="color:rgba(245,245,247,0.55);">Work</p><ul role="list" style="color:#f5f5f7;"><li><a href="work.html" style="color:#f5f5f7;">Archive</a></li><li><a href="case-study.html" style="color:#f5f5f7;">Meridian Financial</a></li><li><a href="case-study.html" style="color:#f5f5f7;">Atlas Journal</a></li><li><a href="case-study.html" style="color:#f5f5f7;">Kestrel</a></li></ul></div>
+<div class="footer-col"><p class="footer-col__label" style="color:rgba(245,245,247,0.55);">Studio</p><ul role="list"><li><a href="about.html" style="color:#f5f5f7;">About</a></li><li><a href="services.html" style="color:#f5f5f7;">Capabilities</a></li><li><a href="careers.html" style="color:#f5f5f7;">Careers</a></li><li><a href="labs.html" style="color:#f5f5f7;">Labs</a></li></ul></div>
+<div class="footer-col"><p class="footer-col__label" style="color:rgba(245,245,247,0.55);">Connect</p><ul role="list"><li><a href="contact.html" style="color:#f5f5f7;">Start a project</a></li><li><a href="mailto:hello@studio-rikza.com" style="color:#f5f5f7;">hello@studio-rikza.com</a></li><li><a href="#" style="color:#f5f5f7;">LinkedIn</a></li><li><a href="#" style="color:#f5f5f7;">Dribbble</a></li></ul></div>
+</div>
+<div class="footer-meta" style="border-color:rgba(255,255,255,0.08);color:rgba(245,245,247,0.4);"><span>© 2026 Studio Rikza. All rights reserved.</span><span>Design &amp; code in-house.</span></div>
+</div>
+</footer>
+
+<script src="assets/js/navigation.js" defer></script>
+<script src="assets/js/interactions.js" defer></script>
+</body>
+</html>
