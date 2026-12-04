@@ -1,0 +1,180 @@
+/* ============================================================
+   STUDIO RIKZA — DESIGN TOKENS
+   Apple-inspired surface contrast, typography, radii, motion.
+   Section-scoped via [data-theme="light"|"dark"].
+   ============================================================ */
+
+:root {
+  /* ---------- Typography Families ---------- */
+  --font-display:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-body:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    monospace;
+
+  /* ---------- Type Scale ---------- */
+  --type-eyebrow: 12px;
+  --type-caption: 13px;
+  --type-body-sm: 14px;
+  --type-body: 17px;
+  --type-lead: 21px;
+  --type-h3: 28px;
+  --type-h2: 40px;
+  --type-h1: 56px;
+  --type-hero: clamp(40px, 7vw, 96px);
+
+  /* ---------- Line Heights ---------- */
+  --lh-tight: 1.05;
+  --lh-snug: 1.15;
+  --lh-normal: 1.35;
+  --lh-relaxed: 1.55;
+
+  /* ---------- Letter Spacing ---------- */
+  --ls-tight: -0.02em;
+  --ls-tighter: -0.035em;
+  --ls-normal: 0;
+  --ls-wide: 0.04em;
+
+  /* ---------- Weights ---------- */
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-semibold: 600;
+  --w-bold: 700;
+
+  /* ---------- Spacing Scale ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 22px;
+  --space-6: 32px;
+  --space-7: 44px;
+  --space-8: 64px;
+  --space-9: 88px;
+  --space-10: 120px;
+  --space-section: clamp(72px, 10vw, 140px);
+
+  /* ---------- Accent & Signal Color ---------- */
+  --accent-blue: #0071e3;
+  --accent-blue-hover: #0077ed;
+  --accent-blue-press: #0062c4;
+  --accent-badge: #bf4800;
+  --accent-badge-bg: rgba(191, 72, 0, 0.1);
+  --accent-green: #30d158;
+  --accent-red: #ff453a;
+
+  /* ---------- Radii ---------- */
+  --radius-card: 24px;
+  --radius-hero: 28px;
+  --radius-pill: 980px;
+  --radius-control: 14px;
+  --radius-chip: 12px;
+
+  /* ---------- Motion Easings ---------- */
+  --ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-morph: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-apple-nav: cubic-bezier(0.04, 0.04, 0.12, 0.96);
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* ---------- Motion Durations ---------- */
+  --dur-fast: 160ms;
+  --dur-quick: 220ms;
+  --dur-base: 320ms;
+  --dur-slow: 560ms;
+  --dur-hero: 700ms;
+
+  /* ---------- Nav Dimensions ---------- */
+  --nav-height: 44px;
+  --nav-subnav-height: 52px;
+  --nav-chapter-height: 64px;
+
+  /* ---------- Elevation (Apple-style soft) ---------- */
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-lift: 0 12px 40px rgba(0, 0, 0, 0.1);
+  --shadow-modal: 0 30px 80px rgba(0, 0, 0, 0.22);
+
+  /* ---------- Z-Index Scale ---------- */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-nav: 1000;
+  --z-flyout: 1050;
+  --z-curtain: 1100;
+  --z-modal: 1200;
+  --z-toast: 1300;
+}
+
+/* ============================================================
+   LIGHT SURFACE — default
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  --bg-canvas: #ffffff;
+  --bg-surface: #f5f5f7;
+  --bg-control: #e8e8ed;
+  --bg-elevated: #ffffff;
+  --bg-scrim: rgba(0, 0, 0, 0.45);
+
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+
+  --text-primary: #1d1d1f;
+  --text-secondary: #6e6e73;
+  --text-tertiary: #86868b;
+  --text-inverse: #ffffff;
+  --link-blue: #0066cc;
+
+  --nav-glass: rgba(255, 255, 255, 0.72);
+  --nav-glass-solid: rgba(255, 255, 255, 0.86);
+
+  --control-border: rgba(0, 0, 0, 0.08);
+  --control-fill: #f5f5f7;
+  --control-fill-hover: #ebebf0;
+
+  --chip-active-bg: #1d1d1f;
+  --chip-active-text: #ffffff;
+
+  --media-placeholder-bg: #e8e8ed;
+  --media-placeholder-line: rgba(0, 0, 0, 0.06);
+
+  color-scheme: light;
+}
+
+/* ============================================================
+   DARK SURFACE — media, showreel, labs
+   ============================================================ */
+[data-theme="dark"] {
+  --bg-canvas: #000000;
+  --bg-surface: #1d1d1f;
+  --bg-control: #2c2c2e;
+  --bg-elevated: #1d1d1f;
+  --bg-scrim: rgba(0, 0, 0, 0.65);
+
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+
+  --text-primary: #f5f5f7;
+  --text-secondary: #86868b;
+  --text-tertiary: #6e6e73;
+  --text-inverse: #1d1d1f;
+  --link-blue: #2997ff;
+
+  --nav-glass: rgba(22, 22, 23, 0.72);
+  --nav-glass-solid: rgba(22, 22, 23, 0.88);
+
+  --control-border: rgba(255, 255, 255, 0.12);
+  --control-fill: #1d1d1f;
+  --control-fill-hover: #2c2c2e;
+
+  --chip-active-bg: #f5f5f7;
+  --chip-active-text: #1d1d1f;
+
+  --media-placeholder-bg: #1d1d1f;
+  --media-placeholder-line: rgba(255, 255, 255, 0.08);
+
+  color-scheme: dark;
+}

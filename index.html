@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="Studio Rikza — an independent web design, UI/UX, and frontend engineering studio crafting Apple-grade digital products."
+    />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>Studio Rikza — Design, Interface &amp; Frontend Engineering</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ===================== Global Nav ===================== -->
+    <header class="nav-global" data-nav-global>
+      <nav class="nav-inner" aria-label="Global">
+        <a class="nav-brand" href="index.html" aria-label="Studio Rikza home">
+          <span class="nav-brand__mark" aria-hidden="true">R</span>
+          <span>Studio Rikza</span>
+        </a>
+
+        <ul class="nav-links" role="list">
+          <li>
+            <a
+              class="nav-link"
+              href="work.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-work"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              Work
+              <span class="nav-link__chev" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              href="services.html"
+              data-nav-flyout-trigger
+              aria-controls="flyout-capabilities"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              Capabilities
+              <span class="nav-link__chev" aria-hidden="true"></span>
+            </a>
+          </li>
+          <li><a class="nav-link" href="about.html">Studio</a></li>
+          <li><a class="nav-link" href="labs.html">Labs</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+          <li><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-meta">
+          <a href="contact.html">Start a project →</a>
+        </div>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          data-nav-toggle
+          aria-expanded="false"
+          aria-controls="mobile-curtain"
+          aria-label="Open navigation menu"
+        >
+          <span class="nav-toggle__bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===================== Flyout: Work ===================== -->
+    <div
+      class="nav-flyout"
+      id="flyout-work"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Selected Work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html">
+                Meridian Financial
+                <span
+                  >Editorial interface system for a private wealth
+                  platform</span
+                >
+              </a>
+            </li>
+            <li>
+              <a href="case-study.html">
+                Atlas Journal
+                <span>Publishing interface and reading experience</span>
+              </a>
+            </li>
+            <li>
+              <a href="work.html">
+                The Work Archive
+                <span>Browse every case study, filter by discipline</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">Featured</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="case-study.html">
+                See a full case study
+                <span
+                  >Design system, motion, and frontend engineering
+                  end-to-end</span
+                >
+              </a>
+            </li>
+            <li>
+              <a href="labs.html">
+                Studio Labs
+                <span>Live UI primitives and technical notes</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Flyout: Capabilities ===================== -->
+    <div
+      class="nav-flyout"
+      id="flyout-capabilities"
+      data-nav-flyout
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-flyout__inner">
+        <div>
+          <p class="nav-flyout__col-title">Capabilities</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html">
+                Product Design
+                <span>Interface systems, design language, prototypes</span>
+              </a>
+            </li>
+            <li>
+              <a href="services.html">
+                Brand Identity
+                <span>Editorial direction, wordmarks, type systems</span>
+              </a>
+            </li>
+            <li>
+              <a href="services.html">
+                Frontend Engineering
+                <span>Production interfaces, motion, performance</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <p class="nav-flyout__col-title">How we work</p>
+          <ul class="nav-flyout__list" role="list">
+            <li>
+              <a href="services.html#process">
+                Process
+                <span>From concept to shipped product</span>
+              </a>
+            </li>
+            <li>
+              <a href="services.html#pricing">
+                Scope &amp; Investment
+                <span>Transparent engagement tiers</span>
+              </a>
+            </li>
+            <li>
+              <a href="contact.html">
+                Start a Project
+                <span>Tell us about your product</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Scrim ===================== -->
+    <div
+      class="nav-scrim"
+      data-nav-scrim
+      data-open="false"
+      aria-hidden="true"
+    ></div>
+
+    <!-- ===================== Mobile Curtain ===================== -->
+    <div
+      class="nav-curtain"
+      id="mobile-curtain"
+      data-nav-curtain
+      data-open="false"
+      aria-hidden="true"
+    >
+      <div class="nav-curtain__inner">
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Navigate</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 0">
+              <a href="work.html">Work <small>01</small></a>
+            </li>
+            <li style="--i: 1">
+              <a href="services.html">Capabilities <small>02</small></a>
+            </li>
+            <li style="--i: 2">
+              <a href="about.html">Studio <small>03</small></a>
+            </li>
+            <li style="--i: 3">
+              <a href="labs.html">Labs <small>04</small></a>
+            </li>
+            <li style="--i: 4">
+              <a href="careers.html">Careers <small>05</small></a>
+            </li>
+            <li style="--i: 5">
+              <a href="contact.html">Contact <small>06</small></a>
+            </li>
+          </ul>
+        </div>
+        <div class="nav-curtain__group">
+          <p class="nav-curtain__label">Begin</p>
+          <ul class="nav-curtain__list" role="list">
+            <li style="--i: 6">
+              <a href="contact.html">Start a project <small>→</small></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Chapter Strip ===================== -->
+    <aside
+      class="chapter-strip"
+      data-chapter-strip
+      aria-label="Discipline chapters"
+    >
+      <div class="chapter-strip__inner">
+        <a class="chapter-item" href="#chapter-interface">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 9h18" />
+          </svg>
+          <span>Interface</span>
+        </a>
+        <a class="chapter-item" href="#chapter-motion">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="8" />
+            <path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Motion</span>
+        </a>
+        <a class="chapter-item" href="#chapter-systems">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>Systems</span>
+        </a>
+        <a class="chapter-item" href="#chapter-brand">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="8" />
+            <path d="M8 12h8M12 8v8" />
+          </svg>
+          <span>Brand</span>
+        </a>
+        <a class="chapter-item" href="#chapter-engineering">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+          </svg>
+          <span>Engineering</span>
+        </a>
+        <a class="chapter-item" href="#chapter-labs">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path
+              d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"
+            />
+            <path d="M7 14h10" />
+          </svg>
+          <span>Labs</span>
+        </a>
+      </div>
+      <button
+        class="chapter-strip__arrow"
+        type="button"
+        aria-label="Scroll disciplines"
+      >
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M4.5 2.5L8 6l-3.5 3.5" />
+        </svg>
+      </button>
+    </aside>
+
+    <!-- ===================== Main ===================== -->
+    <main id="main">
+      <section
+        class="section section--tight"
+        aria-label="Studio Rikza introduction"
+        style="
+          padding-top: calc(
+            var(--nav-height) + var(--nav-chapter-height) + 88px
+          );
+        "
+      >
+        <div class="container-wide">
+          <p class="section-eyebrow">Independent Studio · Est. 2019</p>
+          <h1 class="section-title" style="max-width: 18ch">
+            Interfaces that feel inevitable.
+          </h1>
+          <p class="section-lede">
+            Studio Rikza is an independent studio for interface design, product
+            language, and frontend engineering. We partner with founders and
+            product teams to shape surfaces that feel quiet, precise, and
+            structurally sound — from the first sketch to shipped code.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/navigation.js" defer></script>
+  </body>
+</html>
