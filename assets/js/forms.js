@@ -1,6 +1,6 @@
 /* ============================================================
    STUDIO RIKZA — forms.js (refactored)
-   - Auto-populates intake from URL params (tier, total)
+   - Auto-populates intake from services and Labs URL params
    - Existing validation preserved
    ============================================================ */
 
@@ -17,6 +17,7 @@
       brand: "Brand identity",
       frontend: "Frontend engineering",
       full: "Full product surface",
+      labs: "Studio Labs product",
     },
     timeline: {
       now: "Now",
@@ -30,6 +31,11 @@
       "12-25": "$12k – $25k",
       "25+": "$25k+",
     },
+  };
+  const PRODUCT_LABELS = {
+    "native-ui-starter": "Native UI Starter",
+    "editorial-commerce": "Editorial Commerce",
+    "product-dashboard-kit": "Product Dashboard Kit",
   };
 
   function debounce(fn, ms) {
@@ -65,6 +71,15 @@
     const timeline = form.querySelector('input[name="timeline"]:checked');
     const investment = form.querySelector('input[name="investment"]:checked');
     if (service) parts.push(LABELS.service[service.value] || service.value);
+    const product = form.querySelector('[name="product"]')?.value;
+    const license = form.querySelector('[name="license"]')?.value;
+    if (
+      product &&
+      Object.prototype.hasOwnProperty.call(PRODUCT_LABELS, product)
+    ) {
+      parts.push(PRODUCT_LABELS[product]);
+      if (license) parts.push(`${license} license`);
+    }
     if (timeline) parts.push(LABELS.timeline[timeline.value] || timeline.value);
     if (investment)
       parts.push(LABELS.investment[investment.value] || investment.value);
@@ -177,11 +192,29 @@
     const params = new URLSearchParams(window.location.search);
     const tier = params.get("tier");
     const total = params.get("total");
-    if (!tier && !total) return;
+    const product = params.get("product");
+    const productLabel =
+      product && Object.prototype.hasOwnProperty.call(PRODUCT_LABELS, product)
+        ? PRODUCT_LABELS[product]
+        : undefined;
+    const license = params.get("license");
+    if (productLabel) {
+      const labsService = form.querySelector(
+        'input[name="service"][value="labs"]',
+      );
+      const productField = form.querySelector('[name="product"]');
+      const licenseField = form.querySelector('[name="license"]');
+      if (labsService) labsService.checked = true;
+      if (productField) productField.value = product;
+      if (licenseField && (license === "personal" || license === "studio")) {
+        licenseField.value = license === "studio" ? "Studio" : "Personal";
+      }
+    }
+    if (!tier && !total && !productLabel) return;
 
     let extra = "";
     if (tier) {
-      const tierMap = { sprint: "interface", full: "full", partner: "full" };
+      const tierMap = { sprint: "brand", full: "full", partner: "interface" };
       const mapped = tierMap[tier] || tier;
       const radio = form.querySelector(
         'input[name="service"][value="' + mapped + '"]',
@@ -189,16 +222,15 @@
       if (radio) radio.checked = true;
       const display =
         {
-          sprint: "Design Sprint",
-          full: "Full Studio Build",
-          partner: "Dedicated Partner",
+          sprint: "Brand & Landing Page Launch",
+          full: "Custom Web & Frontend Build",
+          partner: "Design System & UI Kit",
         }[tier] || tier;
       extra = "From services · " + display;
     }
     if (total) {
       extra = extra ? extra + " · ~" + total : "Estimated ~" + total;
     }
-
     /* Update summary with the pre-filled context */
     updateSummary(form, extra);
 
@@ -235,7 +267,7 @@
       });
     });
 
-    /* Auto-populate from services configurator URL params */
+    /* Auto-populate from services estimates or Labs product links */
     populateFromURL(form);
 
     form.addEventListener("submit", (e) => {

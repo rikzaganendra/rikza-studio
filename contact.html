@@ -245,7 +245,7 @@
       <section class="page-intro">
         <div class="page-intro__inner">
           <span class="page-intro__eyebrow"
-            >Start a project · Q1 2026 openings</span
+            >Start a project · Q1 2027 availability</span
           >
           <h1 class="page-intro__title" data-reveal="text">Tell us what you are building.</h1>
           <p class="page-intro__lede" data-reveal="text">
@@ -262,6 +262,8 @@
       >
         <div class="container-wide" style="max-width: 820px">
           <form class="intake-form" id="intakeForm" novalidate>
+            <input type="hidden" name="product" value="" />
+            <input type="hidden" name="license" value="" />
             <div class="intake-group">
               <p class="intake-group__label">
                 What do you need most?
@@ -303,6 +305,14 @@
                     id="svc-full"
                     value="full"
                   /><label for="svc-full">Full product surface</label>
+                </div>
+                <div class="pill-selector__option">
+                  <input
+                    type="radio"
+                    name="service"
+                    id="svc-labs"
+                    value="labs"
+                  /><label for="svc-labs">Studio Labs product</label>
                 </div>
               </div>
             </div>

@@ -261,13 +261,189 @@
       <section class="services-intent">
         <div class="container-wide" data-service-intent>
           <p class="services-intent__title">Choose a place to begin</p>
-          <div class="services-intent__options" role="group" aria-label="Project starting point">
+          <div
+            class="services-intent__options"
+            role="group"
+            aria-label="Project starting point"
+          >
             <span class="services-intent__thumb" data-service-intent-thumb aria-hidden="true"></span>
-            <button type="button" class="services-intent__option" data-intent-target="#pricing" data-intent-highlight=".tier-card--featured" data-intent-message="Build from Scratch: explore the end-to-end engagement scopes." aria-pressed="false">Build from Scratch</button>
-            <button type="button" class="services-intent__option" data-intent-target="#configurator" data-intent-highlight="[data-estimator]" data-intent-message="Redesign &amp; Performance: review the scope and tune its estimate." aria-pressed="false">Redesign &amp; Performance</button>
-            <button type="button" class="services-intent__option" data-intent-target="#tier-sprint" data-intent-highlight="#tier-sprint" data-intent-message="Modular UI Kits: view the design-system scope and deliverables." aria-pressed="false">Modular UI Kits</button>
+            <button
+              type="button"
+              class="services-intent__option"
+              data-intent-target="#pricing"
+              data-intent-highlight=".tier-card--featured"
+              data-intent-message="Build from Scratch: explore the end-to-end engagement scopes."
+              aria-pressed="false"
+            >
+              Build from Scratch
+            </button>
+            <button
+              type="button"
+              class="services-intent__option"
+              data-intent-target="#configurator"
+              data-intent-highlight="[data-estimator]"
+              data-intent-message="Redesign &amp; Performance: review the scope and tune its estimate."
+              aria-pressed="false"
+            >
+              Redesign &amp; Performance
+            </button>
+            <button
+              type="button"
+              class="services-intent__option"
+              data-intent-target="#tier-system"
+              data-intent-highlight="#tier-system"
+              data-intent-message="Modular UI Kits: view the design-system scope and deliverables."
+              aria-pressed="false"
+            >
+              Modular UI Kits
+            </button>
           </div>
           <p class="services-intent__response" data-intent-status aria-live="polite">Choose a starting point to see the closest scope.</p>
+        </div>
+      </section>
+
+      <section
+        class="section services-value-proof"
+        aria-labelledby="services-proof-title"
+      >
+        <div class="container-wide">
+          <div class="section-header">
+            <p class="section-eyebrow">The difference is measurable</p>
+            <h2 class="section-title" id="services-proof-title">
+              Faster pages. Higher trust.
+            </h2>
+            <p class="section-lede">
+              Every millisecond and every tap decides whether a visitor stays
+              or leaves.
+            </p>
+          </div>
+          <div class="home-value-proof" data-value-proof>
+            <article class="value-proof-card">
+              <div class="value-proof-card__heading">
+                <span>Speed &amp; first impression</span>
+                <h3>A faster first screen earns attention.</h3>
+              </div>
+              <div
+                class="value-proof-toggle"
+                role="group"
+                aria-label="Compare page speed"
+              >
+                <button
+                  type="button"
+                  data-proof-speed="slow"
+                  aria-pressed="true"
+                >
+                  Bloated Template <small>3.4s</small>
+                </button>
+                <button
+                  type="button"
+                  data-proof-speed="fast"
+                  aria-pressed="false"
+                >
+                  Studio Rikza Build <small>0.6s</small>
+                </button>
+              </div>
+              <div
+                class="proof-speed-preview"
+                data-proof-speed-preview
+                data-mode="slow"
+              >
+                <div class="proof-window__bar">
+                  <i></i><i></i><i></i><span>your-product.com</span>
+                </div>
+                <div class="proof-speed-preview__screen">
+                  <div class="proof-speed-preview__loading" data-proof-loading>
+                    <span class="proof-spinner" aria-hidden="true"></span>
+                    <strong>Loading your experience…</strong>
+                    <small>Heavy assets are still arriving</small>
+                  </div>
+                  <div
+                    class="proof-speed-preview__ready"
+                    data-proof-ready
+                    hidden
+                  >
+                    <span>Ready in 0.6 seconds</span>
+                    <strong>Everything in its right place.</strong>
+                    <button type="button">Explore the product</button>
+                  </div>
+                </div>
+                <p
+                  class="proof-speed-preview__status"
+                  data-proof-speed-status
+                  aria-live="polite"
+                >
+                  Expected load: 3.4 seconds
+                </p>
+              </div>
+              <p class="value-proof-card__copy">
+                Pengunjung pergi dalam 3 detik jika halaman lambat. Kami
+                membangun tanpa library berat agar layar langsung siap dipakai.
+              </p>
+            </article>
+            <article class="value-proof-card">
+              <div class="value-proof-card__heading">
+                <span>Clarity &amp; conversion</span>
+                <h3>One clear next step.</h3>
+              </div>
+              <div
+                class="value-proof-toggle"
+                role="group"
+                aria-label="Compare interface clarity"
+              >
+                <button
+                  type="button"
+                  data-proof-flow="cluttered"
+                  aria-pressed="true"
+                >
+                  Cluttered Interface
+                </button>
+                <button
+                  type="button"
+                  data-proof-flow="focused"
+                  aria-pressed="false"
+                >
+                  Focused Flow
+                </button>
+              </div>
+              <div
+                class="proof-flow-preview"
+                data-proof-flow-preview
+                data-mode="cluttered"
+              >
+                <div class="proof-window__bar">
+                  <i></i><i></i><i></i><span>Choose your plan</span>
+                </div>
+                <div class="proof-flow-preview__screen">
+                  <div class="proof-flow-preview__clutter" data-proof-clutter>
+                    <strong>What would you like to do?</strong>
+                    <div>
+                      <button type="button">Learn more</button>
+                      <button type="button">Get started</button>
+                      <button type="button">Compare</button>
+                      <button type="button">Ask a question</button>
+                    </div>
+                    <small>
+                      Four competing actions. No clear place to begin.
+                    </small>
+                  </div>
+                  <div
+                    class="proof-flow-preview__focused"
+                    data-proof-focused
+                    hidden
+                  >
+                    <span>A clear next step</span>
+                    <strong>Tell us what you are building.</strong>
+                    <small>One focused action. The rest can wait.</small>
+                    <a href="contact.html">Start a project →</a>
+                  </div>
+                </div>
+              </div>
+              <p class="value-proof-card__copy">
+                Mengurangi keraguan pengguna agar lebih banyak pengunjung
+                menyelesaikan transaksi atau mengirim pesan.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -288,23 +464,23 @@
           </div>
 
           <div class="tiers">
-            <!-- Tier 1 — Design Sprint -->
+            <!-- Tier 1 — Brand & Landing Page Launch -->
             <article class="tier-card" id="tier-sprint" data-reveal="card">
               <div class="tier-card__badge-wrap">
-                <p class="tier-card__name">Design Sprint</p>
+                <p class="tier-card__name">Brand &amp; Landing Page Launch</p>
               </div>
               <div>
                 <div class="tier-card__price">Starting at $2,500</div>
                 <div class="tier-card__meta">
                   <span>2 weeks</span
-                  ><span>Landing page or design-system foundation</span>
+                  ><span>Identity direction and launch-ready landing page</span>
                 </div>
               </div>
               <ul class="tier-card__list">
-                <li>One core landing page or design-system starter</li>
-                <li>Complete UI exploration, one direction</li>
+                <li>Brand direction and a focused visual system</li>
+                <li>One conversion-ready landing page</li>
                 <li>Responsive layouts at three breakpoints</li>
-                <li>Handoff-ready Figma file + annotated CSS tokens</li>
+                <li>Production-ready HTML, CSS, and content structure</li>
                 <li>Two rounds of revision</li>
               </ul>
               <div class="tier-card__cta">
@@ -320,23 +496,23 @@
               </div>
             </article>
 
-            <!-- Tier 2 — Full Studio Build (Featured) -->
+            <!-- Tier 2 — Custom Web & Frontend Build (Featured) -->
             <article class="tier-card tier-card--featured" data-reveal="card">
               <div class="tier-card__badge-wrap">
-                <p class="tier-card__name">Full Studio Build</p>
+                <p class="tier-card__name">Custom Web &amp; Frontend Build</p>
                 <span class="badge">Featured</span>
               </div>
               <div>
                 <div class="tier-card__price">Starting at $6,500</div>
                 <div class="tier-card__meta">
                   <span>4–6 weeks</span
-                  ><span>Multi-page custom design + production frontend</span>
+                  ><span>Multi-page product design and production frontend</span>
                 </div>
               </div>
               <ul class="tier-card__list">
-                <li>Multi-page design and full component system</li>
+                <li>Custom product interface and responsive design system</li>
                 <li>Production frontend engineering included</li>
-                <li>Motion choreography + reduced-motion fallbacks</li>
+                <li>Purposeful motion with reduced-motion fallbacks</li>
                 <li>Accessibility audited to WCAG 2.2 AA</li>
                 <li>Unlimited revisions within scope window</li>
               </ul>
@@ -353,26 +529,26 @@
               </div>
             </article>
 
-            <!-- Tier 3 — Dedicated Partner -->
-            <article class="tier-card" data-reveal="card">
+            <!-- Tier 3 — Design System & UI Kit -->
+            <article class="tier-card" id="tier-system" data-reveal="card">
               <div class="tier-card__badge-wrap">
-                <p class="tier-card__name">Dedicated Partner</p>
+                <p class="tier-card__name">Design System &amp; UI Kit</p>
               </div>
               <div>
                 <div class="tier-card__price">
-                  Starting at $4,500<small>/mo</small>
+                  Starting at $4,500
                 </div>
                 <div class="tier-card__meta">
-                  <span>Ongoing</span
-                  ><span>Continuous UI/UX and engineering</span>
+                  <span>3–4 weeks</span
+                  ><span>A reusable interface foundation for your team</span>
                 </div>
               </div>
               <ul class="tier-card__list">
-                <li>Ongoing design and engineering capacity</li>
-                <li>Quarterly roadmap and review cadence</li>
-                <li>Design system ownership and evolution</li>
-                <li>Priority turnarounds on new surfaces</li>
-                <li>Direct access to the studio team</li>
+                <li>Core design tokens and type scale</li>
+                <li>Reusable responsive component library</li>
+                <li>Documented interaction and accessibility states</li>
+                <li>Starter UI kit ready for your product team</li>
+                <li>Handoff notes and implementation guidance</li>
               </ul>
               <div class="tier-card__cta">
                 <a
@@ -416,7 +592,7 @@
             >
               <p class="configurator-summary__eyebrow">Your estimate</p>
               <p class="configurator-summary__tier" data-estimator-tier-name>
-                Full Studio Build
+                Custom Web &amp; Frontend Build
               </p>
               <div class="configurator-summary__rows">
                 <div class="configurator-summary__row">
@@ -463,17 +639,16 @@
                       value="sprint"
                       data-base="2500"
                       data-timeline="2 weeks"
-                      data-tier-name="Design Sprint"
+                      data-tier-name="Brand &amp; Landing Page Launch"
                     />
                     <span
                       class="config-option__indicator"
                       aria-hidden="true"
                     ></span>
                     <span class="config-option__body">
-                      <span class="config-option__label">Design Sprint</span>
+                      <span class="config-option__label">Brand &amp; Landing Page Launch</span>
                       <span class="config-option__desc"
-                        >Landing page or design-system foundation · 2
-                        weeks</span
+                        >Brand direction and a launch-ready landing page · 2 weeks</span
                       >
                     </span>
                     <span class="config-option__price">From $2,500</span>
@@ -485,7 +660,7 @@
                       value="full"
                       data-base="6500"
                       data-timeline="4–6 weeks"
-                      data-tier-name="Full Studio Build"
+                      data-tier-name="Custom Web &amp; Frontend Build"
                       checked
                     />
                     <span
@@ -494,11 +669,10 @@
                     ></span>
                     <span class="config-option__body">
                       <span class="config-option__label"
-                        >Full Studio Build</span
+                        >Custom Web &amp; Frontend Build</span
                       >
                       <span class="config-option__desc"
-                        >Multi-page design and production frontend · 4–6
-                        weeks</span
+                        >Multi-page product design and frontend · 4–6 weeks</span
                       >
                     </span>
                     <span class="config-option__price">From $6,500</span>
@@ -509,8 +683,8 @@
                       name="tier"
                       value="partner"
                       data-base="4500"
-                      data-timeline="Ongoing"
-                      data-tier-name="Dedicated Partner"
+                      data-timeline="3–4 weeks"
+                      data-tier-name="Design System &amp; UI Kit"
                     />
                     <span
                       class="config-option__indicator"
@@ -518,13 +692,13 @@
                     ></span>
                     <span class="config-option__body">
                       <span class="config-option__label"
-                        >Dedicated Partner</span
+                        >Design System &amp; UI Kit</span
                       >
                       <span class="config-option__desc"
-                        >Ongoing design and engineering capacity · monthly</span
+                        >Reusable tokens, components, and implementation guidance · 3–4 weeks</span
                       >
                     </span>
-                    <span class="config-option__price">From $4,500/mo</span>
+                    <span class="config-option__price">From $4,500</span>
                   </label>
                 </div>
               </div>
@@ -617,14 +791,14 @@
                 >
                   <p>
                     <strong style="color: var(--text-primary)"
-                      >Design Sprint</strong
+                      >Brand &amp; Landing Page Launch</strong
                     >
                     — a focused, single-surface engagement. Best when you
                     already have a product and need one interface shipped well.
                   </p>
                   <p>
                     <strong style="color: var(--text-primary)"
-                      >Full Studio Build</strong
+                      >Custom Web &amp; Frontend Build</strong
                     >
                     — the studio's flagship. Everything from first sketch to
                     production frontend engineering, including design system and
@@ -632,10 +806,10 @@
                   </p>
                   <p>
                     <strong style="color: var(--text-primary)"
-                      >Dedicated Partner</strong
+                      >Design System &amp; UI Kit</strong
                     >
-                    — for teams that want an in-house design and frontend
-                    capability without the hiring overhead. Monthly, rolling.
+                    — a reusable set of tokens, responsive components, and
+                    interaction states for your product team.
                   </p>
                 </div>
               </div>
@@ -670,10 +844,10 @@
               <div class="xacc__panel" data-xacc-panel>
                 <div class="xacc__panel-inner">
                   <div class="xacc__panel-copy">
-                    Design Sprints start at $2,500, Full Studio Builds at
-                    $6,500, and Dedicated Partnerships at $4,500 per month. All
-                    scopes are fixed-fee once we have agreed the brief — we do
-                    not work hourly. Add-ons are priced individually and shown
+                    Brand &amp; Landing Page Launch starts at $2,500, Custom
+                    Web &amp; Frontend Build at $6,500, and Design System
+                    &amp; UI Kit at $4,500. All scopes are fixed-fee once we
+                    agree the brief. Add-ons are priced individually and shown
                     live in the configurator above.
                   </div>
                 </div>
@@ -694,7 +868,7 @@
               <div class="xacc__panel" data-xacc-panel>
                 <div class="xacc__panel-inner">
                   <div class="xacc__panel-copy">
-                    Every Full Studio Build includes production frontend
+                    Every Custom Web &amp; Frontend Build includes production frontend
                     engineering. We deliver semantic HTML, modern CSS, and
                     vanilla JS (or your existing framework — React, Svelte,
                     whatever the project already uses). Design is done in the
