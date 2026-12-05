@@ -191,6 +191,7 @@
     );
     const cards = Array.from(root.querySelectorAll("[data-project-card]"));
     const count = root.querySelector("[data-project-count]");
+    const thumb = root.querySelector("[data-project-filter-thumb]");
     if (!buttons.length || !cards.length) return;
 
     const requested = new URLSearchParams(window.location.search)
@@ -211,6 +212,15 @@
         button.classList.toggle("is-active", active);
         button.tabIndex = active ? 0 : -1;
       });
+      const activeButton = buttons.find(
+        (button) =>
+          button.getAttribute("data-project-filter-value") === value,
+      );
+      if (thumb && activeButton) {
+        thumb.style.width = `${activeButton.offsetWidth}px`;
+        thumb.style.height = `${activeButton.offsetHeight}px`;
+        thumb.style.transform = `translate(${activeButton.offsetLeft - 4}px, ${activeButton.offsetTop - 4}px)`;
+      }
 
       let visible = 0;
       cards.forEach((card) => {
@@ -252,6 +262,16 @@
         );
       });
     });
+
+    window.addEventListener("resize", () => {
+      const active = buttons.find(
+        (button) => button.getAttribute("aria-selected") === "true",
+      );
+      if (!thumb || !active) return;
+      thumb.style.width = `${active.offsetWidth}px`;
+      thumb.style.height = `${active.offsetHeight}px`;
+      thumb.style.transform = `translate(${active.offsetLeft - 4}px, ${active.offsetTop - 4}px)`;
+    }, { passive: true });
 
     select(initialValue, false);
   }

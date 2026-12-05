@@ -47,12 +47,19 @@
       const tracks = Array.from(root.querySelectorAll("[data-coupled-track]"));
       const prev = root.querySelector("[data-coupled-prev]");
       const next = root.querySelector("[data-coupled-next]");
+      const play = root.querySelector("[data-coupled-play]");
       if (tracks.length !== 2) return;
 
+      const AUTO_STEP_MS = 3000;
+      const SCROLL_SETTLE_MS = 700;
       let pendingFrame = 0;
       let sourceTrack = null;
       let syncedTrack = null;
       let syncedLeft = 0;
+      let autoTimer = 0;
+      let playing = !prefersReduced() && !document.hidden;
+      let userPaused = prefersReduced();
+      let interactionPaused = false;
 
       const maxScroll = (track) =>
         Math.max(0, track.scrollWidth - track.clientWidth);
@@ -123,8 +130,87 @@
         });
       }
 
+      function updatePlaybackControl() {
+        if (!play) return;
+        const playIcon = play.querySelector("[data-coupled-icon-play]");
+        const pauseIcon = play.querySelector("[data-coupled-icon-pause]");
+        const motionReduced = prefersReduced();
+        play.disabled = motionReduced;
+        play.setAttribute("aria-pressed", playing ? "true" : "false");
+        play.setAttribute(
+          "aria-label",
+          motionReduced
+            ? "Automatic showcase disabled by reduced-motion preference"
+            : playing
+              ? "Pause automatic showcase"
+              : "Play automatic showcase",
+        );
+        if (playIcon) playIcon.hidden = playing;
+        if (pauseIcon) pauseIcon.hidden = !playing;
+      }
+
+      function scheduleAutoStep(delay = AUTO_STEP_MS) {
+        window.clearTimeout(autoTimer);
+        if (!playing) return;
+        autoTimer = window.setTimeout(() => {
+          const atEnd = tracks[0].scrollLeft >= maxScroll(tracks[0]) - 2;
+          if (atEnd) {
+            tracks.forEach((track) =>
+              track.scrollTo({ left: 0, behavior: "auto" }),
+            );
+            window.setTimeout(() => scrollBoth(1), 50);
+          } else {
+            scrollBoth(1);
+          }
+          scheduleAutoStep(AUTO_STEP_MS + SCROLL_SETTLE_MS);
+        }, delay);
+      }
+
+      function pauseAuto(byUser = false) {
+        window.clearTimeout(autoTimer);
+        autoTimer = 0;
+        playing = false;
+        if (byUser) userPaused = true;
+        updatePlaybackControl();
+      }
+
+      function resumeAuto(byUser = false) {
+        if (prefersReduced() || document.hidden) return;
+        if (byUser) userPaused = false;
+        if (userPaused || interactionPaused || playing) return;
+        playing = true;
+        updatePlaybackControl();
+        scheduleAutoStep();
+      }
+
       prev?.addEventListener("click", () => scrollBoth(-1));
       next?.addEventListener("click", () => scrollBoth(1));
+      play?.addEventListener("click", () => {
+        if (playing) pauseAuto(true);
+        else resumeAuto(true);
+      });
+      root.addEventListener("pointerenter", () => {
+        interactionPaused = true;
+        pauseAuto();
+      });
+      root.addEventListener("pointerleave", () => {
+        interactionPaused = false;
+        resumeAuto();
+      });
+      root.addEventListener("focusin", () => {
+        interactionPaused = true;
+        pauseAuto();
+      });
+      root.addEventListener("focusout", (event) => {
+        if (!root.contains(event.relatedTarget)) {
+          interactionPaused = false;
+          resumeAuto();
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) pauseAuto();
+        else resumeAuto();
+      });
       if (typeof ResizeObserver !== "undefined") {
         const observer = new ResizeObserver(() => {
           syncFrom(tracks[0]);
@@ -136,6 +222,8 @@
         });
       }
       updateBoundaries();
+      updatePlaybackControl();
+      if (playing) scheduleAutoStep();
     });
   }
 
@@ -258,14 +346,22 @@
     document.querySelectorAll("[data-service-intent]").forEach((root) => {
       const buttons = Array.from(root.querySelectorAll("[data-intent-target]"));
       const status = root.querySelector("[data-intent-status]");
+      const thumb = root.querySelector("[data-service-intent-thumb]");
       if (!buttons.length) return;
 
       let highlightTimer;
+      function positionThumb(button) {
+        if (!thumb || !button) return;
+        thumb.style.width = `${button.offsetWidth}px`;
+        thumb.style.height = `${button.offsetHeight}px`;
+        thumb.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
+      }
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
           buttons.forEach((item) =>
             item.setAttribute("aria-pressed", item === button ? "true" : "false"),
           );
+          positionThumb(button);
 
           const category = button.getAttribute("data-intent-category");
           if (category) {
@@ -306,6 +402,9 @@
           }
         });
       });
+      window.addEventListener("resize", () => {
+        positionThumb(buttons.find((button) => button.getAttribute("aria-pressed") === "true"));
+      }, { passive: true });
     });
   }
 
