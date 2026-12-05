@@ -3621,3 +3621,213 @@ main[data-case-study-page] > .next-project {
 @media (prefers-reduced-motion: reduce) {
   .case-demo__canvas-art { animation: none; }
 }
+
+body[data-page="labs"] .labs-architecture {
+  background: linear-gradient(180deg, #0b0b0c, #000 76%);
+}
+body[data-page="labs"] .labs-architecture__stage { margin-top: clamp(30px, 5vw, 58px); }
+body[data-page="labs"] .labs-architecture__layers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+body[data-page="labs"] .labs-architecture__layer {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 270px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(20px, 3vw, 34px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 22px;
+  background:
+    radial-gradient(80% 75% at 100% 0%, rgba(41, 151, 255, .12), transparent 70%),
+    #161617;
+  opacity: .56;
+  transform: translateY(calc((1 - var(--architecture-progress, 0)) * 14px));
+  transition: opacity 350ms ease, border-color 350ms ease, background-color 350ms ease;
+}
+body[data-page="labs"] .labs-architecture__layer.is-active {
+  border-color: rgba(41, 151, 255, .55);
+  opacity: 1;
+}
+body[data-page="labs"] .labs-architecture__layer > span {
+  color: #86868b;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+body[data-page="labs"] .labs-architecture__layer h3 {
+  margin: 34px 0 10px;
+  color: #f5f5f7;
+  font-size: clamp(22px, 2.4vw, 30px);
+  letter-spacing: -.04em;
+}
+body[data-page="labs"] .labs-architecture__layer p {
+  max-width: 34ch;
+  margin-bottom: 24px;
+  color: #a1a1a6;
+  font-size: 14px;
+  line-height: 1.5;
+}
+body[data-page="labs"] .labs-architecture__layer code {
+  margin-top: auto;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 9px;
+  background: #1d1d1f;
+  color: #b7d7ff;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+body[data-page="labs"] .labs-architecture__progress {
+  height: 2px;
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #2c2c2e;
+}
+body[data-page="labs"] .labs-architecture__progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #2997ff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+body[data-page="labs"] .labs-architecture__status {
+  min-height: 20px;
+  margin-top: 10px;
+  color: #86868b;
+  font-size: 12px;
+}
+
+body[data-page="labs"] .labs-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+body[data-page="labs"] .labs-product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 22px;
+  background: #161617;
+  color: #f5f5f7;
+  transform: none;
+  box-shadow: none;
+  transition: border-color 220ms ease;
+}
+body[data-page="labs"] .labs-product-card:hover {
+  border-color: rgba(255, 255, 255, .18);
+  transform: none;
+  box-shadow: none;
+}
+body[data-page="labs"] .labs-product__preview {
+  position: relative;
+  display: grid;
+  min-height: 245px;
+  align-content: center;
+  gap: 14px;
+  padding: 22px;
+  overflow: hidden;
+  background: radial-gradient(80% 90% at 90% 0%, rgba(41, 151, 255, .2), transparent 70%), #0b0b0c;
+}
+body[data-page="labs"] .labs-product__window {
+  position: relative;
+  display: grid;
+  min-height: 142px;
+  align-content: start;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 13px;
+  background: #1d1d1f;
+  box-shadow: 0 18px 34px rgba(0, 0, 0, .3);
+}
+body[data-page="labs"] .labs-product__window > span { color: #a1a1a6; font-size: 10px; }
+body[data-page="labs"] .labs-product__window > i { width: 72%; height: 7px; border-radius: 8px; background: #48484a; }
+body[data-page="labs"] .labs-product__window > i:nth-of-type(2) { width: 52%; background: #363639; }
+body[data-page="labs"] .labs-product__window > b { justify-self: end; padding: 8px 10px; border-radius: 7px; background: #2997ff; color: #fff; font-size: 9px; }
+body[data-page="labs"] .labs-product__preview[data-view="components"] .labs-product__window { background: #242426; }
+body[data-page="labs"] .labs-product__preview[data-view="components"] .labs-product__window > i:first-of-type { width: 92%; background: #2997ff; }
+body[data-page="labs"] .labs-product__preview[data-view="components"] .labs-product__window > i:nth-of-type(2) { width: 82%; }
+body[data-page="labs"] .labs-product__preview[data-view="states"] .labs-product__window { border-color: rgba(48, 209, 88, .6); }
+body[data-page="labs"] .labs-product__preview[data-view="states"] .labs-product__window > b { background: #30d158; color: #102514; }
+body[data-page="labs"] .labs-product__preview-options { display: flex; flex-wrap: wrap; gap: 6px; }
+body[data-page="labs"] .labs-product__preview-options button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  background: #1d1d1f;
+  color: #a1a1a6;
+  font-size: 10px;
+}
+body[data-page="labs"] .labs-product__preview-options button[aria-pressed="true"] { border-color: #2997ff; color: #fff; }
+body[data-page="labs"] .labs-product__preview-status { color: #86868b; font-size: 10px; }
+body[data-page="labs"] .labs-product__preview--commerce {
+  background: radial-gradient(80% 90% at 90% 0%, rgba(210, 170, 140, .22), transparent 70%), #0b0b0c;
+}
+body[data-page="labs"] .labs-product__shop-card {
+  display: grid;
+  min-height: 160px;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #292523, #3f3733);
+}
+body[data-page="labs"] .labs-product__shop-card > span { color: rgba(255, 255, 255, .62); font-size: 9px; }
+body[data-page="labs"] .labs-product__shop-card > strong { font-family: Georgia, serif; font-size: 28px; font-weight: 500; }
+body[data-page="labs"] .labs-product__shop-card > i { width: 62%; height: 5px; border-radius: 9px; background: rgba(255, 255, 255, .2); }
+body[data-page="labs"] .labs-product__shop-card > button {
+  justify-self: start;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  font-size: 10px;
+}
+body[data-page="labs"] .labs-product__shop-card > button[aria-pressed="true"] { background: #2997ff; color: #fff; }
+body[data-page="labs"] .labs-product__preview--dashboard { align-content: start; }
+body[data-page="labs"] .labs-product__dash-head { display: flex; justify-content: space-between; color: #a1a1a6; font-size: 10px; }
+body[data-page="labs"] .labs-product__dash-head b { color: #30d158; font-size: 9px; }
+body[data-page="labs"] .labs-product__dash-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+body[data-page="labs"] .labs-product__dash-stats i { display: grid; gap: 5px; padding: 10px 8px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 9px; background: #161617; font-style: normal; }
+body[data-page="labs"] .labs-product__dash-stats b { color: #f5f5f7; font-size: 15px; }
+body[data-page="labs"] .labs-product__dash-stats span { color: #86868b; font-size: 8px; }
+body[data-page="labs"] .labs-product__dash-chart { display: flex; height: 54px; align-items: flex-end; justify-content: space-around; padding: 8px 12px; border: 1px solid rgba(255, 255, 255, .08); border-radius: 9px; background: #161617; }
+body[data-page="labs"] .labs-product__dash-chart i { width: 8%; height: 56%; border-radius: 5px 5px 2px 2px; background: linear-gradient(#2997ff, rgba(41, 151, 255, .2)); }
+body[data-page="labs"] .labs-product__dash-chart i:nth-child(2n) { height: 80%; }
+body[data-page="labs"] .labs-product__dash-chart i:nth-child(3n) { height: 66%; }
+body[data-page="labs"] .labs-product-card__body { padding: 22px; }
+body[data-page="labs"] .labs-product-card__eyebrow { margin-bottom: 8px; color: #2997ff; font-size: 11px; font-weight: 600; }
+body[data-page="labs"] .labs-product-card__body h3 { margin-bottom: 9px; color: #f5f5f7; font-size: 23px; letter-spacing: -.035em; }
+body[data-page="labs"] .labs-product-card__body > p:not(.labs-product-card__eyebrow, .labs-product-card__license-status) { min-height: 64px; color: #a1a1a6; font-size: 13px; line-height: 1.5; }
+body[data-page="labs"] .labs-product-card__specs { display: flex; flex-wrap: wrap; gap: 6px; margin: 18px 0; padding: 0; list-style: none; }
+body[data-page="labs"] .labs-product-card__specs li { padding: 6px 8px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 999px; background: #1d1d1f; color: #a1a1a6; font-size: 9px; }
+body[data-page="labs"] .labs-product-card__license { display: inline-flex; gap: 3px; padding: 3px; border-radius: 999px; background: #2c2c2e; }
+body[data-page="labs"] .labs-product-card__license button { min-height: 32px; padding: 0 13px; border-radius: 999px; color: #a1a1a6; font-size: 11px; }
+body[data-page="labs"] .labs-product-card__license button[aria-pressed="true"] { background: #2997ff; color: #fff; }
+body[data-page="labs"] .labs-product-card__license-status { min-height: 17px; margin-top: 7px; color: #86868b; font-size: 10px; }
+body[data-page="labs"] .labs-product-card__actions { display: flex; gap: 8px; margin-top: 16px; }
+body[data-page="labs"] .labs-product-card__actions .pill-btn { min-height: 38px; padding-inline: 16px; font-size: 12px; }
+body[data-page="labs"] .labs-product-card__actions .pill-btn--solid { background: #2997ff; color: #fff; }
+body[data-page="labs"] .labs-product-card__actions .pill-btn--frosted { border: 1px solid rgba(255, 255, 255, .14); background: #2c2c2e; color: #f5f5f7; }
+body[data-page="labs"] .labs-product-card__actions .pill-btn--frosted[aria-pressed="true"] { border-color: #2997ff; color: #2997ff; }
+body[data-page="labs"] .labs-product__preview[data-demo-active="true"] { outline: 1px solid rgba(41, 151, 255, .55); outline-offset: -1px; }
+@media (max-width: 900px) {
+  body[data-page="labs"] .labs-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body[data-page="labs"] .labs-architecture__layers { grid-template-columns: 1fr; }
+  body[data-page="labs"] .labs-architecture__layer { min-height: 220px; }
+}
+@media (max-width: 600px) {
+  body[data-page="labs"] .labs-product-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-page="labs"] .labs-architecture__layer { transition: none; transform: none; }
+}

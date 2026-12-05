@@ -250,6 +250,126 @@
         </div>
       </section>
 
+      <section class="labs-section labs-architecture" data-labs-architecture aria-labelledby="labs-architecture-title">
+        <div class="container-wide">
+          <div class="labs-section__heading">
+            <h2 class="editorial-headline" id="labs-architecture-title">
+              <strong>From design intent to a fast interface.</strong>
+              <span>Three browser-native layers, composed as one system.</span>
+            </h2>
+            <p class="labs-section__lede">Scroll through the stack to see how visual rules become resilient markup and responsive motion.</p>
+          </div>
+          <div class="labs-architecture__stage" data-labs-architecture-stage>
+            <div class="labs-architecture__layers">
+              <article class="labs-architecture__layer is-active" data-labs-architecture-layer="0">
+                <span>Layer 01 · Foundation</span>
+                <h3>Design Tokens</h3>
+                <p>A shared visual language for color, type, spacing, and state.</p>
+                <code>--surface: #161617; &nbsp; --accent: #2997ff;</code>
+              </article>
+              <article class="labs-architecture__layer" data-labs-architecture-layer="1">
+                <span>Layer 02 · Structure</span>
+                <h3>Semantic HTML</h3>
+                <p>Native elements make every control understandable, navigable, and accessible.</p>
+                <code>&lt;button aria-pressed="true"&gt;Save&lt;/button&gt;</code>
+              </article>
+              <article class="labs-architecture__layer" data-labs-architecture-layer="2">
+                <span>Layer 03 · Response</span>
+                <h3>60fps Motion Engine</h3>
+                <p>Small, purposeful transitions that keep the browser in control.</p>
+                <code>requestAnimationFrame(updateInterface);</code>
+              </article>
+            </div>
+            <div class="labs-architecture__progress" aria-hidden="true"><span data-labs-architecture-progress></span></div>
+            <p class="labs-architecture__status" data-labs-architecture-status aria-live="polite">Design Tokens</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="labs-section labs-section--alt labs-storefront" aria-labelledby="labs-storefront-title">
+        <div class="container-wide">
+          <div class="labs-section__heading">
+            <h2 class="editorial-headline" id="labs-storefront-title">
+              <strong>Made to be built on.</strong>
+              <span>Small, browser-native foundations for real projects.</span>
+            </h2>
+            <p class="labs-section__lede">Try a live preview, choose a license, and tell us what you want to ship.</p>
+          </div>
+          <div class="labs-product-grid">
+            <article class="labs-product-card" data-labs-product-card data-product-id="native-ui-starter" data-license="personal">
+              <div class="labs-product__preview labs-product__preview--interface" data-labs-product-preview>
+                <div class="labs-product__window"><span>Workspace / Components</span><i></i><i></i><b>Ready to review</b></div>
+                <div class="labs-product__preview-options" role="group" aria-label="UI starter live preview">
+                  <button type="button" data-labs-product-option="Overview" aria-pressed="true">Overview</button>
+                  <button type="button" data-labs-product-option="Components" aria-pressed="false">Components</button>
+                  <button type="button" data-labs-product-option="States" aria-pressed="false">States</button>
+                </div>
+                <span class="labs-product__preview-status" data-labs-product-status aria-live="polite">Overview preview</span>
+              </div>
+              <div class="labs-product-card__body">
+                <p class="labs-product-card__eyebrow">Interface foundation</p>
+                <h3>Native UI Starter</h3>
+                <p>A responsive set of buttons, forms, navigation, and accessible interaction states.</p>
+                <ul class="labs-product-card__specs" role="list"><li>Vanilla HTML/CSS/JS</li><li>0 KB Dependencies</li><li>AI-Ready</li></ul>
+                <div class="labs-product-card__license" role="group" aria-label="Native UI Starter license">
+                  <button type="button" data-labs-license="personal" aria-pressed="true">Personal</button>
+                  <button type="button" data-labs-license="studio" aria-pressed="false">Studio</button>
+                </div>
+                <p class="labs-product-card__license-status" data-labs-license-status aria-live="polite">Personal license selected</p>
+                <div class="labs-product-card__actions">
+                  <a class="pill-btn pill-btn--solid" data-labs-buy href="contact.html?product=native-ui-starter&amp;license=personal">Buy</a>
+                  <button class="pill-btn pill-btn--frosted" type="button" data-labs-demo aria-pressed="false">Live Demo</button>
+                </div>
+              </div>
+            </article>
+            <article class="labs-product-card" data-labs-product-card data-product-id="editorial-commerce" data-license="personal">
+              <div class="labs-product__preview labs-product__preview--commerce" data-labs-product-preview>
+                <div class="labs-product__shop-card"><span>FORM / Objects for everyday</span><strong>Made to last.</strong><i></i><button type="button" data-labs-product-action>Add to bag</button></div>
+                <span class="labs-product__preview-status" data-labs-product-status aria-live="polite">Product story preview</span>
+              </div>
+              <div class="labs-product-card__body">
+                <p class="labs-product-card__eyebrow">Commerce template</p>
+                <h3>Editorial Commerce</h3>
+                <p>A calm product story, clear details, and a compact purchase path that adapts to mobile.</p>
+                <ul class="labs-product-card__specs" role="list"><li>Vanilla HTML/CSS/JS</li><li>0 KB Dependencies</li><li>AI-Ready</li></ul>
+                <div class="labs-product-card__license" role="group" aria-label="Editorial Commerce license">
+                  <button type="button" data-labs-license="personal" aria-pressed="true">Personal</button>
+                  <button type="button" data-labs-license="studio" aria-pressed="false">Studio</button>
+                </div>
+                <p class="labs-product-card__license-status" data-labs-license-status aria-live="polite">Personal license selected</p>
+                <div class="labs-product-card__actions">
+                  <a class="pill-btn pill-btn--solid" data-labs-buy href="contact.html?product=editorial-commerce&amp;license=personal">Buy</a>
+                  <button class="pill-btn pill-btn--frosted" type="button" data-labs-demo aria-pressed="false">Live Demo</button>
+                </div>
+              </div>
+            </article>
+            <article class="labs-product-card" data-labs-product-card data-product-id="product-dashboard-kit" data-license="personal">
+              <div class="labs-product__preview labs-product__preview--dashboard" data-labs-product-preview>
+                <div class="labs-product__dash-head"><span>Operations / Overview</span><b>● Live</b></div>
+                <div class="labs-product__dash-stats"><i><b>24</b><span>Active</span></i><i><b>08</b><span>In review</span></i><i><b>96%</b><span>Resolved</span></i></div>
+                <div class="labs-product__dash-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <span class="labs-product__preview-status" data-labs-product-status aria-live="polite">Operations overview preview</span>
+              </div>
+              <div class="labs-product-card__body">
+                <p class="labs-product-card__eyebrow">Product system</p>
+                <h3>Product Dashboard Kit</h3>
+                <p>A practical dashboard frame with clear metrics, filters, and resilient empty and loading states.</p>
+                <ul class="labs-product-card__specs" role="list"><li>Vanilla HTML/CSS/JS</li><li>0 KB Dependencies</li><li>AI-Ready</li></ul>
+                <div class="labs-product-card__license" role="group" aria-label="Product Dashboard Kit license">
+                  <button type="button" data-labs-license="personal" aria-pressed="true">Personal</button>
+                  <button type="button" data-labs-license="studio" aria-pressed="false">Studio</button>
+                </div>
+                <p class="labs-product-card__license-status" data-labs-license-status aria-live="polite">Personal license selected</p>
+                <div class="labs-product-card__actions">
+                  <a class="pill-btn pill-btn--solid" data-labs-buy href="contact.html?product=product-dashboard-kit&amp;license=personal">Buy</a>
+                  <button class="pill-btn pill-btn--frosted" type="button" data-labs-demo aria-pressed="false">Live Demo</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section class="labs-section labs-section--alt" aria-label="Motion and easing sandbox">
         <div class="container-wide">
           <div class="labs-section__heading">

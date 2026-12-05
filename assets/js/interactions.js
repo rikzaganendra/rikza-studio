@@ -1234,6 +1234,112 @@
         );
       });
     });
+
+    document.querySelectorAll("[data-labs-architecture]").forEach((root) => {
+      const layers = Array.from(
+        root.querySelectorAll("[data-labs-architecture-layer]"),
+      );
+      const progressBar = root.querySelector("[data-labs-architecture-progress]");
+      const status = root.querySelector("[data-labs-architecture-status]");
+      if (!layers.length || !progressBar || !status) return;
+
+      let frameId = 0;
+      let activeIndex = -1;
+      const update = () => {
+        frameId = 0;
+        const bounds = root.getBoundingClientRect();
+        const distance = Math.max(1, window.innerHeight + bounds.height);
+        const progress = clamp((window.innerHeight - bounds.top) / distance, 0, 1);
+        const nextIndex = Math.min(
+          layers.length - 1,
+          Math.floor(progress * layers.length),
+        );
+        root.style.setProperty("--architecture-progress", progress.toFixed(3));
+        progressBar.style.transform = `scaleX(${progress})`;
+        layers.forEach((layer, index) => {
+          layer.classList.toggle("is-active", index === nextIndex);
+        });
+        if (nextIndex !== activeIndex) {
+          status.textContent = layers[nextIndex].querySelector("h3")?.textContent || "";
+          activeIndex = nextIndex;
+        }
+      };
+      const scheduleUpdate = () => {
+        if (!frameId) frameId = requestAnimationFrame(update);
+      };
+
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate, { passive: true });
+      update();
+    });
+
+    document.querySelectorAll("[data-labs-product-card]").forEach((card) => {
+      const productId = card.dataset.productId;
+      const buyLink = card.querySelector("[data-labs-buy]");
+      const licenseStatus = card.querySelector("[data-labs-license-status]");
+      const preview = card.querySelector("[data-labs-product-preview]");
+      const previewStatus = card.querySelector("[data-labs-product-status]");
+      const demoButton = card.querySelector("[data-labs-demo]");
+      if (!productId || !buyLink || !licenseStatus || !preview || !previewStatus || !demoButton) return;
+
+      const licenseButtons = Array.from(card.querySelectorAll("[data-labs-license]"));
+      const previewOptions = Array.from(card.querySelectorAll("[data-labs-product-option]"));
+      const updateBuyLink = (license) => {
+        card.dataset.license = license;
+        licenseStatus.textContent = `${license === "studio" ? "Studio" : "Personal"} license selected`;
+        buyLink.href = `contact.html?product=${encodeURIComponent(productId)}&license=${encodeURIComponent(license)}`;
+      };
+
+      licenseButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const license = button.getAttribute("data-labs-license") === "studio"
+            ? "studio"
+            : "personal";
+          licenseButtons.forEach((option) => {
+            option.setAttribute(
+              "aria-pressed",
+              String(option === button),
+            );
+          });
+          updateBuyLink(license);
+        });
+      });
+
+      previewOptions.forEach((button) => {
+        button.addEventListener("click", () => {
+          previewOptions.forEach((option) => {
+            option.setAttribute("aria-pressed", String(option === button));
+          });
+          const view = button.getAttribute("data-labs-product-option") || "Preview";
+          preview.dataset.view = view.toLowerCase();
+          previewStatus.textContent = `${view} preview${demoButton.getAttribute("aria-pressed") === "true" ? " · Live demo" : ""}`;
+        });
+      });
+
+      const addToBag = card.querySelector("[data-labs-product-action]");
+      addToBag?.addEventListener("click", () => {
+        const added = addToBag.getAttribute("aria-pressed") !== "true";
+        addToBag.setAttribute("aria-pressed", String(added));
+        addToBag.textContent = added ? "Added to bag" : "Add to bag";
+        previewStatus.textContent = added ? "Added to bag · Product story preview" : "Product story preview";
+      });
+
+      demoButton.addEventListener("click", () => {
+        const active = demoButton.getAttribute("aria-pressed") !== "true";
+        demoButton.setAttribute("aria-pressed", String(active));
+        demoButton.textContent = active ? "Close Demo" : "Live Demo";
+        preview.dataset.demoActive = String(active);
+        const selectedView = preview.dataset.view
+          || preview.querySelector("[data-labs-product-option][aria-pressed='true']")
+            ?.getAttribute("data-labs-product-option")
+          || "Live";
+        previewStatus.textContent = active
+          ? `${selectedView} preview · Live demo`
+          : `${selectedView} preview`;
+      });
+
+      updateBuyLink(card.dataset.license === "studio" ? "studio" : "personal");
+    });
   }
 
   function initValueProof() {
