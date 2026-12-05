@@ -261,11 +261,44 @@
           <div class="home-billboard__copy"><p class="home-billboard__eyebrow">NexusGrid · Operations</p><h2 class="home-billboard__title">Operations that stay clear at the edge of a shift.</h2><p class="home-billboard__lede">A mobile-first operations system for routes, handoffs, and exceptions.</p><a class="home-billboard__dark-link" href="case-study.html?project=nexusgrid">Explore the case study <span aria-hidden="true">›</span></a></div>
           <div class="home-ops-dashboard" aria-label="NexusGrid operations dashboard preview"><div class="home-ops-dashboard__rail"><span>N</span><i></i><i></i><i></i></div><div class="home-ops-dashboard__main"><div class="home-ops-dashboard__head"><div><small>MONDAY, 12 MAY</small><strong>Good morning, Maya.</strong></div><span class="home-ops-dashboard__status">Shift live</span></div><div class="home-ops-dashboard__metrics"><div><small>Active routes</small><strong>18</strong><span>2 need attention</span></div><div><small>Handoffs</small><strong>06</strong><span>All teams aligned</span></div><div><small>Exceptions</small><strong>03</strong><span>1 urgent</span></div></div><div class="home-ops-dashboard__route"><div class="home-ops-dashboard__route-title"><strong>Route overview</strong><span>View all routes ↗</span></div><div class="home-ops-dashboard__map"><i></i><i></i><i></i><span></span><b>18 active</b></div></div></div></div>
         </article>
-        <article class="home-billboard home-billboard--offwhite" data-theme="light">
-          <div class="home-billboard__copy"><p class="home-billboard__eyebrow">Studio method · 03</p><h2 class="home-billboard__title">Design and code. One source of truth.</h2><p class="home-billboard__lede">Zero runtime dependencies. 60fps native motion.</p></div>
-          <div class="home-token-preview" data-home-token-preview aria-label="Interactive design token and motion preview">
-            <div class="home-token-preview__panel"><span class="home-token-preview__label">Surface / elevated</span><div class="home-token-preview__swatch" data-home-token-swatch></div><label class="home-token-preview__control">Radius <output data-home-token-radius-value>22px</output><input type="range" min="8" max="32" value="22" aria-label="Adjust surface radius" data-home-token-radius></label><code>--surface-radius: <span data-home-token-radius-code>22px</span></code><code>--space-4: 16px</code></div>
-            <div class="home-token-preview__curve"><span>Motion / decelerate</span><svg viewBox="0 0 280 150" role="img" aria-label="Smooth deceleration curve"><path class="home-token-preview__axis" d="M20 130H266M20 130V14"/><path class="home-token-preview__path" d="M20 130 C70 130 82 22 266 20"/><circle cx="266" cy="20" r="4"/></svg><code>cubic-bezier(0.16, 1, 0.3, 1)</code><button type="button" class="home-token-preview__button" data-home-motion-play>Preview motion</button></div>
+        <article class="home-billboard home-billboard--offwhite home-billboard--proof" data-theme="light">
+          <div class="home-billboard__copy">
+            <p class="home-billboard__eyebrow">Built around real decisions</p>
+            <h2 class="home-billboard__title">Faster pages. Higher trust.</h2>
+            <p class="home-billboard__lede">Every millisecond and every tap decides whether a visitor stays or leaves.</p>
+          </div>
+          <div class="home-value-proof" data-value-proof>
+            <article class="value-proof-card">
+              <div class="value-proof-card__heading"><span>01 · Speed &amp; first impression</span><h3>Show the useful part first.</h3></div>
+              <div class="value-proof-toggle" role="group" aria-label="Compare page loading experience">
+                <button type="button" data-proof-speed="slow" aria-pressed="true">Bloated Template <small>3.4s</small></button>
+                <button type="button" data-proof-speed="fast" aria-pressed="false">Studio Rikza Build <small>0.6s</small></button>
+              </div>
+              <div class="proof-speed-preview" data-proof-speed-preview data-mode="slow" aria-live="polite">
+                <div class="proof-window__bar"><i></i><i></i><i></i><span>studio.example</span></div>
+                <div class="proof-speed-preview__screen">
+                  <div class="proof-speed-preview__loading" data-proof-loading><span class="proof-spinner" aria-hidden="true"></span><strong>Loading page…</strong><small>Waiting for scripts</small></div>
+                  <div class="proof-speed-preview__ready" data-proof-ready hidden><span>Product overview</span><strong>Everything you need, ready now.</strong><button type="button">Explore the product</button></div>
+                </div>
+                <p class="proof-speed-preview__status" data-proof-speed-status>Expected load: 3.4 seconds</p>
+              </div>
+              <p class="value-proof-card__copy">Pengunjung pergi dalam 3 detik jika halaman lambat. Kami membangun tanpa library berat agar layar langsung siap dipakai.</p>
+            </article>
+            <article class="value-proof-card">
+              <div class="value-proof-card__heading"><span>02 · Clarity &amp; conversion</span><h3>One clear next step.</h3></div>
+              <div class="value-proof-toggle" role="group" aria-label="Compare interface clarity">
+                <button type="button" data-proof-flow="cluttered" aria-pressed="true">Cluttered Interface</button>
+                <button type="button" data-proof-flow="focused" aria-pressed="false">Focused Flow</button>
+              </div>
+              <div class="proof-flow-preview" data-proof-flow-preview data-mode="cluttered" aria-live="polite">
+                <div class="proof-window__bar"><i></i><i></i><i></i><span>Choose your plan</span></div>
+                <div class="proof-flow-preview__screen">
+                  <div class="proof-flow-preview__clutter" data-proof-clutter><strong>Choose your plan</strong><div><button>Basic</button><button>Pro</button><button>Team</button><button>Enterprise</button></div><small>Compare · Learn more · Contact · FAQ · Settings</small></div>
+                  <div class="proof-flow-preview__focused" data-proof-focused hidden><span>Recommended plan</span><strong>Studio</strong><small>Everything you need to get started.</small><button type="button">Continue</button><a href="contact.html">Ask a question</a></div>
+                </div>
+              </div>
+              <p class="value-proof-card__copy">Mengurangi keraguan pengguna agar lebih banyak pengunjung menyelesaikan transaksi atau mengirim pesan.</p>
+            </article>
           </div>
         </article>
       </section>
@@ -471,7 +504,7 @@
         </div>
       </section>
 
-      <section class="coupled-showcase" data-coupled-shelf aria-label="Product surfaces and why they matter">
+      <section class="coupled-showcase" data-coupled-shelf data-infinite="true" data-state="paused" aria-label="Product surfaces and why they matter">
         <div class="container-wide coupled-showcase__heading">
           <p class="section-eyebrow">Craft, connected to outcomes</p>
           <h2 class="section-title">Good details make work easier.</h2>
@@ -493,10 +526,22 @@
           <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Design systems</span><strong>Consistency lowers the cost of change.</strong><span>Shared components let teams improve a pattern once and use it everywhere.</span></article>
           <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Design-to-code parity</span><strong>Fewer surprises at handoff.</strong><span>Responsive tokens and browser checks keep the built result close to the agreed design.</span></article>
         </div>
-        <div class="coupled-showcase__controls">
-          <button type="button" class="carousel-paddle" data-coupled-prev aria-label="Previous paired cards"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-          <button type="button" class="carousel-paddle coupled-play" data-coupled-play aria-label="Pause automatic showcase" aria-pressed="true"><svg data-coupled-icon-pause width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1h2.5v10H2zM7.5 1H10v10H7.5z"/></svg><svg data-coupled-icon-play width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden><path d="M3 1.5 10 6l-7 4.5z"/></svg></button>
-          <button type="button" class="carousel-paddle" data-coupled-next aria-label="Next paired cards"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        <div class="coupled-showcase__controls" data-gallery-dock>
+          <button type="button" class="carousel-paddle" data-coupled-prev aria-label="Previous paired cards"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="gallery-dots-pill" role="group" aria-label="Showcase slides">
+            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 1" aria-pressed="true" style="--progress:0%"></button>
+            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 2" aria-pressed="false"></button>
+            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 3" aria-pressed="false"></button>
+            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 4" aria-pressed="false"></button>
+            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 5" aria-pressed="false"></button>
+            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 6" aria-pressed="false"></button>
+          </div>
+          <button type="button" class="gallery-mode-button" data-coupled-play data-state="paused" aria-label="Play automatic showcase" aria-pressed="false">
+            <svg data-coupled-icon-pause width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden><path d="M3 2h2.5v10H3zM8.5 2H11v10H8.5z"/></svg>
+            <svg data-coupled-icon-play width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.2 12 7l-8 4.8z"/></svg>
+            <svg data-coupled-icon-replay width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path d="M3.3 5.2A4.8 4.8 0 1 1 2.5 8"/><path d="M2.5 3.2v3.4h3.4"/></svg>
+          </button>
+          <button type="button" class="carousel-paddle" data-coupled-next aria-label="Next paired cards"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
         </div>
       </section>
 

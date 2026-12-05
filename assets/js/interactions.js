@@ -50,180 +50,330 @@
       const play = root.querySelector("[data-coupled-play]");
       if (tracks.length !== 2) return;
 
-      const AUTO_STEP_MS = 3000;
-      const SCROLL_SETTLE_MS = 700;
-      let pendingFrame = 0;
-      let sourceTrack = null;
-      let syncedTrack = null;
-      let syncedLeft = 0;
-      let autoTimer = 0;
-      let playing = !prefersReduced() && !document.hidden;
-      let userPaused = prefersReduced();
-      let interactionPaused = false;
+      const DWELL_MS = 3200;
+      const SLIDE_MS = 750;
+      const infinite = root.dataset.infinite !== "false";
+      const cards = tracks.map((track) => Array.from(track.children));
+      const slideCount = cards[0].length;
+      const dots = Array.from(root.querySelectorAll("[data-coupled-dot]"));
+      if (!slideCount || cards.some((items) => items.length !== slideCount)) return;
 
-      const maxScroll = (track) =>
-        Math.max(0, track.scrollWidth - track.clientWidth);
-
-      function updateBoundaries() {
-        const atStart = tracks.every((track) => track.scrollLeft <= 2);
-        const atEnd = tracks.every(
-          (track) => track.scrollLeft >= maxScroll(track) - 2,
-        );
-        [
-          [prev, atStart],
-          [next, atEnd],
-        ].forEach(([button, disabled]) => {
-          if (!button) return;
-          button.disabled = disabled;
-          button.setAttribute("aria-disabled", disabled ? "true" : "false");
-          button.style.opacity = disabled ? "0.35" : "";
-          button.style.pointerEvents = disabled ? "none" : "";
+      tracks.forEach((track, trackIndex) => {
+        const cloneSet = (items) => items.map((item) => {
+          const clone = item.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          clone.removeAttribute("id");
+          clone.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+          clone.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((focusable) => {
+            focusable.setAttribute("tabindex", "-1");
+          });
+          return clone;
         });
-      }
-
-      function syncFrom(source) {
-        const target = tracks.find((track) => track !== source);
-        if (!target) return;
-        const sourceMax = maxScroll(source);
-        const ratio = sourceMax > 0 ? source.scrollLeft / sourceMax : 0;
-        syncedTrack = target;
-        syncedLeft = maxScroll(target) * ratio;
-        if (Math.abs(target.scrollLeft - syncedLeft) > 1)
-          target.scrollLeft = syncedLeft;
-        updateBoundaries();
-      }
-
-      function scheduleSync(source) {
-        if (syncedTrack === source) {
-          if (Math.abs(source.scrollLeft - syncedLeft) <= 1) {
-            syncedTrack = null;
-            updateBoundaries();
-            return;
-          }
-          syncedTrack = null;
-        }
-        sourceTrack = source;
-        if (pendingFrame) return;
-        pendingFrame = requestAnimationFrame(() => {
-          pendingFrame = 0;
-          syncFrom(sourceTrack);
-        });
-      }
-
-      tracks.forEach((track) => {
-        track.addEventListener(
-          "scroll",
-          () => scheduleSync(track),
-          { passive: true },
-        );
+        const leadingClones = cloneSet(cards[trackIndex]).reverse();
+        const trailingClones = cloneSet(cards[trackIndex]);
+        track.prepend(...leadingClones);
+        track.append(...trailingClones);
       });
 
-      function scrollBoth(direction) {
-        const track = tracks[0];
-        const firstCard = track.firstElementChild;
-        if (!firstCard) return;
-        const style = getComputedStyle(track);
-        const gap = parseFloat(style.columnGap || style.gap) || 0;
-        track.scrollBy({
-          left: direction * (firstCard.getBoundingClientRect().width + gap),
-          behavior: prefersReduced() ? "auto" : "smooth",
+      let state = !prefersReduced() && !document.hidden ? "playing" : "paused";
+      let userPaused = prefersReduced();
+      let interactionPaused = false;
+      let rafId = 0;
+      let lastFrameTime = 0;
+      let phase = "dwell";
+      let phaseElapsed = 0;
+      let activeIndex = 0;
+      let slideStart = [];
+      let slideTarget = [];
+      let slideTargetIndex = 0;
+      let slideResetIndex = null;
+      let resetOnNextFrame = null;
+      let pauseAfterManualSlide = false;
+      let draggingTrack = null;
+      let syncingDrag = false;
+
+      function scrollOffset(track, card) {
+        return track.scrollLeft + card.getBoundingClientRect().left - track.getBoundingClientRect().left;
+      }
+
+      function positionOnOriginal(index) {
+        tracks.forEach((track, trackIndex) => {
+          track.scrollLeft = scrollOffset(track, cards[trackIndex][index]);
         });
       }
 
-      function updatePlaybackControl() {
+      function updateDots(progress = 0) {
+        dots.forEach((dot, index) => {
+          const selected = index === activeIndex;
+          dot.setAttribute("aria-pressed", selected ? "true" : "false");
+          dot.style.setProperty("--progress", selected ? `${progress}%` : "0%");
+        });
+      }
+
+      function nearestSlide(track, originals) {
+        const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+        return originals.reduce((nearest, card, index) => {
+          const cardCenter = card.getBoundingClientRect().left + card.getBoundingClientRect().width / 2;
+          const distance = Math.abs(center - cardCenter);
+          return distance < nearest.distance ? { index, distance } : nearest;
+        }, { index: 0, distance: Number.POSITIVE_INFINITY }).index;
+      }
+
+      function updateControl() {
+        root.dataset.state = state;
         if (!play) return;
         const playIcon = play.querySelector("[data-coupled-icon-play]");
         const pauseIcon = play.querySelector("[data-coupled-icon-pause]");
-        const motionReduced = prefersReduced();
-        play.disabled = motionReduced;
-        play.setAttribute("aria-pressed", playing ? "true" : "false");
+        const replayIcon = play.querySelector("[data-coupled-icon-replay]");
+        play.disabled = prefersReduced();
+        play.dataset.state = state;
+        play.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
         play.setAttribute(
           "aria-label",
-          motionReduced
-            ? "Automatic showcase disabled by reduced-motion preference"
-            : playing
-              ? "Pause automatic showcase"
+          state === "playing"
+            ? "Pause automatic showcase"
+            : state === "completed"
+              ? "Replay showcase"
               : "Play automatic showcase",
         );
-        if (playIcon) playIcon.hidden = playing;
-        if (pauseIcon) pauseIcon.hidden = !playing;
+        if (playIcon) playIcon.hidden = state !== "paused";
+        if (pauseIcon) pauseIcon.hidden = state !== "playing";
+        if (replayIcon) replayIcon.hidden = state !== "completed";
       }
 
-      function scheduleAutoStep(delay = AUTO_STEP_MS) {
-        window.clearTimeout(autoTimer);
-        if (!playing) return;
-        autoTimer = window.setTimeout(() => {
-          const atEnd = tracks[0].scrollLeft >= maxScroll(tracks[0]) - 2;
-          if (atEnd) {
-            tracks.forEach((track) =>
-              track.scrollTo({ left: 0, behavior: "auto" }),
-            );
-            window.setTimeout(() => scrollBoth(1), 50);
-          } else {
-            scrollBoth(1);
-          }
-          scheduleAutoStep(AUTO_STEP_MS + SCROLL_SETTLE_MS);
-        }, delay);
+      function cancelFrame() {
+        if (!rafId) return;
+        cancelAnimationFrame(rafId);
+        rafId = 0;
       }
 
-      function pauseAuto(byUser = false) {
-        window.clearTimeout(autoTimer);
-        autoTimer = 0;
-        playing = false;
-        if (byUser) userPaused = true;
-        updatePlaybackControl();
+      function scheduleFrame() {
+        if (state !== "playing") return;
+        cancelFrame();
+        rafId = requestAnimationFrame(tick);
       }
 
-      function resumeAuto(byUser = false) {
-        if (prefersReduced() || document.hidden) return;
-        if (byUser) userPaused = false;
-        if (userPaused || interactionPaused || playing) return;
-        playing = true;
-        updatePlaybackControl();
-        scheduleAutoStep();
-      }
-
-      prev?.addEventListener("click", () => scrollBoth(-1));
-      next?.addEventListener("click", () => scrollBoth(1));
-      play?.addEventListener("click", () => {
-        if (playing) pauseAuto(true);
-        else resumeAuto(true);
-      });
-      root.addEventListener("pointerenter", () => {
-        interactionPaused = true;
-        pauseAuto();
-      });
-      root.addEventListener("pointerleave", () => {
-        interactionPaused = false;
-        resumeAuto();
-      });
-      root.addEventListener("focusin", () => {
-        interactionPaused = true;
-        pauseAuto();
-      });
-      root.addEventListener("focusout", (event) => {
-        if (!root.contains(event.relatedTarget)) {
-          interactionPaused = false;
-          resumeAuto();
+      function setState(nextState) {
+        state = nextState;
+        updateControl();
+        if (state === "playing") {
+          lastFrameTime = 0;
+          scheduleFrame();
+        } else {
+          cancelFrame();
+          lastFrameTime = 0;
         }
-      });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) pauseAuto();
-        else resumeAuto();
-      });
-      if (typeof ResizeObserver !== "undefined") {
-        const observer = new ResizeObserver(() => {
-          syncFrom(tracks[0]);
-        });
-        tracks.forEach((track) => observer.observe(track));
-      } else {
-        window.addEventListener("resize", () => syncFrom(tracks[0]), {
-          passive: true,
-        });
       }
-      updateBoundaries();
-      updatePlaybackControl();
-      if (playing) scheduleAutoStep();
+
+      function cubicEase(progress) {
+        const coordinate = (t, first, second) => 3 * (1 - t) ** 2 * t * first
+          + 3 * (1 - t) * t ** 2 * second
+          + t ** 3;
+        let low = 0;
+        let high = 1;
+        let t = progress;
+        for (let iteration = 0; iteration < 8; iteration += 1) {
+          const x = coordinate(t, 0.22, 0.36);
+          if (Math.abs(x - progress) < 0.001) break;
+          if (x < progress) low = t;
+          else high = t;
+          t = (low + high) / 2;
+        }
+        return coordinate(t, 1, 1);
+      }
+
+      function beginSlide(targetIndex, direction) {
+        const wrapsForward = direction > 0 && activeIndex === slideCount - 1 && targetIndex === 0;
+        const wrapsBackward = direction < 0 && activeIndex === 0 && targetIndex === slideCount - 1;
+        slideTargetIndex = targetIndex;
+        slideResetIndex = wrapsForward || wrapsBackward ? targetIndex : null;
+        slideStart = [];
+        slideTarget = [];
+        tracks.forEach((track, trackIndex) => {
+          const originalOffset = slideCount;
+          const targetOffset = wrapsForward
+            ? slideCount * 2
+            : wrapsBackward
+              ? slideCount - 1
+              : originalOffset + targetIndex;
+          const targetCard = track.children[targetOffset];
+          slideStart[trackIndex] = track.scrollLeft;
+          slideTarget[trackIndex] = scrollOffset(track, targetCard);
+        });
+        phase = "slide";
+        phaseElapsed = 0;
+        updateDots(100);
+      }
+
+      function moveTo(targetIndex, direction) {
+        if (prefersReduced()) {
+          activeIndex = targetIndex;
+          phase = "dwell";
+          phaseElapsed = 0;
+          positionOnOriginal(activeIndex);
+          updateDots();
+          return;
+        }
+        const wasPlaying = state === "playing";
+        if (!wasPlaying) {
+          pauseAfterManualSlide = true;
+          userPaused = false;
+          setState("playing");
+        } else {
+          pauseAfterManualSlide = false;
+        }
+        beginSlide(targetIndex, direction);
+        scheduleFrame();
+      }
+
+      function completeSlide() {
+        tracks.forEach((track, index) => { track.scrollLeft = slideTarget[index]; });
+        activeIndex = slideTargetIndex;
+        resetOnNextFrame = slideResetIndex;
+        slideResetIndex = null;
+        phase = "dwell";
+        phaseElapsed = 0;
+        updateDots();
+
+        if (pauseAfterManualSlide) {
+          pauseAfterManualSlide = false;
+          userPaused = true;
+          setState("paused");
+        }
+      }
+
+      function tick(timestamp) {
+        rafId = 0;
+        if (state !== "playing") return;
+
+        if (resetOnNextFrame !== null) {
+          positionOnOriginal(resetOnNextFrame);
+          resetOnNextFrame = null;
+        }
+
+        const delta = lastFrameTime ? timestamp - lastFrameTime : 0;
+        lastFrameTime = timestamp;
+        phaseElapsed += delta;
+
+        if (phase === "dwell") {
+          const progress = clamp((phaseElapsed / DWELL_MS) * 100, 0, 100);
+          updateDots(progress);
+          if (phaseElapsed >= DWELL_MS) {
+            if (!infinite && activeIndex === slideCount - 1) {
+              setState("completed");
+              return;
+            }
+            beginSlide((activeIndex + 1) % slideCount, 1);
+          }
+        } else {
+          const progress = clamp(phaseElapsed / SLIDE_MS, 0, 1);
+          const eased = cubicEase(progress);
+          tracks.forEach((track, index) => {
+            track.scrollLeft = slideStart[index] + (slideTarget[index] - slideStart[index]) * eased;
+          });
+          if (progress >= 1) completeSlide();
+        }
+        scheduleFrame();
+      }
+
+      function pauseForInteraction(event) {
+        if (event?.type === "pointerleave" && play?.contains(event.relatedTarget)) {
+          interactionPaused = false;
+          return;
+        }
+        interactionPaused = tracks.some((track) => track.matches(":hover") || track.contains(document.activeElement));
+        if (interactionPaused && state === "playing") setState("paused");
+        else if (!interactionPaused && !userPaused && !document.hidden && state === "paused") setState("playing");
+      }
+
+      function navigate(direction) {
+        if (!infinite && ((direction > 0 && activeIndex === slideCount - 1)
+          || (direction < 0 && activeIndex === 0))) return;
+        const target = (activeIndex + direction + slideCount) % slideCount;
+        moveTo(target, direction);
+      }
+
+      prev?.addEventListener("click", () => navigate(-1));
+      next?.addEventListener("click", () => navigate(1));
+      dots.forEach((dot, index) => dot.addEventListener("click", () => {
+        if (index === activeIndex) return;
+        moveTo(index, index > activeIndex ? 1 : -1);
+      }));
+      play?.addEventListener("click", () => {
+        if (prefersReduced()) return;
+        if (state === "playing") {
+          userPaused = true;
+          setState("paused");
+          return;
+        }
+        if (state === "completed") {
+          activeIndex = 0;
+          phase = "dwell";
+          phaseElapsed = 0;
+          positionOnOriginal(activeIndex);
+          updateDots();
+        }
+        userPaused = false;
+        interactionPaused = tracks.some((track) => track.matches(":hover"));
+        if (!interactionPaused && !document.hidden) setState("playing");
+      });
+      play?.addEventListener("pointerleave", () => {
+        if (!userPaused && !interactionPaused && !document.hidden && state === "paused") setState("playing");
+      });
+
+      tracks.forEach((track) => {
+        track.addEventListener("pointerenter", pauseForInteraction);
+        track.addEventListener("pointerleave", pauseForInteraction);
+        track.addEventListener("focusin", pauseForInteraction);
+        track.addEventListener("focusout", pauseForInteraction);
+        track.addEventListener("pointerdown", () => {
+          draggingTrack = track;
+          dragStartLeft = track.scrollLeft;
+          if (state === "playing") setState("paused");
+        });
+        track.addEventListener("scroll", () => {
+          if (!draggingTrack || draggingTrack !== track || syncingDrag) return;
+          const max = (element) => Math.max(1, element.scrollWidth - element.clientWidth);
+          const ratio = track.scrollLeft / max(track);
+          const pairedTrack = tracks.find((item) => item !== track);
+          if (!pairedTrack) return;
+          syncingDrag = true;
+          pairedTrack.scrollLeft = ratio * max(pairedTrack);
+          syncingDrag = false;
+        }, { passive: true });
+      });
+
+      let dragStartLeft = 0;
+      function finishDrag() {
+        if (!draggingTrack) return;
+        const source = draggingTrack;
+        if (Math.abs(source.scrollLeft - dragStartLeft) > 3) {
+          activeIndex = nearestSlide(source, cards[tracks.indexOf(source)]);
+          positionOnOriginal(activeIndex);
+          phase = "dwell";
+          phaseElapsed = 0;
+          updateDots();
+        }
+        draggingTrack = null;
+        pauseForInteraction();
+      }
+      document.addEventListener("pointerup", finishDrag);
+      document.addEventListener("pointercancel", finishDrag);
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state === "playing") setState("paused");
+        else if (!document.hidden && !userPaused && !interactionPaused && state === "paused") setState("playing");
+      });
+      window.addEventListener("resize", () => {
+        positionOnOriginal(activeIndex);
+        phase = "dwell";
+        phaseElapsed = 0;
+      }, { passive: true });
+
+      positionOnOriginal(activeIndex);
+      updateDots();
+      updateControl();
+      if (state === "playing") scheduleFrame();
     });
   }
 
@@ -1086,32 +1236,38 @@
     });
   }
 
-  function initHomeTokenPreview() {
-    document.querySelectorAll("[data-home-token-preview]").forEach((root) => {
-      const radius = root.querySelector("[data-home-token-radius]");
-      const swatch = root.querySelector("[data-home-token-swatch]");
-      const output = root.querySelector("[data-home-token-radius-value]");
-      const tokenValue = root.querySelector("[data-home-token-radius-code]");
-      const curve = root.querySelector(".home-token-preview__curve");
-      const replay = root.querySelector("[data-home-motion-play]");
+  function initValueProof() {
+    document.querySelectorAll("[data-value-proof]").forEach((root) => {
+      const speedPreview = root.querySelector("[data-proof-speed-preview]");
+      const loading = root.querySelector("[data-proof-loading]");
+      const ready = root.querySelector("[data-proof-ready]");
+      const speedStatus = root.querySelector("[data-proof-speed-status]");
+      root.querySelectorAll("[data-proof-speed]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const fast = button.dataset.proofSpeed === "fast";
+          root.querySelectorAll("[data-proof-speed]").forEach((option) => {
+            option.setAttribute("aria-pressed", option === button ? "true" : "false");
+          });
+          speedPreview?.setAttribute("data-mode", fast ? "fast" : "slow");
+          if (loading) loading.hidden = fast;
+          if (ready) ready.hidden = !fast;
+          if (speedStatus) speedStatus.textContent = `Expected load: ${fast ? "0.6" : "3.4"} seconds`;
+        });
+      });
 
-      function updateRadius() {
-        if (!radius || !swatch) return;
-        const value = `${radius.value}px`;
-        swatch.style.setProperty("--preview-radius", value);
-        if (output) output.textContent = value;
-        if (tokenValue) tokenValue.textContent = value;
-      }
-
-      radius?.addEventListener("input", updateRadius);
-      updateRadius();
-
-      replay?.addEventListener("click", () => {
-        if (!curve) return;
-        curve.classList.remove("is-playing");
-        void curve.offsetWidth;
-        curve.classList.add("is-playing");
-        replay.textContent = "Replay motion";
+      const flowPreview = root.querySelector("[data-proof-flow-preview]");
+      const cluttered = root.querySelector("[data-proof-clutter]");
+      const focused = root.querySelector("[data-proof-focused]");
+      root.querySelectorAll("[data-proof-flow]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const isFocused = button.dataset.proofFlow === "focused";
+          root.querySelectorAll("[data-proof-flow]").forEach((option) => {
+            option.setAttribute("aria-pressed", option === button ? "true" : "false");
+          });
+          flowPreview?.setAttribute("data-mode", isFocused ? "focused" : "cluttered");
+          if (cluttered) cluttered.hidden = isFocused;
+          if (focused) focused.hidden = !isFocused;
+        });
       });
     });
   }
@@ -1622,9 +1778,15 @@
     const nextSlug = names[(currentIndex + 1) % names.length];
     const nextProject = page.querySelector("[data-next-project]");
     if (nextProject) {
+      const next = studies[nextSlug];
       nextProject.href = `case-study.html?project=${nextSlug}`;
       const nextName = nextProject.querySelector("[data-next-project-name]");
-      if (nextName) nextName.textContent = studies[nextSlug].name;
+      const nextDescription = nextProject.querySelector("[data-next-project-description]");
+      const nextMark = nextProject.querySelector("[data-next-project-mark]");
+      if (nextName) nextName.textContent = next.name;
+      if (nextDescription) nextDescription.textContent = next.summary;
+      if (nextMark) nextMark.textContent = next.name.slice(0, 1);
+      nextProject.setAttribute("aria-label", `Next project: ${next.name}`);
     }
 
     document.title = `${project.name} — Case Study — Studio Rikza`;
@@ -1646,7 +1808,7 @@
       initExclusiveAccordion,
       initDetailModal,
       initLabsPlayground,
-      initHomeTokenPreview,
+      initValueProof,
       initBenchmark,
       initStickyCompare,
       initConfigurator,

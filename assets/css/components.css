@@ -1299,7 +1299,7 @@
   transition: transform 320ms var(--ease-decelerate);
 }
 .selected-work-card__visual:hover {
-  transform: scale(1.015);
+  transform: scale(1.014);
 }
 .selected-work-card__visual > span {
   justify-self: start;
@@ -1502,9 +1502,10 @@
     filter var(--dur-fast) var(--ease-morph),
     transform 320ms var(--ease-decelerate);
 }
-.coupled-card:hover {
-  filter: brightness(1.12);
-  transform: scale(1.012);
+a.coupled-card:hover {
+  filter: brightness(1.08);
+  transform: scale(1.014);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 .coupled-card strong {
   max-width: 12ch;
