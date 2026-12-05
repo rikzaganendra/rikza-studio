@@ -1608,6 +1608,170 @@
 
   }
 
+  function initCaseStudyGallery() {
+    const root = document.querySelector("[data-case-gallery]");
+    const track = root?.querySelector("[data-case-gallery-track]");
+    if (!root || !track) return;
+
+    const cards = Array.from(track.children);
+    const previous = root.querySelector("[data-case-gallery-prev]");
+    const next = root.querySelector("[data-case-gallery-next]");
+
+    function updateControls() {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (previous) previous.disabled = track.scrollLeft <= 1;
+      if (next) next.disabled = track.scrollLeft >= maxScroll - 1;
+    }
+
+    function moveTrack(direction) {
+      const card = cards[0];
+      if (!card) return;
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const distance = direction * (card.getBoundingClientRect().width + gap);
+      if (prefersReduced()) track.scrollLeft += distance;
+      else track.scrollBy({ left: distance, behavior: "smooth" });
+    }
+
+    previous?.addEventListener("click", () => moveTrack(-1));
+    next?.addEventListener("click", () => moveTrack(1));
+    track.addEventListener("scroll", rafPassive(updateControls), { passive: true });
+    window.addEventListener("resize", updateControls, { passive: true });
+
+    const demo = root.querySelector("[data-case-demo]");
+    const canvas = demo?.querySelector("[data-case-demo-canvas]");
+    const video = demo?.querySelector("[data-case-demo-video]");
+    const toggle = demo?.querySelector("[data-case-demo-toggle]");
+    const context = canvas?.getContext("2d");
+    if (!demo || !canvas || !video || !toggle || !context) {
+      updateControls();
+      return;
+    }
+
+    canvas.width = 960;
+    canvas.height = 540;
+    let visible = false;
+    let playing = true;
+    let animationFrame = 0;
+    let streamReady = false;
+
+    function drawDemo(timestamp) {
+      const ctx = context;
+      const shift = Math.sin(timestamp * 0.0007);
+      ctx.fillStyle = "#f5f5f7";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, canvas.width, 64);
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = "600 19px sans-serif";
+      ctx.fillText("Workspace / Shared canvas", 36, 39);
+      ctx.fillStyle = "#34c759";
+      ctx.beginPath();
+      ctx.arc(902, 32, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#e8e8ed";
+      ctx.fillRect(0, 64, 74, 476);
+      for (let index = 0; index < 5; index += 1) {
+        ctx.fillStyle = index === 1 ? "#0071e3" : "#c7c7cc";
+        ctx.beginPath();
+        ctx.roundRect(24, 98 + index * 56, 26, 26, 7);
+        ctx.fill();
+      }
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.roundRect(108, 94, 570, 386, 14);
+      ctx.fill();
+      const shape = ctx.createLinearGradient(180, 160, 610, 415);
+      shape.addColorStop(0, "#8d9ae8");
+      shape.addColorStop(0.55, "#73c7e8");
+      shape.addColorStop(1, "#d5a5ce");
+      ctx.fillStyle = shape;
+      ctx.beginPath();
+      ctx.roundRect(200 + shift * 12, 150, 360, 250, 22);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.82)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(236 + shift * 12, 178, 290, 190, 18);
+      ctx.stroke();
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.roundRect(714, 94, 210, 386, 14);
+      ctx.fill();
+      ctx.fillStyle = "#1d1d1f";
+      ctx.font = "600 16px sans-serif";
+      ctx.fillText("Review state", 738, 132);
+      ctx.fillStyle = "#6e6e73";
+      ctx.font = "14px sans-serif";
+      ctx.fillText("All changes saved", 738, 164);
+      ctx.fillStyle = "#d2d2d7";
+      [210, 244, 278].forEach((y, index) => {
+        ctx.beginPath();
+        ctx.roundRect(738, y, 142 - index * 20, 8, 4);
+        ctx.fill();
+      });
+    }
+
+    function animateDemo(timestamp) {
+      animationFrame = 0;
+      if (!visible || !playing || document.hidden || prefersReduced()) return;
+      drawDemo(timestamp);
+      animationFrame = requestAnimationFrame(animateDemo);
+    }
+
+    function syncDemo() {
+      demo.dataset.playing = String(playing);
+      toggle.setAttribute("aria-pressed", String(playing));
+      toggle.setAttribute("aria-label", playing ? "Pause interface preview" : "Play interface preview");
+      const pauseIcon = toggle.querySelector("[data-case-demo-pause]");
+      const playIcon = toggle.querySelector("[data-case-demo-play]");
+      if (pauseIcon) pauseIcon.hidden = !playing;
+      if (playIcon) playIcon.hidden = playing;
+
+      if (!visible || !playing || document.hidden) {
+        if (animationFrame) cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+        video.pause();
+        return;
+      }
+      if (prefersReduced()) drawDemo(0);
+      else if (!animationFrame) animationFrame = requestAnimationFrame(animateDemo);
+      video.play().then(() => {
+        demo.dataset.videoReady = "true";
+      }).catch((error) => {
+        if (error.name !== "AbortError") {
+          console.warn("[interactions] case study preview playback failed", error);
+        }
+      });
+    }
+
+    toggle.addEventListener("click", () => {
+      playing = !playing;
+      syncDemo();
+    });
+
+    try {
+      if (typeof canvas.captureStream === "function") {
+        video.srcObject = canvas.captureStream(24);
+        streamReady = true;
+      }
+    } catch (error) {
+      console.warn("[interactions] case study preview stream unavailable", error);
+    }
+    if (!streamReady) video.hidden = true;
+    drawDemo(0);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        syncDemo();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(demo);
+    document.addEventListener("visibilitychange", syncDemo);
+    updateControls();
+  }
+
   function initCaseStudyRoute() {
     const page = document.querySelector("[data-case-study-page]");
     if (!page) return;
@@ -1868,6 +2032,22 @@
           ["Motion", "Transitions connect stories while keeping the content in control.", "Editorial movement is paced, keyboard accessible, and respectful of reduced motion."],
           ["State model", "Featured, archived, and journal content share consistent navigation.", "Templates cover selected work, archive filters, journal entries, and empty results."]
         ]
+      },
+      "ay-project": {
+        name: "AY PROJECT",
+        title: "A distinctive identity, made to travel across formats.",
+        summary: "A client identity system for AY PROJECT, bringing a clear wordmark, editorial typography, and a flexible visual language together across digital and print touchpoints.",
+        before: "Disconnected marks · inconsistent type · one-off assets",
+        after: "Distinctive wordmark · shared type system · adaptable assets",
+        screen: "Identity · Brand applications",
+        comparison: "Give one identity room to work everywhere.",
+        comparisonCopy: "A recognizable core identity carries clearly from digital surfaces to editorial and print applications.",
+        score: [76, 35],
+        systems: [
+          ["Identity", "A confident wordmark gives the identity a clear and consistent starting point.", "The AY PROJECT identity is built from a distinctive mark, considered typography, and flexible brand assets."],
+          ["Typography", "Editorial type gives campaign and project stories a consistent voice.", "A practical type hierarchy adapts to both large-format headlines and compact supporting details."],
+          ["Applications", "Digital, editorial, and print touchpoints share the same visual language.", "Reusable brand rules help the identity stay consistent across formats without flattening each application."]
+        ]
       }
     };
     const slug = new URLSearchParams(window.location.search)
@@ -1890,6 +2070,7 @@
     page.querySelectorAll("[data-case-screen-title]").forEach((element) => {
       element.textContent = project.screen;
     });
+    setText("[data-case-gallery-caption]", `${project.screen} / Motion preview`);
     setText("[data-case-compare-title]", project.comparison);
     setText("[data-case-compare-copy]", project.comparisonCopy);
 
@@ -1949,6 +2130,7 @@
   function boot() {
     [
       initCaseStudyRoute,
+      initCaseStudyGallery,
       initCoupledShelves,
       initCategoryPill,
       initServiceIntent,

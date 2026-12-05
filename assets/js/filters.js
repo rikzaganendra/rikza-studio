@@ -194,9 +194,34 @@
     const thumb = root.querySelector("[data-project-filter-thumb]");
     if (!buttons.length || !cards.length) return;
 
-    const requested = new URLSearchParams(window.location.search)
+    const uiSystemProjects = new Set([
+      "lumina-bio",
+      "veridian",
+      "monolith",
+      "helio-cloud",
+      "coda-core",
+    ]);
+    cards.forEach((card) => {
+      const visual = card.querySelector("[data-project-visual]");
+      const projectId = visual?.getAttribute("data-project-visual");
+      const kind = card.dataset.projectKind
+        || (uiSystemProjects.has(projectId) ? "ui-systems" : "studio-concepts");
+      card.dataset.projectCategories = kind;
+      const label = card.querySelector(".project-card__category");
+      if (label && !card.dataset.projectKind) {
+        label.textContent = kind === "ui-systems" ? "UI system study" : "Studio concept";
+      }
+    });
+
+    const requestedCategory = new URLSearchParams(window.location.search)
       .get("category")
       ?.toLowerCase();
+    const categoryAliases = {
+      interface: "studio-concepts",
+      brand: "studio-concepts",
+      "design-systems": "ui-systems",
+    };
+    const requested = categoryAliases[requestedCategory] || requestedCategory;
     const initialValue = buttons.some(
       (button) =>
         button.getAttribute("data-project-filter-value") === requested,
