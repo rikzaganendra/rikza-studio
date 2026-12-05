@@ -252,12 +252,11 @@
     <main id="main">
       <section class="page-intro">
         <div class="page-intro__inner">
-          <span class="page-intro__eyebrow">Studio &amp; Culture</span>
-          <h1 class="page-intro__title" data-reveal="text">A small studio, by design.</h1>
+          <span class="page-intro__eyebrow">Engineering &amp; Craft</span>
+          <h1 class="page-intro__title" data-reveal="text">Engineering and craft, measured in the interface.</h1>
           <p class="page-intro__lede" data-reveal="text">
-            Studio Rikza is run by a compact team of designers who write code
-            and engineers who draw interfaces. This is who we are, what we
-            believe, and how we work.
+            Browser-native foundations, intentional motion, and design intent
+            carried all the way into production.
           </p>
         </div>
       </section>
@@ -265,27 +264,18 @@
       <!-- Manifesto (light editorial) -->
       <section class="editorial-band">
         <div class="editorial-band__inner">
-          <h2 class="editorial-band__title">The interface is the argument.</h2>
+          <h2 class="editorial-band__title">Design and code share one source of truth.</h2>
           <div class="editorial-band__body">
             <p>
-              Every product makes a claim about the world it wants the user to
-              live in. Some claim speed. Some claim care. Some claim
-              <strong
-                >that you, the user, are an adult who can be trusted with
-                complexity</strong
-              >.
+              Tokens, responsive rules, component states, and interaction
+              behavior are documented in the same system that reaches the
+              browser. Design-to-code parity is reviewed at the breakpoint,
+              not inferred from a static handoff.
             </p>
             <p>
-              We design for the last one. Our work is slower, denser, more
-              legible, and more likely to survive a change of leadership than
-              the average surface. That is deliberate. Interfaces age quickly.
-              The ones that age well are the ones with a coherent point of view
-              that does not depend on the current year's palette.
-            </p>
-            <p>
-              We do not have a house style. We have a house temperament: quiet,
-              precise, structurally sound. Everything else is in service of the
-              project.
+              Designers and engineers work against the same live component
+              states. That keeps edge cases visible early and makes later
+              product changes less likely to drift from the original intent.
             </p>
           </div>
         </div>
@@ -294,19 +284,17 @@
       <!-- Dark editorial band -->
       <section class="editorial-band editorial-band--dark">
         <div class="editorial-band__inner">
-          <h2 class="editorial-band__title">The diff is the deliverable.</h2>
+          <h2 class="editorial-band__title">Motion stays native and explainable.</h2>
           <div class="editorial-band__body">
             <p>
-              A design system that lives only in Figma is a wish. The thing we
-              actually ship is code — semantic HTML, modern CSS, and vanilla JS
-              that another team can read, extend, and defend six months later
-              without talking to us.
+              Scroll remains browser-native. Transitions use compositor-friendly
+              transforms and opacity, with a 60fps target on supported devices
+              and a clear reduced-motion path.
             </p>
             <p>
-              That is why we do not throw our work over a wall. The people
-              drawing the interface are the people writing the CSS. This is the
-              only way we have found to keep the intent intact from first sketch
-              to shipped build.
+              We start with semantic HTML, modern CSS, and vanilla JavaScript.
+              Zero runtime dependencies by default keeps the delivered surface
+              legible, auditable, and straightforward to maintain.
             </p>
           </div>
         </div>
@@ -316,52 +304,52 @@
       <section class="editorial-band editorial-band--surface">
         <div class="editorial-band__inner">
           <h2 class="editorial-band__title">
-            Four working standards we hold to on every project.
+            Engineering &amp; craft standards.
           </h2>
           <div class="standards-split">
             <div class="xacc standards-list" data-xacc data-xacc-exclusive="true">
               <div class="xacc__row" data-xacc-row>
                 <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="true" aria-controls="standard-panel-semantic">
-                  <span class="xacc__label"><span class="xacc__title">Semantic HTML first.</span><span class="xacc__sub">Structure before style, motion, and polish.</span></span>
+                  <span class="xacc__label"><span class="xacc__title">Zero dependencies by default.</span><span class="xacc__sub">Browser-native foundations with a small surface area.</span></span>
                   <span class="xacc__chev" aria-hidden="true"></span>
                 </button>
                 <div class="xacc__panel" id="standard-panel-semantic" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Every interface begins as valid, semantic HTML. Screen readers and search engines see the same structure as sighted users, and every component starts with a clear purpose.</div></div>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Production pages use semantic HTML, CSS custom properties, and focused vanilla JavaScript. A new dependency must solve a real constraint that the browser platform cannot already solve.</div></div>
                 </div>
               </div>
               <div class="xacc__row" data-xacc-row>
                 <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-motion">
-                  <span class="xacc__label"><span class="xacc__title">Motion is a spec.</span><span class="xacc__sub">Every transition has a duration and a reason.</span></span>
+                  <span class="xacc__label"><span class="xacc__title">Target 60fps, animate with intent.</span><span class="xacc__sub">Transforms and opacity keep motion compositor-friendly.</span></span>
                   <span class="xacc__chev" aria-hidden="true"></span>
                 </button>
                 <div class="xacc__panel" id="standard-panel-motion" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Motion is delivered in the design system, not improvised in the browser. Our shared curves and durations keep interactions coherent while respecting reduced-motion preferences.</div></div>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Native scrolling stays on the browser's path. Interface transitions favor transform and opacity, use shared easing tokens, and include reduced-motion behavior. We profile toward a 60fps budget on supported devices.</div></div>
                 </div>
               </div>
               <div class="xacc__row" data-xacc-row>
                 <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-dependencies">
-                  <span class="xacc__label"><span class="xacc__title">Zero dependencies.</span><span class="xacc__sub">A smaller surface area for future change.</span></span>
+                  <span class="xacc__label"><span class="xacc__title">A sub-second first-surface budget.</span><span class="xacc__sub">Keep critical content and styles lean.</span></span>
                   <span class="xacc__chev" aria-hidden="true"></span>
                 </button>
                 <div class="xacc__panel" id="standard-panel-dependencies" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">We use vanilla JavaScript and modern CSS unless a project already has a framework. Every line we ship is legible, explainable, and straightforward to maintain.</div></div>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">We target the first useful surface within one second on an agreed reference setup. Critical markup and styles stay lean, media is sized deliberately, and non-essential behavior does not block the first view.</div></div>
                 </div>
               </div>
               <div class="xacc__row" data-xacc-row>
                 <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-accessibility">
-                  <span class="xacc__label"><span class="xacc__title">Accessibility by default.</span><span class="xacc__sub">Keyboard, contrast, and motion are acceptance criteria.</span></span>
+                  <span class="xacc__label"><span class="xacc__title">Design intent survives implementation.</span><span class="xacc__sub">Responsive states are reviewed in the browser.</span></span>
                   <span class="xacc__chev" aria-hidden="true"></span>
                 </button>
                 <div class="xacc__panel" id="standard-panel-accessibility" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Interactive elements remain keyboard accessible, announce their state clearly, meet contrast requirements, and honor reduced-motion preferences from the first design pass.</div></div>
+                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Type, spacing, and interaction states are implemented from shared tokens and checked against the design at mobile, tablet, and desktop sizes. Accessibility, contrast, keyboard behavior, and reduced motion are part of the same review.</div></div>
                 </div>
               </div>
             </div>
             <div class="standards-stage" aria-hidden="true">
-              <div class="standards-stage__visual"><strong>Structure before style.</strong></div>
-              <div class="standards-stage__visual"><strong>Motion with intent.</strong></div>
-              <div class="standards-stage__visual"><strong>Keep the system legible.</strong></div>
-              <div class="standards-stage__visual"><strong>Access is part of the craft.</strong></div>
+              <div class="standards-stage__visual"><strong>Zero runtime dependencies.</strong></div>
+              <div class="standards-stage__visual"><strong>60fps motion budget.</strong></div>
+              <div class="standards-stage__visual"><strong>First useful surface under one second.</strong></div>
+              <div class="standards-stage__visual"><strong>Design intent in production.</strong></div>
             </div>
           </div>
         </div>
@@ -370,18 +358,19 @@
       <!-- Tech Standards editorial -->
       <section class="editorial-band">
         <div class="editorial-band__inner">
-          <h2 class="editorial-band__title">What we build with.</h2>
+          <h2 class="editorial-band__title">Budgets worth shipping.</h2>
           <div class="editorial-band__body">
             <p>
-              Semantic HTML5. Modern CSS3 — custom properties, grid, flexbox,
-              `scroll-snap`, `backdrop-filter`. Vanilla ES2020+ JavaScript. Zero
-              runtime dependencies unless the project already has one.
-              Lighthouse 95+ on all four categories as an acceptance criterion.
+              Each project begins with a performance budget: a sub-second
+              first useful surface on a defined reference setup, responsive
+              media, and no render-blocking interaction code. We measure the
+              result instead of treating a score as a substitute for user
+              experience.
             </p>
             <p>
-              If a project requires React, Svelte, Vue, or an existing design
-              system, we adapt to it. We do not adapt to it by adding three more
-              frameworks on top.
+              When a product already has a framework or design system, we work
+              within it. Otherwise, semantic markup and browser-native
+              interactions keep the shipped architecture small and readable.
             </p>
           </div>
         </div>

@@ -305,6 +305,10 @@
                 </div>
               </div>
             </div>
+            <p class="labs-module__use-case">
+              Use this when an entrance needs to feel quick without making the
+              interface feel abrupt.
+            </p>
             <div class="labs-motion-stage">
               <div class="labs-motion-card" data-labs-motion-card>
                 <span class="labs-motion-card__label">Studio Rikza</span>
@@ -314,6 +318,14 @@
             <button type="button" class="pill-btn pill-btn--frosted labs-sandbox__replay" data-labs-replay>
               Replay motion
             </button>
+            <details class="labs-spec">
+              <summary>View spec / copy token</summary>
+              <div class="labs-spec__content">
+                <code class="labs-spec__token" data-labs-token>--ease-decelerate: cubic-bezier(0.16, 1, 0.3, 1);</code>
+                <button class="labs-spec__copy" type="button" data-labs-copy>Copy token</button>
+                <span class="labs-spec__status" data-labs-copy-status aria-live="polite"></span>
+              </div>
+            </details>
           </div>
         </div>
       </section>
@@ -329,6 +341,7 @@
           <div class="labs-testbench">
             <article class="labs-test-card labs-test-card--compare">
               <h3 class="labs-test-card__heading">From wireframe to finished surface.</h3>
+              <p class="labs-module__use-case">Compare hierarchy and contrast before implementation, so the first screen makes its next action clear.</p>
               <div class="labs-compare__stage" data-labs-before-after>
                 <span class="labs-compare__legend">Wireframe</span>
                 <span class="labs-compare__legend labs-compare__legend--after">Polished</span>
@@ -362,9 +375,20 @@
                   data-labs-compare-range
                 >
               </div>
+              <details class="labs-spec">
+                <summary>View spec / copy token</summary>
+                <div class="labs-spec__content">
+                  <code class="labs-spec__token" data-labs-token>--surface-radius: 22px;
+--surface-border: rgba(29, 29, 31, 0.06);
+--surface-background: #fff;</code>
+                  <button class="labs-spec__copy" type="button" data-labs-copy>Copy token</button>
+                  <span class="labs-spec__status" data-labs-copy-status aria-live="polite"></span>
+                </div>
+              </details>
             </article>
             <article class="labs-test-card labs-test-card--accordion">
               <h3 class="labs-test-card__heading">One choice opens a new view.</h3>
+              <p class="labs-module__use-case">Use exclusive disclosure when related choices should stay scannable and reveal one focused explanation at a time.</p>
               <div class="labs-mini-accordion">
                 <div
                   class="labs-mini-accordion__preview is-visible"
@@ -403,6 +427,69 @@
                   </div>
                 </div>
               </div>
+              <details class="labs-spec">
+                <summary>View spec / copy token</summary>
+                <div class="labs-spec__content">
+                  <code class="labs-spec__token" data-labs-token>--accordion-duration: 350ms;
+--accordion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+--preview-transition: opacity 350ms, transform 350ms;</code>
+                  <button class="labs-spec__copy" type="button" data-labs-copy>Copy token</button>
+                  <span class="labs-spec__status" data-labs-copy-status aria-live="polite"></span>
+                </div>
+              </details>
+            </article>
+            <article class="labs-test-card labs-test-card--module" data-labs-segmented-module>
+              <h3 class="labs-test-card__heading">Segmented control and pill switcher.</h3>
+              <p class="labs-module__use-case">A compact way to switch between equivalent views without hiding the available choices.</p>
+              <div class="labs-segmented-demo">
+                <div class="labs-segmented-control" role="group" aria-label="Preview product view">
+                  <button type="button" data-labs-segment-option="overview" aria-pressed="true">Overview</button>
+                  <button type="button" data-labs-segment-option="details" aria-pressed="false">Details</button>
+                  <button type="button" data-labs-segment-option="activity" aria-pressed="false">Activity</button>
+                </div>
+                <div class="labs-segmented-preview" data-view="overview" data-labs-segment-preview aria-live="polite">
+                  <strong data-labs-segment-title>Account overview</strong>
+                  <span data-labs-segment-description>Balance, recent activity, and next steps.</span>
+                </div>
+              </div>
+              <details class="labs-spec">
+                <summary>View spec / copy token</summary>
+                <div class="labs-spec__content">
+                  <code class="labs-spec__token" data-labs-token>--control-height: 36px;
+--control-radius: 999px;
+--control-selected: #f5f5f7;</code>
+                  <button class="labs-spec__copy" type="button" data-labs-copy>Copy token</button>
+                  <span class="labs-spec__status" data-labs-copy-status aria-live="polite"></span>
+                </div>
+              </details>
+            </article>
+            <article class="labs-test-card labs-test-card--module" data-labs-glass-module>
+              <h3 class="labs-test-card__heading">Glass and elevation inspector.</h3>
+              <p class="labs-module__use-case">Tune a floating surface so its separation remains clear over rich imagery without sacrificing legibility.</p>
+              <div class="labs-glass-demo">
+                <div class="labs-glass-stage" data-labs-glass-stage>
+                  <div class="labs-glass-surface" data-labs-glass-surface>
+                    <strong>Surface preview</strong>
+                    <span>Adjust blur, tint, and elevation.</span>
+                  </div>
+                </div>
+                <div class="labs-glass-controls">
+                  <label>Blur <input type="range" min="0" max="24" value="12" data-labs-glass-control="blur"></label>
+                  <label>Tint <input type="range" min="8" max="40" value="18" data-labs-glass-control="tint"></label>
+                  <label>Elevation <input type="range" min="1" max="5" value="2" data-labs-glass-control="depth"></label>
+                  <p class="labs-grid-readout" data-labs-glass-readout aria-live="polite">Blur 12px · tint 18% · elevation 2</p>
+                </div>
+              </div>
+              <details class="labs-spec">
+                <summary>View spec / copy token</summary>
+                <div class="labs-spec__content">
+                  <code class="labs-spec__token" data-labs-token>--glass-blur: 12px;
+--glass-tint: rgba(255, 255, 255, 0.18);
+--glass-depth: 2;</code>
+                  <button class="labs-spec__copy" type="button" data-labs-copy>Copy token</button>
+                  <span class="labs-spec__status" data-labs-copy-status aria-live="polite"></span>
+                </div>
+              </details>
             </article>
           </div>
         </div>

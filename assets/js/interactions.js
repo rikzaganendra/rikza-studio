@@ -41,127 +41,101 @@
     update();
   }
 
-  /* ---------- 2. Entertainment coupled carousel ---------- */
-  function initCoupledCarousel() {
-    document.querySelectorAll("[data-carousel]").forEach((root) => {
-      const stage = root.querySelector("[data-carousel-stage]");
-      const thumbsTrack = root.querySelector("[data-carousel-thumbs]");
-      const playBtn = root.querySelector("[data-carousel-play]");
-      if (!stage || !thumbsTrack) return;
+  /* ---------- 2. Coupled horizontal showcases ---------- */
+  function initCoupledShelves() {
+    document.querySelectorAll("[data-coupled-shelf]").forEach((root) => {
+      const tracks = Array.from(root.querySelectorAll("[data-coupled-track]"));
+      const prev = root.querySelector("[data-coupled-prev]");
+      const next = root.querySelector("[data-coupled-next]");
+      if (tracks.length !== 2) return;
 
-      const slides = Array.from(
-        stage.querySelectorAll("[data-carousel-slide]"),
-      );
-      const thumbs = Array.from(
-        thumbsTrack.querySelectorAll("[data-carousel-thumb]"),
-      );
-      if (!slides.length) return;
+      let pendingFrame = 0;
+      let sourceTrack = null;
+      let syncedTrack = null;
+      let syncedLeft = 0;
 
-      const AUTO_MS = 5200;
-      let activeIndex = 0;
-      let isPlaying = !prefersReduced();
-      let timer = null;
+      const maxScroll = (track) =>
+        Math.max(0, track.scrollWidth - track.clientWidth);
 
-      function scrollToEl(el, container) {
-        if (!el || !container) return;
-        const left =
-          el.offsetLeft - (container.clientWidth - el.clientWidth) / 2;
-        container.scrollTo({
-          left,
+      function updateBoundaries() {
+        const atStart = tracks.every((track) => track.scrollLeft <= 2);
+        const atEnd = tracks.every(
+          (track) => track.scrollLeft >= maxScroll(track) - 2,
+        );
+        [
+          [prev, atStart],
+          [next, atEnd],
+        ].forEach(([button, disabled]) => {
+          if (!button) return;
+          button.disabled = disabled;
+          button.setAttribute("aria-disabled", disabled ? "true" : "false");
+          button.style.opacity = disabled ? "0.35" : "";
+          button.style.pointerEvents = disabled ? "none" : "";
+        });
+      }
+
+      function syncFrom(source) {
+        const target = tracks.find((track) => track !== source);
+        if (!target) return;
+        const sourceMax = maxScroll(source);
+        const ratio = sourceMax > 0 ? source.scrollLeft / sourceMax : 0;
+        syncedTrack = target;
+        syncedLeft = maxScroll(target) * ratio;
+        if (Math.abs(target.scrollLeft - syncedLeft) > 1)
+          target.scrollLeft = syncedLeft;
+        updateBoundaries();
+      }
+
+      function scheduleSync(source) {
+        if (syncedTrack === source) {
+          if (Math.abs(source.scrollLeft - syncedLeft) <= 1) {
+            syncedTrack = null;
+            updateBoundaries();
+            return;
+          }
+          syncedTrack = null;
+        }
+        sourceTrack = source;
+        if (pendingFrame) return;
+        pendingFrame = requestAnimationFrame(() => {
+          pendingFrame = 0;
+          syncFrom(sourceTrack);
+        });
+      }
+
+      tracks.forEach((track) => {
+        track.addEventListener(
+          "scroll",
+          () => scheduleSync(track),
+          { passive: true },
+        );
+      });
+
+      function scrollBoth(direction) {
+        const track = tracks[0];
+        const firstCard = track.firstElementChild;
+        if (!firstCard) return;
+        const style = getComputedStyle(track);
+        const gap = parseFloat(style.columnGap || style.gap) || 0;
+        track.scrollBy({
+          left: direction * (firstCard.getBoundingClientRect().width + gap),
           behavior: prefersReduced() ? "auto" : "smooth",
         });
       }
 
-      function setActive(index, opts) {
-        const scroll = !opts || opts.scroll !== false;
-        const total = slides.length;
-        activeIndex = ((index % total) + total) % total;
-        slides.forEach((s, i) =>
-          s.setAttribute("aria-hidden", i === activeIndex ? "false" : "true"),
-        );
-        thumbs.forEach((t, i) => {
-          const isActive = i === activeIndex;
-          t.classList.toggle("is-active", isActive);
-          t.setAttribute("aria-selected", isActive ? "true" : "false");
-          t.tabIndex = isActive ? 0 : -1;
+      prev?.addEventListener("click", () => scrollBoth(-1));
+      next?.addEventListener("click", () => scrollBoth(1));
+      if (typeof ResizeObserver !== "undefined") {
+        const observer = new ResizeObserver(() => {
+          syncFrom(tracks[0]);
         });
-        if (scroll) {
-          scrollToEl(slides[activeIndex], stage);
-          scrollToEl(thumbs[activeIndex], thumbsTrack);
-        }
-      }
-
-      function syncFromScroll(track, list) {
-        const center = track.scrollLeft + track.clientWidth / 2;
-        let best = 0;
-        let bestDist = Infinity;
-        list.forEach((el, i) => {
-          const c = el.offsetLeft + el.offsetWidth / 2;
-          const d = Math.abs(c - center);
-          if (d < bestDist) {
-            bestDist = d;
-            best = i;
-          }
-        });
-        if (best !== activeIndex) setActive(best, { scroll: false });
-      }
-
-      stage.addEventListener("scroll", () => syncFromScroll(stage, slides), {
-        passive: true,
-      });
-      thumbsTrack.addEventListener(
-        "scroll",
-        () => syncFromScroll(thumbsTrack, thumbs),
-        { passive: true },
-      );
-
-      thumbs.forEach((thumb, i) => {
-        thumb.addEventListener("click", () => setActive(i));
-        thumb.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            setActive(i);
-          }
-        });
-      });
-
-      function startAuto() {
-        stopAuto();
-        if (!isPlaying || prefersReduced()) return;
-        timer = setInterval(() => setActive(activeIndex + 1), AUTO_MS);
-      }
-      function stopAuto() {
-        if (timer) clearInterval(timer);
-        timer = null;
-      }
-
-      if (playBtn) {
-        playBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
-        playBtn.classList.toggle("is-paused", !isPlaying);
-        playBtn.addEventListener("click", () => {
-          isPlaying = !isPlaying;
-          playBtn.setAttribute("aria-pressed", isPlaying ? "true" : "false");
-          playBtn.classList.toggle("is-paused", !isPlaying);
-          playBtn.setAttribute(
-            "aria-label",
-            isPlaying ? "Pause carousel" : "Play carousel",
-          );
-          if (isPlaying) startAuto();
-          else stopAuto();
+        tracks.forEach((track) => observer.observe(track));
+      } else {
+        window.addEventListener("resize", () => syncFrom(tracks[0]), {
+          passive: true,
         });
       }
-
-      root.addEventListener("pointerenter", stopAuto);
-      root.addEventListener("pointerleave", () => {
-        if (isPlaying) startAuto();
-      });
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) stopAuto();
-        else if (isPlaying) startAuto();
-      });
-
-      setActive(0, { scroll: false });
-      startAuto();
+      updateBoundaries();
     });
   }
 
@@ -280,6 +254,61 @@
     });
   }
 
+  function initServiceIntent() {
+    document.querySelectorAll("[data-service-intent]").forEach((root) => {
+      const buttons = Array.from(root.querySelectorAll("[data-intent-target]"));
+      const status = root.querySelector("[data-intent-status]");
+      if (!buttons.length) return;
+
+      let highlightTimer;
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          buttons.forEach((item) =>
+            item.setAttribute("aria-pressed", item === button ? "true" : "false"),
+          );
+
+          const category = button.getAttribute("data-intent-category");
+          if (category) {
+            const tab = document.querySelector(
+              `[data-cat-tab-value="${category}"]`,
+            );
+            tab?.click();
+          }
+
+          const target = document.querySelector(
+            button.getAttribute("data-intent-target") || "",
+          );
+          const highlight = document.querySelector(
+            button.getAttribute("data-intent-highlight") || "",
+          );
+          const scrollTarget = target || highlight;
+          if (scrollTarget) {
+            scrollTarget.scrollIntoView({
+              behavior: reducedMotionMQ.matches ? "auto" : "smooth",
+              block: "start",
+            });
+          }
+          document
+            .querySelectorAll(".is-intent-highlight")
+            .forEach((item) => item.classList.remove("is-intent-highlight"));
+          if (highlight) {
+            highlight.classList.add("is-intent-highlight");
+            window.clearTimeout(highlightTimer);
+            highlightTimer = window.setTimeout(
+              () => highlight.classList.remove("is-intent-highlight"),
+              1600,
+            );
+          }
+          if (status) {
+            status.textContent =
+              button.getAttribute("data-intent-message") ||
+              `${button.textContent.trim()} scope selected.`;
+          }
+        });
+      });
+    });
+  }
+
   /* ---------- 4. Multi-dot capsule + paddles ---------- */
   function initDotCapsule() {
     document.querySelectorAll("[data-gallery]").forEach((root) => {
@@ -296,7 +325,9 @@
       function step() {
         if (!items[0]) return 300;
         const rect = items[0].getBoundingClientRect();
-        return rect.width + 16;
+        const style = getComputedStyle(track);
+        const gap = parseFloat(style.columnGap || style.gap) || 0;
+        return rect.width + gap;
       }
 
       function update() {
@@ -348,7 +379,7 @@
 
       /* Smart overflow detection */
       if (navEl) watchOverflow(track, navEl);
-      else update();
+      update();
     });
   }
 
@@ -366,12 +397,13 @@
       const items = Array.from(track.children);
       const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
       const DURATION_MS = 5000;
+      if (!items.length) return;
 
       let activeIdx = 0;
       let playing = !prefersReduced();
-      let raf = null;
-      let startTs = 0;
-      let elapsed = 0;
+      let frameId = 0;
+      let lastFrameTs = 0;
+      let elapsedMs = 0;
 
       function scrollToIndex(i) {
         const item = items[i];
@@ -382,17 +414,54 @@
         });
       }
 
+      function renderProgress() {
+        const activeDot = dots[activeIdx];
+        if (activeDot) {
+          const progressRatio = clamp(elapsedMs / DURATION_MS, 0, 1);
+          activeDot.style.setProperty(
+            "--progress",
+            (progressRatio * 100).toFixed(2) + "%",
+          );
+        }
+      }
+
+      function updatePlaybackControl() {
+        if (!playBtn) return;
+        const playIcon = playBtn.querySelector("[data-icon-play]");
+        const pauseIcon = playBtn.querySelector("[data-icon-pause]");
+        playBtn.setAttribute("aria-pressed", playing ? "false" : "true");
+        playBtn.setAttribute(
+          "aria-label",
+          playing ? "Pause highlights autoplay" : "Play highlights autoplay",
+        );
+        if (playIcon) {
+          if (playing) playIcon.setAttribute("hidden", "");
+          else playIcon.removeAttribute("hidden");
+          playIcon.style.display = playing ? "none" : "block";
+          playIcon.classList.toggle("is-visible", !playing);
+        }
+        if (pauseIcon) {
+          if (playing) pauseIcon.removeAttribute("hidden");
+          else pauseIcon.setAttribute("hidden", "");
+          pauseIcon.style.display = playing ? "block" : "none";
+          pauseIcon.classList.toggle("is-visible", playing);
+        }
+      }
+
       function setActive(i) {
-        if (i === activeIdx) return;
-        activeIdx = clamp(i, 0, items.length - 1);
+        const nextIndex = clamp(i, 0, items.length - 1);
+        if (nextIndex === activeIdx) return false;
+        activeIdx = nextIndex;
         dots.forEach((d, idx) => {
           const isActive = idx === activeIdx;
           d.classList.toggle("is-active", isActive);
           d.setAttribute("aria-selected", isActive ? "true" : "false");
-          d.style.removeProperty("--progress");
+          if (!isActive) d.style.removeProperty("--progress");
         });
-        elapsed = 0;
-        startTs = performance.now();
+        elapsedMs = 0;
+        lastFrameTs = 0;
+        renderProgress();
+        return true;
       }
 
       function findActive() {
@@ -411,7 +480,10 @@
       }
 
       function updatePaddles() {
-        const atStart = track.scrollLeft <= 2;
+        const trackLeft = track.getBoundingClientRect().left;
+        const firstItemLeft = items[0]?.getBoundingClientRect().left ?? trackLeft;
+        const atStart =
+          track.scrollLeft <= 2 || Math.abs(firstItemLeft - trackLeft) <= 2;
         const atEnd =
           track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
         [
@@ -429,6 +501,9 @@
       function scrollByCard(direction) {
         const item = items[activeIdx] || items[0];
         if (!item) return;
+        const nextIndex = clamp(activeIdx + direction, 0, items.length - 1);
+        if (nextIndex === activeIdx) return;
+        setActive(nextIndex);
         const style = getComputedStyle(track);
         const gap = parseFloat(style.columnGap || style.gap) || 0;
         track.scrollBy({
@@ -438,66 +513,59 @@
       }
 
       function tick(ts) {
+        frameId = 0;
         if (!playing) return;
-        if (!startTs) startTs = ts;
-        elapsed = ts - startTs;
-        const activeDot = dots[activeIdx];
-        if (activeDot) {
-          const progress = clamp(elapsed / DURATION_MS, 0, 1) * 100;
-          activeDot.style.setProperty("--progress", progress.toFixed(1) + "%");
+        if (lastFrameTs) {
+          elapsedMs += ts - lastFrameTs;
         }
-        if (elapsed >= DURATION_MS) {
-          elapsed = 0;
-          startTs = ts;
-          const nextIdx = (activeIdx + 1) % items.length;
-          setActive(nextIdx);
-          scrollToIndex(nextIdx);
+        lastFrameTs = ts;
+        if (elapsedMs >= DURATION_MS) {
+          setActive((activeIdx + 1) % items.length);
+          scrollToIndex(activeIdx);
+          lastFrameTs = ts;
         }
-        raf = requestAnimationFrame(tick);
+        renderProgress();
+        frameId = requestAnimationFrame(tick);
       }
 
-      function startAuto() {
-        playing = !prefersReduced();
-        startTs = 0;
-        if (raf) cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(tick);
-        if (playBtn) {
-          playBtn.setAttribute("aria-pressed", playing ? "true" : "false");
-          playBtn.classList.toggle("is-paused", !playing);
+      function resumeAuto() {
+        if (prefersReduced()) {
+          playing = false;
+          updatePlaybackControl();
+          return;
         }
+        playing = true;
+        lastFrameTs = 0;
+        updatePlaybackControl();
+        if (!frameId) frameId = requestAnimationFrame(tick);
       }
-      function stopAuto() {
+      function pauseAuto() {
+        if (playing && lastFrameTs)
+          elapsedMs += performance.now() - lastFrameTs;
         playing = false;
-        if (raf) cancelAnimationFrame(raf);
-        raf = null;
-        const activeDot = dots[activeIdx];
-        if (activeDot) activeDot.style.removeProperty("--progress");
-        if (playBtn) {
-          playBtn.setAttribute("aria-pressed", "false");
-          playBtn.classList.add("is-paused");
-        }
+        lastFrameTs = 0;
+        if (frameId) cancelAnimationFrame(frameId);
+        frameId = 0;
+        renderProgress();
+        updatePlaybackControl();
       }
 
       if (playBtn)
         playBtn.addEventListener("click", () => {
-          if (playing) stopAuto();
-          else startAuto();
+          if (playing) pauseAuto();
+          else resumeAuto();
         });
       if (prev)
         prev.addEventListener("click", () => {
-          stopAuto();
           scrollByCard(-1);
         });
       if (next)
         next.addEventListener("click", () => {
-          stopAuto();
           scrollByCard(1);
         });
       dots.forEach((d, i) =>
         d.addEventListener("click", () => {
-          stopAuto();
-          setActive(i);
-          scrollToIndex(i);
+          if (setActive(i)) scrollToIndex(i);
         }),
       );
 
@@ -506,7 +574,7 @@
         "scroll",
         rafPassive(() => {
           const idx = findActive();
-          if (idx !== activeIdx) setActive(idx);
+          if (setActive(idx)) lastFrameTs = 0;
         }),
         { passive: true },
       );
@@ -518,8 +586,14 @@
         window.addEventListener("resize", updatePaddles, { passive: true });
       }
       updatePaddles();
-      if (footer) watchOverflow(track, footer);
-      startAuto();
+      if (footer) {
+        footer.hidden = false;
+        footer.removeAttribute("hidden");
+        footer.style.display = "";
+      }
+      updatePlaybackControl();
+      renderProgress();
+      if (playing) resumeAuto();
     });
   }
 
@@ -829,49 +903,85 @@
           triggers[0],
       );
     });
-  }
 
-  /* ---------- 10. Scrollytelling ---------- */
-  function initScrollytelling() {
-    document.querySelectorAll("[data-scrolly]").forEach((root) => {
-      const narratives = Array.from(
-        root.querySelectorAll("[data-scrolly-narrative]"),
+    document.querySelectorAll("[data-labs-segmented-module]").forEach((root) => {
+      const buttons = Array.from(
+        root.querySelectorAll("[data-labs-segment-option]"),
       );
-      const layers = Array.from(root.querySelectorAll("[data-scrolly-layer]"));
-      if (!narratives.length) return;
-      const total = narratives.length;
+      const preview = root.querySelector("[data-labs-segment-preview]");
+      const title = root.querySelector("[data-labs-segment-title]");
+      const description = root.querySelector("[data-labs-segment-description]");
+      const views = {
+        overview: ["Account overview", "Balance, recent activity, and next steps."],
+        details: ["Account details", "Key information, clearly grouped."],
+        activity: ["Recent activity", "A concise history of important changes."],
+      };
+      if (!preview || !title || !description || !buttons.length) return;
 
-      function update() {
-        const rect = root.getBoundingClientRect();
-        const scrollable = root.offsetHeight - window.innerHeight;
-        if (scrollable <= 0) return;
-        const raw = -rect.top / scrollable;
-        const progress = clamp(raw, 0, 1);
-        const sectionP = progress * (total - 1);
-
-        narratives.forEach((el, i) => {
-          const dist = Math.abs(sectionP - i);
-          const opacity = Math.max(0, 1 - dist);
-          el.style.opacity = opacity.toFixed(3);
-          el.style.transform =
-            "translateY(" + ((1 - opacity) * 16).toFixed(2) + "px)";
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const view = button.getAttribute("data-labs-segment-option") || "overview";
+          const copy = views[view];
+          if (!copy) return;
+          buttons.forEach((item) =>
+            item.setAttribute("aria-pressed", item === button ? "true" : "false"),
+          );
+          preview.dataset.view = view;
+          title.textContent = copy[0];
+          description.textContent = copy[1];
         });
+      });
+    });
 
-        layers.forEach((el, i) => {
-          const dist = Math.min(1, Math.abs(sectionP - i));
-          const scale = 1 - dist * 0.08;
-          const blur = dist * 6;
-          const opacity = Math.max(0.15, 1 - dist * 0.85);
-          el.style.opacity = opacity.toFixed(3);
-          el.style.transform = "scale(" + scale.toFixed(3) + ")";
-          el.style.filter = "blur(" + blur.toFixed(1) + "px)";
-        });
-      }
+    document.querySelectorAll("[data-labs-glass-module]").forEach((root) => {
+      const surface = root.querySelector("[data-labs-glass-surface]");
+      const readout = root.querySelector("[data-labs-glass-readout]");
+      const token = root.querySelector("[data-labs-token]");
+      const controls = Array.from(
+        root.querySelectorAll("[data-labs-glass-control]"),
+      );
+      if (!surface || !readout || !token || controls.length !== 3) return;
 
-      const onScroll = rafPassive(update);
-      window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("resize", update, { passive: true });
+      const update = () => {
+        const values = Object.fromEntries(
+          controls.map((control) => [
+            control.getAttribute("data-labs-glass-control"),
+            Number(control.value),
+          ]),
+        );
+        surface.style.setProperty("--glass-blur", `${values.blur}px`);
+        surface.style.setProperty("--glass-tint", String(values.tint / 100));
+        surface.style.setProperty("--glass-depth", String(values.depth));
+        readout.textContent =
+          `Blur ${values.blur}px · tint ${values.tint}% · elevation ${values.depth}`;
+        token.textContent =
+          `--glass-blur: ${values.blur}px;\n` +
+          `--glass-tint: rgba(255, 255, 255, ${values.tint / 100});\n` +
+          `--glass-depth: ${values.depth};`;
+      };
+      controls.forEach((control) => control.addEventListener("input", update));
       update();
+    });
+
+    document.querySelectorAll("[data-labs-copy]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const spec = button.closest(".labs-spec");
+        const token = spec?.querySelector("[data-labs-token]")?.textContent?.trim();
+        const status = spec?.querySelector("[data-labs-copy-status]");
+        if (!token || !status) return;
+        if (!navigator.clipboard?.writeText) {
+          status.textContent = "Clipboard access is unavailable. Select the token to copy it.";
+          return;
+        }
+        navigator.clipboard.writeText(token).then(
+          () => {
+            status.textContent = "Copied.";
+          },
+          () => {
+            status.textContent = "Copy failed. Select the token to copy it manually.";
+          },
+        );
+      });
     });
   }
 
@@ -1032,9 +1142,6 @@
     const revealElements = Array.from(
       document.querySelectorAll('[data-reveal="text"], [data-reveal="card"]'),
     );
-    const scrubElements = Array.from(
-      document.querySelectorAll("[data-scroll-scrub-text]"),
-    );
     const canObserve = typeof IntersectionObserver !== "undefined";
 
     if (canObserve && (heroElements.length || revealElements.length)) {
@@ -1062,25 +1169,6 @@
       revealElements.forEach((element) => revealObserver.observe(element));
     }
 
-    if (!scrubElements.length) return;
-
-    function updateScrubText() {
-      const start = window.innerHeight * 0.82;
-      const range = window.innerHeight * 0.54;
-      scrubElements.forEach((element) => {
-        const progress = clamp(
-          (start - element.getBoundingClientRect().top) / range,
-          0,
-          1,
-        );
-        element.style.opacity = (0.22 + progress * 0.78).toFixed(3);
-      });
-    }
-
-    const onScroll = rafPassive(updateScrubText);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    updateScrubText();
   }
 
   function initCaseStudyRoute() {
@@ -1113,15 +1201,15 @@
   function boot() {
     [
       initCaseStudyRoute,
-      initCoupledCarousel,
+      initCoupledShelves,
       initCategoryPill,
+      initServiceIntent,
       initDotCapsule,
       initHighlightsGallery,
       initSelectedWorkCarousel,
       initExclusiveAccordion,
       initDetailModal,
       initLabsPlayground,
-      initScrollytelling,
       initBenchmark,
       initStickyCompare,
       initConfigurator,
