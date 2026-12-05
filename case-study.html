@@ -11,12 +11,6 @@
       content="Vektoris — a full case study from Studio Rikza: interface design, design system, and frontend engineering end-to-end."
     />
     <title>Vektoris — Case Study — Studio Rikza</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
@@ -82,10 +76,8 @@
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
-          <li><a class="nav-link" href="careers.html">Careers</a></li>
           <li><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
-        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
         <button
           class="nav-toggle"
           type="button"
@@ -120,7 +112,7 @@
                   >
                 </li>
                 <li>
-                  <a href="work.html?category=engineering"
+                  <a href="work.html?category=design-systems"
                     >Engineering work<span
                       >Production frontend and performance</span
                     ></a
@@ -155,21 +147,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html?pillar=design#capabilities"
+                  <a href="services.html#pricing"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=systems#capabilities"
+                  <a href="services.html#tier-sprint"
                     >Design systems<span
                       >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=engineering#capabilities"
+                  <a href="services.html#configurator"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -250,550 +242,14 @@
     </div>
 
         <!-- 52px sticky local sub-nav -->
-    <nav class="subnav-local" aria-label="Case study sections">
-      <div class="subnav-local__inner">
-        <a href="work.html" class="subnav-local__back">
-          <svg
-            width="12"
-            height="12"
-            viewBox="0 0 12 12"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            aria-hidden="true"
-          >
-            <path d="M7.5 2.5L4 6l3.5 3.5" />
-          </svg>
-          Archive
-        </a>
-        <div class="subnav-local__links" role="list">
-          <a href="#overview" class="is-current">Overview</a>
-          <a href="#before-after">Before / After</a>
-          <a href="#live">Live UI</a>
-          <a href="#benchmark">Benchmark</a>
-          <a href="#system">System</a>
-        </div>
-        <a
-          href="contact.html"
-          class="pill-btn pill-btn--solid subnav-local__cta"
-          style="padding: 8px 16px; font-size: 12px"
-          >Start a project</a
-        >
-      </div>
-    </nav>
+
 
     <main id="main" data-case-study-page>
-      <!-- Hero -->
-      <section
-        class="section section--tight"
-        style="
-          padding-top: calc(
-            var(--nav-height) + var(--nav-subnav-height) + 56px
-          );
-        "
-        id="overview"
-      >
-        <div class="container-wide">
-          <p class="section-eyebrow">Vektoris</p>
-          <h1
-            class="section-title"
-            data-reveal="text"
-            style="max-width: 16ch; font-size: clamp(40px, 6.4vw, 80px)"
-          >
-            A vector workspace rebuilt around shared creation.
-          </h1>
-          <p class="section-lede" data-reveal="text" style="max-width: 62ch; font-size: 21px">
-            We turned a dense design tool into a clear, collaborative surface —
-            with responsive canvases, shared asset states, and a lightweight
-            review workflow for distributed creative teams.
-          </p>
-          <div class="media-frame media-frame--21-9" style="margin-top: 48px">
-            <span class="media-label">Vektoris · Hero</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Before / After -->
-      <section class="section section--surface" id="before-after">
-        <div class="container-wide">
-          <div class="section-header">
-            <p class="section-eyebrow">Before / After</p>
-            <h2 class="section-title">Drag to compare the surface.</h2>
-            <p class="section-lede">
-              The original interface exposed every control at once. The new
-              surface separates canvas, library, comments, and version history
-              so teams can focus on the decision in front of them.
-            </p>
-          </div>
-          <div class="ba-slider" data-ba-slider style="--pos: 50%">
-            <div class="ba-slider__before">
-              <span class="ba-slider__label">Before</span>
-              <div class="ba-slider__content">
-                18 panels · 52 controls · no hierarchy
-              </div>
-            </div>
-            <div class="ba-slider__after">
-              <span class="ba-slider__label">After</span>
-              <div class="ba-slider__content">
-                One canvas · one library · one review state
-              </div>
-            </div>
-            <div class="ba-slider__handle" aria-hidden="true">
-              <span class="ba-slider__knob">↔</span>
-            </div>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              class="ba-slider__input"
-              aria-label="Compare before and after"
-            />
-          </div>
-        </div>
-      </section>
-
-      <!-- Live UI + Benchmark -->
-      <section class="section" id="live">
-        <div class="container-wide">
-          <div class="section-header">
-            <h2 class="section-title">
-              The shipped interface, simulated in frame.
-            </h2>
-          </div>
-          <div class="bench" data-bench>
-            <div>
-              <div class="bench__head">
-                <span class="bench__head-label">Compare with</span>
-                <select
-                  class="bench__select"
-                  data-bench-select
-                  aria-label="Compare performance with another approach"
-                >
-                  <option value="agency">Conventional Agency</option>
-                  <option value="template">Generic Template</option>
-                  <option value="inhouse">In-house Build</option>
-                </select>
-              </div>
-              <p class="bench__multiplier" data-bench-multiplier>
-                <span>2.8x</span> faster
-              </p>
-              <div class="bench__rows">
-                <div
-                  class="bench__row is-hero"
-                  data-bench-row
-                  data-bench-key="rikza"
-                  data-target="78"
-                >
-                  <span class="bench__row-label">Studio Rikza</span>
-                  <div class="bench__bar-track">
-                    <div class="bench__bar" data-bench-bar></div>
-                  </div>
-                  <span class="bench__value" data-bench-value>78%</span>
-                </div>
-                <div
-                  class="bench__row"
-                  data-bench-row
-                  data-bench-key="other"
-                  data-target="28"
-                >
-                  <span class="bench__row-label">Comparison</span>
-                  <div class="bench__bar-track">
-                    <div class="bench__bar" data-bench-bar></div>
-                  </div>
-                  <span class="bench__value" data-bench-value>28%</span>
-                </div>
-              </div>
-              <p
-                style="
-                  margin-top: 20px;
-                  font-size: 13px;
-                  color: var(--text-secondary);
-                  line-height: 1.5;
-                  max-width: 50ch;
-                "
-              >
-                Benchmark scores reflect time-to-interactive, first-input delay,
-                and interaction-latency averages captured on a reference
-                mid-tier laptop against a matched workload.
-              </p>
-            </div>
-            <div>
-              <div class="device-frame" data-device-frame>
-                <div class="device-frame__screen">
-                  <div class="device-frame__bar">
-                    <span class="device-frame__dot"></span
-                    ><span class="device-frame__dot"></span
-                    ><span class="device-frame__dot"></span>
-                  </div>
-                  <div class="device-frame__ui">
-                    <p class="device-frame__title">Vektoris · Canvas</p>
-                    <div class="device-frame__row">
-                      <span>Active project</span
-                      ><span class="device-frame__pulse"></span
-                      ><strong
-                        style="font-size: 11px"
-                        >Launch system</strong
-                      >
-                    </div>
-                    <div class="device-frame__row">
-                      <span>Comments · Open</span
-                      ><strong
-                        style="font-size: 11px"
-                        >24 resolved</strong
-                      >
-                    </div>
-                    <div class="device-frame__row">
-                      <span>Next review</span
-                      ><strong
-                        style="font-size: 11px"
-                        >12 May</strong
-                      >
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- System Breakdown (Bento) -->
-      <section class="section section--surface" id="system">
-        <div class="container-wide">
-          <div class="section-header">
-            <h2 class="section-title">What we actually shipped.</h2>
-            <p class="section-lede">
-              Every card opens a short spec. The full design system is
-              documented and delivered in the same repository as the code.
-            </p>
-          </div>
-          <div class="bento">
-            <article class="bento__card bento__card--full" data-reveal="card">
-              <div class="bento__media" data-reveal-media>
-                <div class="media-frame media-frame--21-9">
-                  <span class="media-label">Type &amp; tone</span>
-                </div>
-              </div>
-              <div class="bento__body">
-                <p class="badge">Interface</p>
-                <h3 class="bento__title">
-                  A type system that reads as conversation.
-                </h3>
-                <p class="bento__sub">
-                  One display and body family, tuned across roles. Seven size
-                  stops. Every combination tested at three breakpoints against
-                  the reading measure.
-                </p>
-              </div>
-              <button
-                type="button"
-                class="bento__trigger"
-                data-detail-trigger
-                data-detail-title="Type system"
-                data-detail-eyebrow="Interface"
-                data-detail-content="Plus Jakarta Sans display and body, seven type stops, three breakpoints, and one reading measure of 62ch. The scale is implemented as CSS custom properties and mirrored to design tokens for handoff."
-                aria-expanded="false"
-                aria-label="Open type system detail"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M7 2v10M2 7h10" />
-                </svg>
-              </button>
-            </article>
-            <article class="bento__card" data-reveal="card">
-              <div class="bento__media" data-reveal-media>
-                <div class="media-frame media-frame--4-3">
-                  <span class="media-label">Motion</span>
-                </div>
-              </div>
-              <div class="bento__body">
-                <p class="badge">Motion</p>
-                <h3 class="bento__title">Motion with three curves.</h3>
-                <p class="bento__sub">
-                  Every transition in the product uses one of three easing
-                  curves and one of four durations. Nothing else exists.
-                </p>
-              </div>
-              <button
-                type="button"
-                class="bento__trigger"
-                data-detail-trigger
-                data-detail-title="Motion vocabulary"
-                data-detail-eyebrow="Motion"
-                data-detail-content="Three curves — decelerate, morph, apple-nav — and four durations: 160ms, 220ms, 320ms, 560ms. All choreography composed from this set. Reduced-motion fallbacks are per-curve, not per-transition, which keeps maintenance honest."
-                aria-expanded="false"
-                aria-label="Open motion detail"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M7 2v10M2 7h10" />
-                </svg>
-              </button>
-            </article>
-            <article class="bento__card" data-reveal="card">
-              <div class="bento__media" data-reveal-media>
-                <div class="media-frame media-frame--4-3">
-                  <span class="media-label">State model</span>
-                </div>
-              </div>
-              <div class="bento__body">
-                <p class="badge">State</p>
-                <h3 class="bento__title">Three states, always legible.</h3>
-                <p class="bento__sub">
-                  Every action shows the same three states — pending, resolved,
-                  and error — designed once and reused everywhere.
-                </p>
-              </div>
-              <button
-                type="button"
-                class="bento__trigger"
-                data-detail-trigger
-                data-detail-title="State architecture"
-                data-detail-eyebrow="State"
-                data-detail-content="Pending, resolved, error. The same visual vocabulary across the platform. State transitions are choreographed against the motion set so they feel like the interface settling rather than reacting. Screen reader announcements are announced once, quietly, never redundantly."
-                aria-expanded="false"
-                aria-label="Open state model detail"
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path d="M7 2v10M2 7h10" />
-                </svg>
-              </button>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="section section--tight case-nexusgrid"
-        data-case-nexusgrid
-        aria-label="NexusGrid case study"
-        hidden
-      >
-        <div class="container-wide">
-          <p class="section-eyebrow">NexusGrid</p>
-          <h1 class="section-title case-nexusgrid__title" data-reveal="text">
-            Operations that stay clear at the edge of a shift.
-          </h1>
-          <p class="section-lede case-nexusgrid__lede" data-reveal="text">
-            We shaped a mobile-first operations surface for a distributed
-            logistics team, making route status, handoffs, and exceptions
-            legible with one hand and at a glance.
-          </p>
-          <div class="media-frame media-frame--21-9 case-nexusgrid__hero">
-            <span class="media-label">NexusGrid · Operations surface</span>
-          </div>
-          <div class="case-nexusgrid__facts">
-            <div>
-              <span>Engagement</span>
-              <strong>Product design · Frontend engineering</strong>
-            </div>
-            <div>
-              <span>Focus</span>
-              <strong>Dispatch · Handoffs · Exceptions</strong>
-            </div>
-            <div>
-              <span>Outcome</span>
-              <strong>A calmer, one-handed shift</strong>
-            </div>
-          </div>
-          <div class="case-nexusgrid__story">
-            <article>
-              <p class="section-eyebrow">The challenge</p>
-              <h2>Make the next action obvious, even in motion.</h2>
-              <p>
-                Dispatchers were switching between dense status tables and
-                message threads to understand what needed attention. We
-                reorganized the interface around route context, clear ownership,
-                and a small set of explicit operational states.
-              </p>
-            </article>
-            <article>
-              <p class="section-eyebrow">The result</p>
-              <h2>Less scanning. More confident handoffs.</h2>
-              <p>
-                A responsive component system brought route updates, exception
-                handling, and shift handoffs into one continuous workflow.
-                Focused hierarchy and persistent status cues keep the signal
-                visible without adding noise.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="section section--surface"
-        data-case-study-related
-        data-selected-work
-        aria-label="Related projects"
-      >
-        <div class="container-wide">
-          <div class="section-header">
-            <h2 class="section-title">More systems, made tangible.</h2>
-          </div>
-          <div class="case-project-track" data-selected-work-track>
-            <article
-              class="case-project-card case-project-card--lead"
-              data-reveal="card"
-            >
-              <span class="case-project-card__eyebrow">Featured · NexusGrid</span>
-              <div>
-                <h3>Built for a moving shift.</h3>
-                <p>
-                  A mobile operations surface with clear route status, fast
-                  handoffs, and practical exception states.
-                </p>
-              </div>
-              <a class="pill-btn pill-btn--outline" href="case-study.html?project=nexusgrid">Explore NexusGrid</a>
-            </article>
-            <article class="case-project-card" data-reveal="card">
-              <span class="case-project-card__eyebrow">Interface · Vektoris</span>
-              <div>
-                <h3>A vector workspace built around shared creation.</h3>
-                <p>Canvas hierarchy, asset states, and a quieter review surface.</p>
-              </div>
-              <a class="pill-btn pill-btn--outline" href="case-study.html">View project</a>
-            </article>
-            <article class="case-project-card" data-reveal="card">
-              <span class="case-project-card__eyebrow">Creative · Onda Studio</span>
-              <div>
-                <h3>A studio portfolio with a clear point of view.</h3>
-                <p>Expressive identity, measured pacing, and flexible project pages.</p>
-              </div>
-              <a class="pill-btn pill-btn--outline" href="work.html?category=brand">View project</a>
-            </article>
-            <article class="case-project-card" data-reveal="card">
-              <span class="case-project-card__eyebrow">Commerce · Aurelia</span>
-              <div>
-                <h3>A luxury storefront shaped by craft.</h3>
-                <p>Editorial commerce, clear provenance, and a considered checkout.</p>
-              </div>
-              <a class="pill-btn pill-btn--outline" href="work.html?category=brand">View project</a>
-            </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Motion software · Kinetik Labs</span>
-            <div><h3>Motion data made easier to explore.</h3><p>Session views, live signals, and focused review states for creative teams.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Infrastructure · Monolith</span>
-            <div><h3>Complex services, in one clear view.</h3><p>A modular operations surface for capacity, deployment, and service health.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Logistics · Northgrid</span>
-            <div><h3>A clearer route from dispatch to delivery.</h3><p>Route planning and exception handling designed for teams on the move.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Fintech · Solace Pay</span>
-            <div><h3>Payments that keep every state legible.</h3><p>A checkout flow with clear confirmation, recovery, and account context.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Architecture · Arcform</span>
-            <div><h3>Built work presented with room to breathe.</h3><p>An editorial portfolio system for architecture projects and studio notes.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html?category=brand">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Cloud · Helio Cloud</span>
-            <div><h3>Infrastructure signals with a clear next step.</h3><p>Service health and incident context brought into a single monitoring surface.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Climate technology · Stratos</span>
-            <div><h3>Forecasts that help field teams move.</h3><p>Climate monitoring, alert states, and location context in one dashboard.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Biotechnology · Lumina Bio</span>
-            <div><h3>Research information made approachable.</h3><p>A discovery and patient portal that connects studies, evidence, and next actions.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Environmental research · Veridian</span>
-            <div><h3>Field evidence turned into a shared record.</h3><p>An accessible archive for research, reporting, and public understanding.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Developer tools · Coda Core</span>
-            <div><h3>API onboarding without the maze.</h3><p>A documentation portal with reusable examples and a direct learning path.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Energy intelligence · Altera</span>
-            <div><h3>Resource planning with useful context.</h3><p>Forecasts and scenarios organized for teams making operational decisions.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          <article class="case-project-card" data-reveal="card">
-            <span class="case-project-card__eyebrow">Analytics · Quantix</span>
-            <div><h3>Dense models, easier to compare.</h3><p>A focused workspace for quantitative analysis, exceptions, and decision notes.</p></div>
-            <a class="pill-btn pill-btn--outline" href="work.html">View project</a>
-          </article>
-          </div>
-          <div class="case-project-controls carousel-controls">
-            <button type="button" class="carousel-paddle" data-selected-work-prev aria-label="Previous project">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <div class="hl-capsule" role="tablist" aria-label="Related project pagination">
-              <button class="hl-capsule__dot is-active" data-selected-work-dot type="button" role="tab" aria-selected="true" aria-label="Project 1"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 2"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 3"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 4"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 5"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 6"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 7"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 8"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 9"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 10"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 11"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 12"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 13"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 14"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 15"></button>
-              <button class="hl-capsule__dot" data-selected-work-dot type="button" role="tab" aria-selected="false" aria-label="Project 16"></button>
-            </div>
-            <button type="button" class="carousel-paddle" data-selected-work-next aria-label="Next project">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Next project -->
-      <section class="next-project" aria-label="Next project">
-        <div class="next-project__inner">
-          <p class="next-project__eyebrow">Next project</p>
-          <h2 class="next-project__title">Onda Studio</h2>
-          <a href="case-study.html" class="next-project__link"
-            >Continue to Onda Studio <span aria-hidden="true">→</span></a
-          >
-        </div>
-      </section>
+      <section class="case-hero" id="overview"><div class="container-wide"><p class="section-eyebrow" data-case-name>Vektoris</p><h1 class="case-hero__title" data-case-title>A vector workspace rebuilt around shared creation.</h1><p class="case-hero__lede" data-case-summary>We turned a dense design tool into a clear, collaborative surface with responsive canvases, shared asset states, and a lightweight review workflow.</p><div class="case-hero__visual" aria-hidden="true"><div class="case-hero__window"><div class="case-hero__toolbar"><span data-case-name>Vektoris</span><span>Workspace / Live</span><span>•••</span></div><div class="case-hero__workspace"><aside><i></i><i></i><i></i></aside><div><span data-case-screen-title>Canvas · Launch system</span><b></b><i></i></div><section><strong>Properties</strong><span>Spacing <b>16 px</b></span><span>Radius <b>22 px</b></span></section></div></div></div></div></section>
+      <section class="section section--surface" id="before-after"><div class="container-wide"><div class="section-header"><p class="section-eyebrow">Before / After</p><h2 class="section-title" data-case-compare-title>Make the next decision obvious.</h2><p class="section-lede" data-case-compare-copy>The work reduces competing controls into a focused canvas, a clear library, and one visible review state.</p></div><div class="ba-slider" data-ba-slider style="--pos: 50%"><div class="ba-slider__before"><span class="ba-slider__label">Before</span><div class="ba-slider__content" data-case-before>18 panels · 52 controls · no hierarchy</div></div><div class="ba-slider__after"><span class="ba-slider__label">After</span><div class="ba-slider__content" data-case-after>One canvas · one library · one review state</div></div><div class="ba-slider__handle" aria-hidden="true"><span class="ba-slider__knob">↔</span></div><input type="range" min="0" max="100" value="50" class="ba-slider__input" aria-label="Compare before and after"></div></div></section>
+      <section class="section" id="live"><div class="container-wide"><div class="section-header"><p class="section-eyebrow">Illustrative benchmark</p><h2 class="section-title">Compare the interface model.</h2><p class="section-lede">A directional sample for discussion, not a claim about a measured production result.</p></div><div class="bench" data-bench><div><div class="bench__head"><span class="bench__head-label">Compare with</span><select class="bench__select" data-bench-select aria-label="Choose a comparison model"><option value="agency">Conventional Agency</option><option value="template">Generic Template</option><option value="inhouse">In-house Build</option></select></div><p class="bench__multiplier" data-bench-multiplier><span>2.8x</span> coverage index</p><div class="bench__rows"><div class="bench__row is-hero" data-bench-row data-bench-key="rikza" data-target="78"><span class="bench__row-label" data-case-name>Vektoris</span><div class="bench__bar-track"><div class="bench__bar" data-bench-bar></div></div><span class="bench__value" data-bench-value>78%</span></div><div class="bench__row" data-bench-row data-bench-key="other" data-target="28"><span class="bench__row-label">Baseline model</span><div class="bench__bar-track"><div class="bench__bar" data-bench-bar></div></div><span class="bench__value" data-bench-value>28%</span></div></div><p class="case-benchmark-note">Sample coverage index for the selected workflow. Values are illustrative and are not client performance data.</p></div><div><div class="device-frame" data-device-frame><div class="device-frame__screen"><div class="device-frame__bar"><span class="device-frame__dot"></span><span class="device-frame__dot"></span><span class="device-frame__dot"></span></div><div class="device-frame__ui"><p class="device-frame__title" data-case-screen-title>Vektoris · Canvas</p><div class="device-frame__row"><span>Active workflow</span><span class="device-frame__pulse"></span><strong>In review</strong></div><div class="device-frame__row"><span>Shared states</span><strong>Synced</strong></div><div class="device-frame__row"><span>Next action</span><strong>Open workspace</strong></div></div></div></div></div></div></div></section>
+      <section class="section section--surface" id="system"><div class="container-wide"><div class="section-header"><p class="section-eyebrow">System breakdown</p><h2 class="section-title">What the interface is made of.</h2><p class="section-lede">Three practical layers keep the visual language, motion, and state model coherent as the product grows.</p></div><div class="case-system-grid"><article class="case-system-card"><span>01 · Language</span><h3 data-case-system-title="0">Type &amp; tone</h3><p data-case-system-copy="0">A compact type scale and clear labels keep the canvas easy to scan.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Type &amp; tone" data-detail-title="Type &amp; tone" data-detail-content="A small, deliberate typographic system keeps hierarchy readable across views." aria-label="View type and tone specification" aria-expanded="false"><span aria-hidden="true">+</span></button></article><article class="case-system-card"><span>02 · Feedback</span><h3 data-case-system-title="1">Motion</h3><p data-case-system-copy="1">Subtle state changes make feedback immediate without distracting from the task.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Motion" data-detail-title="Motion" data-detail-content="Transitions use browser-native transforms and opacity, with reduced-motion behavior." aria-label="View motion specification" aria-expanded="false"><span aria-hidden="true">+</span></button></article><article class="case-system-card"><span>03 · Behavior</span><h3 data-case-system-title="2">State model</h3><p data-case-system-copy="2">Loading, empty, active, and recovery states are treated as part of the design.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="State model" data-detail-title="State model" data-detail-content="A clear state model accounts for loading, empty, active, error, and recovery paths." aria-label="View state model specification" aria-expanded="false"><span aria-hidden="true">+</span></button></article></div></div></section>
+      <section class="next-project" aria-label="Next project"><div class="next-project__inner"><p class="section-eyebrow">Keep exploring</p><h2>Next project</h2><a href="case-study.html?project=onda-studio" data-next-project><span data-next-project-name>Onda Studio</span><span aria-hidden="true">↗</span></a></div></section>
     </main>
 
     <footer class="site-footer">
@@ -831,7 +287,7 @@
               frontend engineering. Working since 2019.
             </p>
             <p class="footer-brand__meta">
-              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+              Jakarta, Indonesia · Remote Worldwide<br />hello@studio-rikza.com
             </p>
           </div>
           <div class="footer-col">
@@ -839,7 +295,7 @@
             <ul role="list">
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Vektoris</a></li>
-              <li><a href="case-study.html">Onda Studio</a></li>
+              <li><a href="case-study.html?project=onda-studio">Onda Studio</a></li>
               <li><a href="case-study.html?project=nexusgrid">NexusGrid</a></li>
             </ul>
           </div>
@@ -876,6 +332,7 @@
     <div
       class="detail-modal"
       data-detail-modal
+      hidden
       aria-hidden="true"
       role="dialog"
       aria-modal="true"

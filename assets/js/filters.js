@@ -185,6 +185,77 @@
     apply(false);
   }
 
+  function initProjectFilter(root) {
+    const buttons = Array.from(
+      root.querySelectorAll("[data-project-filter-value]"),
+    );
+    const cards = Array.from(root.querySelectorAll("[data-project-card]"));
+    const count = root.querySelector("[data-project-count]");
+    if (!buttons.length || !cards.length) return;
+
+    const requested = new URLSearchParams(window.location.search)
+      .get("category")
+      ?.toLowerCase();
+    const initialValue = buttons.some(
+      (button) =>
+        button.getAttribute("data-project-filter-value") === requested,
+    )
+      ? requested
+      : "all";
+
+    function select(value, updateUrl) {
+      buttons.forEach((button) => {
+        const active =
+          button.getAttribute("data-project-filter-value") === value;
+        button.setAttribute("aria-selected", active ? "true" : "false");
+        button.classList.toggle("is-active", active);
+        button.tabIndex = active ? 0 : -1;
+      });
+
+      let visible = 0;
+      cards.forEach((card) => {
+        const categories = (
+          card.getAttribute("data-project-categories") || ""
+        ).split(",");
+        const show = value === "all" || categories.includes(value);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (count)
+        count.textContent = `Showing ${visible} project${visible === 1 ? "" : "s"}`;
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        if (value === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", value);
+        window.history.replaceState(null, "", url);
+      }
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener("click", () => {
+        select(button.getAttribute("data-project-filter-value") || "all", true);
+      });
+      button.addEventListener("keydown", (event) => {
+        let nextIndex = index;
+        if (event.key === "ArrowRight") nextIndex = (index + 1) % buttons.length;
+        else if (event.key === "ArrowLeft")
+          nextIndex = (index - 1 + buttons.length) % buttons.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = buttons.length - 1;
+        else return;
+        event.preventDefault();
+        buttons[nextIndex].focus();
+        select(
+          buttons[nextIndex].getAttribute("data-project-filter-value") || "all",
+          true,
+        );
+      });
+    });
+
+    select(initialValue, false);
+  }
+
   /* ============================================================
      ARCHIVE LOCATION SYNC
      Restores category/pillar tabs from query parameters and keeps
@@ -249,6 +320,14 @@
      BOOT
      ============================================================ */
   function boot() {
+    document.querySelectorAll("[data-project-filter]").forEach((root) => {
+      try {
+        initProjectFilter(root);
+      } catch (error) {
+        console.warn("[filters] project archive initialization failed", error);
+      }
+    });
+
     document.querySelectorAll("[data-filters]").forEach(function (root) {
       try {
         initFilterRoot(root);

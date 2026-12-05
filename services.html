@@ -11,12 +11,6 @@
       content="Studio Rikza capabilities — pricing, scope configurator, and process. Transparent engagement tiers."
     />
     <title>Capabilities &amp; Pricing — Studio Rikza</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
@@ -82,10 +76,8 @@
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
-          <li><a class="nav-link" href="careers.html">Careers</a></li>
           <li><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
-        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
         <button
           class="nav-toggle"
           type="button"
@@ -120,7 +112,7 @@
                   >
                 </li>
                 <li>
-                  <a href="work.html?category=engineering"
+                  <a href="work.html?category=design-systems"
                     >Engineering work<span
                       >Production frontend and performance</span
                     ></a
@@ -155,21 +147,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html?pillar=design#capabilities"
+                  <a href="services.html#pricing"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=systems#capabilities"
+                  <a href="services.html#tier-sprint"
                     >Design systems<span
                       >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=engineering#capabilities"
+                  <a href="services.html#configurator"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -272,84 +264,9 @@
           <div class="services-intent__options" role="group" aria-label="Project starting point">
             <button type="button" class="services-intent__option" data-intent-target="#pricing" data-intent-highlight=".tier-card--featured" data-intent-message="Build from Scratch: explore the end-to-end engagement scopes." aria-pressed="false">Build from Scratch</button>
             <button type="button" class="services-intent__option" data-intent-target="#configurator" data-intent-highlight="[data-estimator]" data-intent-message="Redesign &amp; Performance: review the scope and tune its estimate." aria-pressed="false">Redesign &amp; Performance</button>
-            <button type="button" class="services-intent__option" data-intent-target="#capabilities" data-intent-highlight="#cat-grid-systems" data-intent-category="systems" data-intent-message="Modular UI Kits: view the design-system scope and deliverables." aria-pressed="false">Modular UI Kits</button>
+            <button type="button" class="services-intent__option" data-intent-target="#tier-sprint" data-intent-highlight="#tier-sprint" data-intent-message="Modular UI Kits: view the design-system scope and deliverables." aria-pressed="false">Modular UI Kits</button>
           </div>
           <p class="services-intent__response" data-intent-status aria-live="polite">Choose a starting point to see the closest scope.</p>
-        </div>
-      </section>
-
-      <section
-        class="section section--tight section--flush-top anchor-target"
-        id="capabilities"
-        aria-label="Studio capabilities"
-      >
-        <div class="container-wide">
-          <div class="section-header">
-            <p class="section-eyebrow">Capabilities</p>
-            <h2 class="section-title" data-reveal="text">
-              Design, systems, and engineering.
-            </h2>
-            <p class="section-lede" data-reveal="text">
-              Explore the parts of the product we can take from first principle
-              to a polished, production-ready surface.
-            </p>
-          </div>
-          <div data-cat-bar data-cat-param="pillar" class="cat-bar">
-            <button type="button" class="cat-bar__arrow" data-cat-prev aria-label="Previous capability">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <div class="cat-pill" data-cat-pill role="tablist" aria-label="Explore capabilities">
-              <span class="cat-pill__thumb" data-cat-thumb aria-hidden="true"></span>
-              <button class="cat-pill__tab is-active" type="button" data-cat-tab data-cat-tab-value="design" role="tab" aria-selected="true" aria-controls="cat-grid-design">Product design</button>
-              <button class="cat-pill__tab" type="button" data-cat-tab data-cat-tab-value="systems" role="tab" aria-selected="false" aria-controls="cat-grid-systems" tabindex="-1">Design systems</button>
-              <button class="cat-pill__tab" type="button" data-cat-tab data-cat-tab-value="engineering" role="tab" aria-selected="false" aria-controls="cat-grid-engineering" tabindex="-1">Frontend engineering</button>
-            </div>
-            <button type="button" class="cat-bar__arrow" data-cat-next aria-label="Next capability">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-          </div>
-          <div data-cat-grid id="cat-grid-design" aria-hidden="false">
-            <article class="capability-card">
-              <span class="capability-card__category">Product design</span>
-              <h3>Interfaces built around real decisions.</h3>
-              <p>Product strategy, interface architecture, prototypes, and a visual language that makes complex work feel clear.</p>
-              <h4 class="capability-card__deliverables-title">Deliverables</h4>
-              <ul class="capability-card__deliverables">
-                <li>Journey map and prioritized product flows</li>
-                <li>Responsive interface and clickable prototype</li>
-                <li>Handoff-ready type, color, and spacing tokens</li>
-              </ul>
-              <p class="capability-card__timeline">Typical sprint: 2–3 weeks</p>
-            </article>
-          </div>
-          <div data-cat-grid id="cat-grid-systems" aria-hidden="true" hidden>
-            <article class="capability-card">
-              <span class="capability-card__category">Design systems</span>
-              <h3>A system your team can keep using.</h3>
-              <p>Tokens, components, documentation, and governance shaped to fit the product and the people building it.</p>
-              <h4 class="capability-card__deliverables-title">Deliverables</h4>
-              <ul class="capability-card__deliverables">
-                <li>Semantic token set and component foundations</li>
-                <li>Documented interaction and responsive states</li>
-                <li>Contribution guidance for your product team</li>
-              </ul>
-              <p class="capability-card__timeline">Typical sprint: 3–4 weeks</p>
-            </article>
-          </div>
-          <div data-cat-grid id="cat-grid-engineering" aria-hidden="true" hidden>
-            <article class="capability-card">
-              <span class="capability-card__category">Frontend engineering</span>
-              <h3>Production interfaces, not handoff theater.</h3>
-              <p>Accessible, responsive frontend implementation with careful motion, reliable states, and performance built in.</p>
-              <h4 class="capability-card__deliverables-title">Deliverables</h4>
-              <ul class="capability-card__deliverables">
-                <li>Responsive, accessible page and component code</li>
-                <li>Keyboard, loading, empty, and error states</li>
-                <li>Performance and reduced-motion review</li>
-              </ul>
-              <p class="capability-card__timeline">Typical sprint: 2–4 weeks</p>
-            </article>
-          </div>
         </div>
       </section>
 
@@ -371,7 +288,7 @@
 
           <div class="tiers">
             <!-- Tier 1 — Design Sprint -->
-            <article class="tier-card" data-reveal="card">
+            <article class="tier-card" id="tier-sprint" data-reveal="card">
               <div class="tier-card__badge-wrap">
                 <p class="tier-card__name">Design Sprint</p>
               </div>
@@ -875,7 +792,7 @@
               frontend engineering. Working since 2019.
             </p>
             <p class="footer-brand__meta">
-              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+              Jakarta, Indonesia · Remote Worldwide<br />hello@studio-rikza.com
             </p>
           </div>
           <div class="footer-col">
@@ -883,7 +800,7 @@
             <ul role="list">
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Vektoris</a></li>
-              <li><a href="case-study.html">Onda Studio</a></li>
+              <li><a href="case-study.html?project=onda-studio">Onda Studio</a></li>
               <li><a href="case-study.html?project=nexusgrid">NexusGrid</a></li>
             </ul>
           </div>

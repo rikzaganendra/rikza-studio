@@ -11,12 +11,6 @@
       content="About Studio Rikza — an independent studio for interface design, brand identity and frontend engineering."
     />
     <title>Studio — Studio Rikza</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
@@ -82,10 +76,8 @@
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
-          <li><a class="nav-link" href="careers.html">Careers</a></li>
           <li><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
-        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
         <button
           class="nav-toggle"
           type="button"
@@ -120,7 +112,7 @@
                   >
                 </li>
                 <li>
-                  <a href="work.html?category=engineering"
+                  <a href="work.html?category=design-systems"
                     >Engineering work<span
                       >Production frontend and performance</span
                     ></a
@@ -155,21 +147,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html?pillar=design#capabilities"
+                  <a href="services.html#pricing"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=systems#capabilities"
+                  <a href="services.html#tier-sprint"
                     >Design systems<span
                       >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=engineering#capabilities"
+                  <a href="services.html#configurator"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -282,7 +274,7 @@
       </section>
 
       <!-- Dark editorial band -->
-      <section class="editorial-band editorial-band--dark">
+      <section class="editorial-band editorial-band--surface">
         <div class="editorial-band__inner">
           <h2 class="editorial-band__title">Motion stays native and explainable.</h2>
           <div class="editorial-band__body">
@@ -300,81 +292,8 @@
         </div>
       </section>
 
-      <!-- Exclusive split working-standards accordion -->
-      <section class="editorial-band editorial-band--surface">
-        <div class="editorial-band__inner">
-          <h2 class="editorial-band__title">
-            Engineering &amp; craft standards.
-          </h2>
-          <div class="standards-split">
-            <div class="xacc standards-list" data-xacc data-xacc-exclusive="true">
-              <div class="xacc__row" data-xacc-row>
-                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="true" aria-controls="standard-panel-semantic">
-                  <span class="xacc__label"><span class="xacc__title">Zero dependencies by default.</span><span class="xacc__sub">Browser-native foundations with a small surface area.</span></span>
-                  <span class="xacc__chev" aria-hidden="true"></span>
-                </button>
-                <div class="xacc__panel" id="standard-panel-semantic" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Production pages use semantic HTML, CSS custom properties, and focused vanilla JavaScript. A new dependency must solve a real constraint that the browser platform cannot already solve.</div></div>
-                </div>
-              </div>
-              <div class="xacc__row" data-xacc-row>
-                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-motion">
-                  <span class="xacc__label"><span class="xacc__title">Target 60fps, animate with intent.</span><span class="xacc__sub">Transforms and opacity keep motion compositor-friendly.</span></span>
-                  <span class="xacc__chev" aria-hidden="true"></span>
-                </button>
-                <div class="xacc__panel" id="standard-panel-motion" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Native scrolling stays on the browser's path. Interface transitions favor transform and opacity, use shared easing tokens, and include reduced-motion behavior. We profile toward a 60fps budget on supported devices.</div></div>
-                </div>
-              </div>
-              <div class="xacc__row" data-xacc-row>
-                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-dependencies">
-                  <span class="xacc__label"><span class="xacc__title">A sub-second first-surface budget.</span><span class="xacc__sub">Keep critical content and styles lean.</span></span>
-                  <span class="xacc__chev" aria-hidden="true"></span>
-                </button>
-                <div class="xacc__panel" id="standard-panel-dependencies" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">We target the first useful surface within one second on an agreed reference setup. Critical markup and styles stay lean, media is sized deliberately, and non-essential behavior does not block the first view.</div></div>
-                </div>
-              </div>
-              <div class="xacc__row" data-xacc-row>
-                <button class="xacc__trigger" type="button" data-xacc-trigger aria-expanded="false" aria-controls="standard-panel-accessibility">
-                  <span class="xacc__label"><span class="xacc__title">Design intent survives implementation.</span><span class="xacc__sub">Responsive states are reviewed in the browser.</span></span>
-                  <span class="xacc__chev" aria-hidden="true"></span>
-                </button>
-                <div class="xacc__panel" id="standard-panel-accessibility" data-xacc-panel>
-                  <div class="xacc__panel-inner"><div class="xacc__panel-copy">Type, spacing, and interaction states are implemented from shared tokens and checked against the design at mobile, tablet, and desktop sizes. Accessibility, contrast, keyboard behavior, and reduced motion are part of the same review.</div></div>
-                </div>
-              </div>
-            </div>
-            <div class="standards-stage" aria-hidden="true">
-              <div class="standards-stage__visual"><strong>Zero runtime dependencies.</strong></div>
-              <div class="standards-stage__visual"><strong>60fps motion budget.</strong></div>
-              <div class="standards-stage__visual"><strong>First useful surface under one second.</strong></div>
-              <div class="standards-stage__visual"><strong>Design intent in production.</strong></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <section class="editorial-band"><div class="editorial-band__inner"><p class="section-eyebrow">Engineering &amp; craft standards</p><h2 class="editorial-band__title">A high bar, made concrete.</h2><div class="standards-grid"><article class="standard-card"><span>01 · Architecture</span><h3>Zero-dependency by default.</h3><p>Semantic HTML, CSS custom properties, and focused vanilla JavaScript keep the delivered surface auditable and maintainable.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Standard" data-detail-title="Architecture" data-detail-content="Semantic HTML, custom properties, and focused vanilla JavaScript keep the shipped surface understandable and maintainable." aria-label="View architecture standard" aria-expanded="false"><span aria-hidden="true">+</span></button></article><article class="standard-card"><span>02 · Motion</span><h3>60fps, compositor-first.</h3><p>Transitions favor transform and opacity, with native scrolling and a considered reduced-motion path.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Standard" data-detail-title="Motion" data-detail-content="Transforms and opacity handle most transitions, native scrolling remains native, and reduced-motion preferences are respected." aria-label="View motion standard" aria-expanded="false"><span aria-hidden="true">+</span></button></article><article class="standard-card"><span>03 · Performance</span><h3>Under one second to useful.</h3><p>We set a sub-second first-surface budget on an agreed reference setup, then measure the result.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Standard" data-detail-title="Performance" data-detail-content="We set a sub-second first-surface budget on an agreed reference setup, then measure the result." aria-label="View performance standard" aria-expanded="false"><span aria-hidden="true">+</span></button></article><article class="standard-card"><span>04 · Fidelity</span><h3>Design intent in production.</h3><p>Shared tokens and responsive states are reviewed in the browser at mobile, tablet, and desktop sizes.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Standard" data-detail-title="Fidelity" data-detail-content="Shared tokens and responsive states are reviewed in the browser at mobile, tablet, and desktop sizes." aria-label="View fidelity standard" aria-expanded="false"><span aria-hidden="true">+</span></button></article></div></div></section>
 
-      <!-- Tech Standards editorial -->
-      <section class="editorial-band">
-        <div class="editorial-band__inner">
-          <h2 class="editorial-band__title">Budgets worth shipping.</h2>
-          <div class="editorial-band__body">
-            <p>
-              Each project begins with a performance budget: a sub-second
-              first useful surface on a defined reference setup, responsive
-              media, and no render-blocking interaction code. We measure the
-              result instead of treating a score as a substitute for user
-              experience.
-            </p>
-            <p>
-              When a product already has a framework or design system, we work
-              within it. Otherwise, semantic markup and browser-native
-              interactions keep the shipped architecture small and readable.
-            </p>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -412,7 +331,7 @@
               frontend engineering. Working since 2019.
             </p>
             <p class="footer-brand__meta">
-              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+              Jakarta, Indonesia · Remote Worldwide<br />hello@studio-rikza.com
             </p>
           </div>
           <div class="footer-col">
@@ -420,7 +339,7 @@
             <ul role="list">
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Vektoris</a></li>
-              <li><a href="case-study.html">Onda Studio</a></li>
+              <li><a href="case-study.html?project=onda-studio">Onda Studio</a></li>
               <li><a href="case-study.html?project=nexusgrid">NexusGrid</a></li>
             </ul>
           </div>
@@ -457,6 +376,7 @@
     <div
       class="detail-modal"
       data-detail-modal
+      hidden
       aria-hidden="true"
       role="dialog"
       aria-modal="true"

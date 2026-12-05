@@ -772,6 +772,7 @@
 
       function open(trigger) {
         lastFocus = trigger;
+        modal.hidden = false;
         if (titleEl)
           titleEl.textContent = trigger.getAttribute("data-detail-title") || "";
         if (bodyEl)
@@ -791,6 +792,7 @@
       }
       function close() {
         modal.setAttribute("aria-hidden", "true");
+        modal.hidden = true;
         document.body.classList.remove("nav-locked");
         triggers.forEach((t) => {
           t.classList.remove("is-open");
@@ -985,6 +987,36 @@
     });
   }
 
+  function initHomeTokenPreview() {
+    document.querySelectorAll("[data-home-token-preview]").forEach((root) => {
+      const radius = root.querySelector("[data-home-token-radius]");
+      const swatch = root.querySelector("[data-home-token-swatch]");
+      const output = root.querySelector("[data-home-token-radius-value]");
+      const tokenValue = root.querySelector("[data-home-token-radius-code]");
+      const curve = root.querySelector(".home-token-preview__curve");
+      const replay = root.querySelector("[data-home-motion-play]");
+
+      function updateRadius() {
+        if (!radius || !swatch) return;
+        const value = `${radius.value}px`;
+        swatch.style.setProperty("--preview-radius", value);
+        if (output) output.textContent = value;
+        if (tokenValue) tokenValue.textContent = value;
+      }
+
+      radius?.addEventListener("input", updateRadius);
+      updateRadius();
+
+      replay?.addEventListener("click", () => {
+        if (!curve) return;
+        curve.classList.remove("is-playing");
+        void curve.offsetWidth;
+        curve.classList.add("is-playing");
+        replay.textContent = "Replay motion";
+      });
+    });
+  }
+
   /* ---------- 11. Benchmark + device frame ---------- */
   function initBenchmark() {
     document.querySelectorAll("[data-bench]").forEach((root) => {
@@ -1029,9 +1061,9 @@
       if (select) {
         select.addEventListener("change", () => {
           const set = datasets[select.value] || datasets.default;
-          if (multiplierEl)
-            multiplierEl.innerHTML =
-              "<span>" + set.rikza.toFixed(1) + "x</span> faster";
+          const multiplier = multiplierEl?.querySelector("span");
+          if (multiplier)
+            multiplier.textContent = set.rikza.toFixed(1) + "x";
           rows.forEach((row) => {
             const key = row.getAttribute("data-bench-key");
             const bar = row.querySelector("[data-bench-bar]");
@@ -1173,28 +1205,333 @@
 
   function initCaseStudyRoute() {
     const page = document.querySelector("[data-case-study-page]");
-    const caseStudy = page?.querySelector("[data-case-nexusgrid]");
-    if (!page || !caseStudy) return;
-    if (
-      new URLSearchParams(window.location.search).get("project")?.toLowerCase() !==
-      "nexusgrid"
-    )
-      return;
+    if (!page) return;
 
-    Array.from(page.children).forEach((section) => {
-      section.hidden =
-        section !== caseStudy && !section.hasAttribute("data-case-study-related");
+    const studies = {
+      vektoris: {
+        name: "Vektoris",
+        title: "A vector workspace rebuilt around shared creation.",
+        summary: "A focused creative workspace with responsive canvases, shared asset states, and a lightweight review flow for distributed teams.",
+        before: "18 panels · 52 controls · competing priorities",
+        after: "One canvas · shared library · clear review state",
+        screen: "Canvas · Launch system",
+        comparison: "Make the next decision obvious.",
+        comparisonCopy: "A dense vector tool becomes a focused canvas, a clear library, and one visible review state.",
+        score: [78, 28],
+        systems: [
+          ["Type & tone", "A compact type scale and clear labels keep the canvas easy to scan.", "A small typographic system carries hierarchy across the canvas, asset library, and review states."],
+          ["Motion", "Subtle transitions clarify selection, saving, and review without distracting from the work.", "Transform and opacity transitions reinforce state changes, with reduced-motion behavior built in."],
+          ["State model", "Shared, syncing, and review states stay visible across collaborative work.", "The model accounts for loading, active edits, saved versions, comments, and recovery."]
+        ]
+      },
+      nexusgrid: {
+        name: "NexusGrid",
+        title: "Operations that stay clear at the edge of a shift.",
+        summary: "A mobile-first operations system for routes, handoffs, and exceptions, designed for teams working across changing shifts.",
+        before: "Route lists · scattered ownership · unclear handoffs",
+        after: "Route context · clear ownership · guided handoff",
+        screen: "Operations · Shift overview",
+        comparison: "Keep the next shift in the picture.",
+        comparisonCopy: "Route status, ownership, and handoff context share one responsive operations surface.",
+        score: [77, 32],
+        systems: [
+          ["Type & tone", "Route identifiers and shift notes stay clear in a compact mobile view.", "A practical hierarchy separates location, ownership, urgency, and handoff notes."],
+          ["Motion", "Route changes and acknowledgements are visible without interrupting the task.", "Small transitions confirm updates while preserving the operator's place in the workflow."],
+          ["State model", "Assigned, active, handed off, and exception states remain explicit.", "The model covers assignment, progress, handoff, exception, and resolution."]
+        ]
+      },
+      "kinetik-labs": {
+        name: "Kinetik Labs",
+        title: "A motion workspace made for the moment of change.",
+        summary: "A session interface for exploring timing, comparing motion studies, and sharing a clear review with the team.",
+        before: "Scattered clips · hidden timing · unclear review",
+        after: "One session · visible curves · shared review",
+        screen: "Session · Playback",
+        comparison: "Bring timing and feedback into view.",
+        comparisonCopy: "Playback, easing, and reviewer feedback come together in one session workspace.",
+        score: [74, 34],
+        systems: [
+          ["Type & tone", "Compact labels make frame timing and review notes easy to scan.", "A clear hierarchy distinguishes session metadata, timing values, and reviewer comments."],
+          ["Motion", "Playback controls and easing previews respond immediately to each adjustment.", "Native input and concise transitions make the relationship between a control and its preview explicit."],
+          ["State model", "Draft, playing, paused, and reviewed states remain distinct.", "The session model covers loading, playback, comparison, comments, and final review."]
+        ]
+      },
+      monolith: {
+        name: "Monolith",
+        title: "Infrastructure signals, arranged for action.",
+        summary: "A service console that brings capacity, deployment health, and incidents into one operational view.",
+        before: "Separate service views · noisy alerts · slow triage",
+        after: "One service map · clear health · guided triage",
+        screen: "Services · Health",
+        comparison: "Turn system status into a useful next step.",
+        comparisonCopy: "Capacity and health signals share one service context, so teams can move from signal to response.",
+        score: [76, 33],
+        systems: [
+          ["Type & tone", "Severity and service labels are readable at a glance.", "A small hierarchy separates system status, service identity, and time-sensitive alerts."],
+          ["Motion", "Status changes are clear without making the console feel volatile.", "Subtle status transitions preserve continuity and respect reduced-motion preferences."],
+          ["State model", "Healthy, degraded, deploying, and recovering states are explicit.", "Shared states cover service health, release activity, incident ownership, and recovery."]
+        ]
+      },
+      aurelia: {
+        name: "Aurelia",
+        title: "A quieter digital presence for considered skincare.",
+        summary: "An editorial commerce experience that brings product information, ingredient detail, and brand character into balance.",
+        before: "Product-first catalog · fragmented story · dense detail",
+        after: "Editorial path · clear ingredients · calm checkout",
+        screen: "Shop · Product detail",
+        comparison: "Let the product story lead.",
+        comparisonCopy: "A considered editorial path connects product discovery, ingredient context, and purchase.",
+        score: [72, 35],
+        systems: [
+          ["Type & tone", "Editorial type gives product stories space without obscuring practical details.", "The type system pairs expressive headlines with legible ingredient and care information."],
+          ["Motion", "Small transitions support image changes and product selection.", "Motion is restrained and purposeful, with no interaction required to access essential content."],
+          ["State model", "Availability, selection, and cart feedback stay clear.", "Product states cover selection, out-of-stock messaging, cart confirmation, and checkout."]
+        ]
+      },
+      northgrid: {
+        name: "Northgrid",
+        title: "A dispatch surface built around the route ahead.",
+        summary: "A responsive logistics interface for dispatch teams coordinating routes, driver handoffs, and exceptions in real time.",
+        before: "Route lists · scattered exceptions · delayed handoffs",
+        after: "Route context · clear ownership · resolved exceptions",
+        screen: "Dispatch · Route overview",
+        comparison: "Keep dispatch moving through exceptions.",
+        comparisonCopy: "Route status, ownership, and exception handling share one responsive dispatch surface.",
+        score: [77, 32],
+        systems: [
+          ["Type & tone", "Route identifiers and exception priorities remain easy to distinguish.", "Clear labels prioritize location, ownership, and action without relying on color alone."],
+          ["Motion", "Updates guide attention while keeping the route map stable.", "Lightweight transitions communicate changed status without interrupting dispatch work."],
+          ["State model", "Assigned, in transit, delayed, and resolved states are visible.", "The workflow maps assignment, handoff, delay, escalation, and closure."]
+        ]
+      },
+      "solace-pay": {
+        name: "Solace Pay",
+        title: "A payment journey designed to feel certain.",
+        summary: "A clear fintech experience connecting checkout, account context, and helpful recovery when a payment needs another step.",
+        before: "Unclear totals · hidden validation · abrupt errors",
+        after: "Visible totals · inline validation · guided recovery",
+        screen: "Checkout · Review",
+        comparison: "Make every payment state feel clear.",
+        comparisonCopy: "Totals, validation, confirmation, and recovery are part of one consistent checkout flow.",
+        score: [79, 31],
+        systems: [
+          ["Type & tone", "Amounts and payment details receive a clear visual hierarchy.", "Monetary values, supporting details, and action labels are deliberately differentiated."],
+          ["Motion", "Confirmation and error feedback are immediate and restrained.", "State feedback relies on concise transitions and remains understandable without motion."],
+          ["State model", "Pending, confirmed, declined, and retry states have clear next actions.", "Payment states include validation, pending authorization, confirmation, and recovery."]
+        ]
+      },
+      arcform: {
+        name: "Arcform",
+        title: "An architectural archive with room for each project.",
+        summary: "An identity and editorial portfolio system that gives built work a consistent frame without flattening its character.",
+        before: "Uneven project pages · static archive · weak hierarchy",
+        after: "Editorial templates · searchable archive · clear project rhythm",
+        screen: "Projects · Archive",
+        comparison: "Give every project a consistent frame.",
+        comparisonCopy: "A flexible editorial system lets individual projects stand out while the archive stays coherent.",
+        score: [73, 36],
+        systems: [
+          ["Type & tone", "Measured typography balances architectural detail and editorial narrative.", "The type system supports project titles, location data, captions, and long-form notes."],
+          ["Motion", "Transitions keep the archive connected without competing with imagery.", "Reduced, consistent motion gives context between archive and project views."],
+          ["State model", "Filters, pagination, and project navigation remain predictable.", "The archive model includes filtered, empty, selected, and project-detail states."]
+        ]
+      },
+      "helio-cloud": {
+        name: "Helio Cloud",
+        title: "Service health, made easier to read.",
+        summary: "A cloud monitoring interface that connects service status, incident context, and a useful response path for platform teams.",
+        before: "Alert stream · unclear ownership · fragmented service view",
+        after: "Service map · named ownership · incident context",
+        screen: "Cloud · Service health",
+        comparison: "Connect a signal to its service context.",
+        comparisonCopy: "Incident state, service health, and ownership form one clear monitoring surface.",
+        score: [78, 30],
+        systems: [
+          ["Type & tone", "Service names and severity levels are legible in dense monitoring views.", "A compact typographic scale maintains clarity across status, metrics, and incident details."],
+          ["Motion", "Live changes are communicated without shifting the layout.", "Status updates use stable geometry and restrained transitions for continuity."],
+          ["State model", "Operational, degraded, investigating, and restored states are distinct.", "Incident and service models cover alerting, ownership, investigation, and resolution."]
+        ]
+      },
+      stratos: {
+        name: "Stratos",
+        title: "Climate signals, grounded in the forecast.",
+        summary: "A climate monitoring dashboard that helps teams compare forecast conditions, understand alerts, and follow changes over time.",
+        before: "Disconnected readings · hidden forecast · alert fatigue",
+        after: "Shared timeline · clear forecast · contextual alerts",
+        screen: "Climate · Forecast",
+        comparison: "Make changing conditions easier to interpret.",
+        comparisonCopy: "Forecast, historical context, and alerts are brought into one steady monitoring view.",
+        score: [75, 33],
+        systems: [
+          ["Type & tone", "Time ranges and environmental readings are prioritized for comparison.", "Numerical values, units, and contextual labels remain readable across forecast states."],
+          ["Motion", "Chart transitions preserve context as the selected range changes.", "Motion clarifies updates while avoiding distracting movement in data-heavy views."],
+          ["State model", "Current, forecast, warning, and archived states are clearly separated.", "The model covers live data, forecast ranges, alert acknowledgement, and unavailable readings."]
+        ]
+      },
+      "lumina-bio": {
+        name: "Lumina Bio",
+        title: "Research information, organized around discovery.",
+        summary: "An accessible research portal connecting study discovery, scientific context, and clearly structured results.",
+        before: "Dense listings · uneven metadata · isolated results",
+        after: "Study pathways · consistent metadata · linked findings",
+        screen: "Research · Study overview",
+        comparison: "Give research a clear path from question to finding.",
+        comparisonCopy: "Study metadata, discovery, and results use one reusable and accessible information architecture.",
+        score: [74, 34],
+        systems: [
+          ["Type & tone", "Study titles, status, and scientific metadata have clear hierarchy.", "A readable scale distinguishes research narrative from structured study data."],
+          ["Motion", "Filters and disclosure preserve the reader's place in the archive.", "Transitions support browsing without hiding content or blocking reduced-motion users."],
+          ["State model", "Recruiting, active, complete, and unpublished studies are explicit.", "Study states include discovery, eligibility, results, and access restrictions."]
+        ]
+      },
+      veridian: {
+        name: "Veridian",
+        title: "Field evidence, connected to public understanding.",
+        summary: "An environmental research interface linking field records, map context, and clear reporting for a broad audience.",
+        before: "Records without context · map disconnected · hard-to-scan reports",
+        after: "Evidence with location · linked map · readable summaries",
+        screen: "Field data · Record",
+        comparison: "Keep evidence connected to its source.",
+        comparisonCopy: "Field records, map context, and public summaries stay connected through a shared system.",
+        score: [76, 32],
+        systems: [
+          ["Type & tone", "Data labels support precision while summaries stay approachable.", "Distinct typographic roles preserve scientific detail and public-facing explanation."],
+          ["Motion", "Map and record transitions maintain geographic context.", "Small transitions preserve orientation as users move between record and map."],
+          ["State model", "Draft, reviewed, published, and corrected records are traceable.", "Record states clarify collection, review, publication, and correction."]
+        ]
+      },
+      "coda-core": {
+        name: "Coda Core",
+        title: "Developer documentation that stays close to the work.",
+        summary: "An API portal that makes reference material, runnable examples, and implementation guidance easier to navigate.",
+        before: "Long pages · split examples · uncertain navigation",
+        after: "Anchored reference · paired examples · visible context",
+        screen: "API reference · Create",
+        comparison: "Keep the explanation beside the example.",
+        comparisonCopy: "Reference, code, and navigation work together so developers can stay in context.",
+        score: [77, 34],
+        systems: [
+          ["Type & tone", "Code, labels, and explanation each have a distinct reading rhythm.", "Monospaced code is paired with concise prose and consistent API metadata."],
+          ["Motion", "Navigation and copy feedback are quick and unobtrusive.", "Small transitions acknowledge actions without delaying access to examples."],
+          ["State model", "Version, language, and request states remain explicit.", "The docs model includes versions, selected language, copied state, and error responses."]
+        ]
+      },
+      altera: {
+        name: "Altera",
+        title: "Energy planning built to compare what could happen next.",
+        summary: "A planning workspace that connects demand forecasts, scenario assumptions, and decisions for energy teams.",
+        before: "Static forecasts · hidden assumptions · isolated scenarios",
+        after: "Comparable scenarios · visible inputs · clear planning actions",
+        screen: "Planning · Scenario compare",
+        comparison: "Make the assumptions behind a forecast visible.",
+        comparisonCopy: "Scenario inputs and forecast outcomes stay together for clearer planning conversations.",
+        score: [75, 33],
+        systems: [
+          ["Type & tone", "Units and assumptions stay legible beside the forecast.", "The hierarchy distinguishes scenario name, input assumptions, and projected values."],
+          ["Motion", "Scenario changes update the view without losing comparison context.", "Stable transitions preserve orientation when inputs or time ranges change."],
+          ["State model", "Draft, compared, selected, and saved scenarios remain distinct.", "The model covers input validation, saved assumptions, comparison, and export."]
+        ]
+      },
+      quantix: {
+        name: "Quantix",
+        title: "A modeling workspace that keeps comparison in view.",
+        summary: "A quantitative analytics surface for comparing models, inspecting inputs, and sharing a clear decision trail.",
+        before: "Isolated outputs · hidden inputs · manual comparison",
+        after: "Aligned models · visible assumptions · shared review",
+        screen: "Models · Comparison",
+        comparison: "Keep inputs and outcomes in the same frame.",
+        comparisonCopy: "A responsive workspace links model assumptions, outputs, and review feedback.",
+        score: [79, 30],
+        systems: [
+          ["Type & tone", "Inputs, units, and output values are clearly differentiated.", "A compact data hierarchy keeps model comparison readable at multiple widths."],
+          ["Motion", "Comparison changes are smooth without hiding the underlying values.", "Transitions preserve data context and are disabled when reduced motion is requested."],
+          ["State model", "Draft, running, complete, and failed model states are explicit.", "The workflow covers parameter entry, validation, execution, comparison, and recovery."]
+        ]
+      },
+      "onda-studio": {
+        name: "Onda Studio",
+        title: "A flexible editorial system for a creative studio.",
+        summary: "An expressive brand and portfolio experience connecting studio identity, selected projects, and an evolving editorial archive.",
+        before: "Static portfolio · disconnected journal · uneven project rhythm",
+        after: "Flexible archive · linked stories · consistent editorial system",
+        screen: "Journal · Selected work",
+        comparison: "Let the identity flex across the whole archive.",
+        comparisonCopy: "A recognizable brand language supports project features, journal entries, and archive browsing.",
+        score: [72, 35],
+        systems: [
+          ["Type & tone", "Expressive display type is balanced by clear editorial reading styles.", "The system adapts from project titles to long-form notes without losing character."],
+          ["Motion", "Transitions connect stories while keeping the content in control.", "Editorial movement is paced, keyboard accessible, and respectful of reduced motion."],
+          ["State model", "Featured, archived, and journal content share consistent navigation.", "Templates cover selected work, archive filters, journal entries, and empty results."]
+        ]
+      }
+    };
+    const slug = new URLSearchParams(window.location.search)
+      .get("project")
+      ?.toLowerCase();
+    const project = studies[slug] || studies.vektoris;
+    page.dataset.project = slug && studies[slug] ? slug : "vektoris";
+
+    page.querySelectorAll("[data-case-name]").forEach((element) => {
+      element.textContent = project.name;
     });
-    const localNav = document.querySelector(".subnav-local");
-    if (localNav) localNav.hidden = true;
+    const setText = (selector, value) => {
+      const element = page.querySelector(selector);
+      if (element) element.textContent = value;
+    };
+    setText("[data-case-title]", project.title);
+    setText("[data-case-summary]", project.summary);
+    setText("[data-case-before]", project.before);
+    setText("[data-case-after]", project.after);
+    page.querySelectorAll("[data-case-screen-title]").forEach((element) => {
+      element.textContent = project.screen;
+    });
+    setText("[data-case-compare-title]", project.comparison);
+    setText("[data-case-compare-copy]", project.comparisonCopy);
 
-    document.title = "NexusGrid — Case Study — Studio Rikza";
+    page.querySelectorAll("[data-case-system-title]").forEach((element) => {
+      const index = Number(element.getAttribute("data-case-system-title"));
+      const system = project.systems[index];
+      if (!system) return;
+      element.textContent = system[0];
+      const card = element.closest(".case-system-card");
+      const copy = card?.querySelector("[data-case-system-copy]");
+      const trigger = card?.querySelector("[data-detail-trigger]");
+      if (copy) copy.textContent = system[1];
+      if (trigger) {
+        trigger.setAttribute("data-detail-eyebrow", system[0]);
+        trigger.setAttribute("data-detail-title", system[0]);
+        trigger.setAttribute("data-detail-content", system[2]);
+        trigger.setAttribute("aria-label", `View ${system[0]} specification`);
+      }
+    });
+
+    const benchmarkRows = Array.from(
+      page.querySelectorAll("[data-bench-row]"),
+    );
+    benchmarkRows.forEach((row, index) => {
+      const value = project.score[index];
+      row.setAttribute("data-target", String(value));
+      const valueEl = row.querySelector("[data-bench-value]");
+      if (valueEl) valueEl.textContent = `${value}%`;
+    });
+    const multiplier = page.querySelector("[data-bench-multiplier] span");
+    if (multiplier)
+      multiplier.textContent = `${(project.score[0] / project.score[1]).toFixed(1)}x`;
+
+    const names = Object.keys(studies);
+    const currentIndex = names.indexOf(page.dataset.project);
+    const nextSlug = names[(currentIndex + 1) % names.length];
+    const nextProject = page.querySelector("[data-next-project]");
+    if (nextProject) {
+      nextProject.href = `case-study.html?project=${nextSlug}`;
+      const nextName = nextProject.querySelector("[data-next-project-name]");
+      if (nextName) nextName.textContent = studies[nextSlug].name;
+    }
+
+    document.title = `${project.name} — Case Study — Studio Rikza`;
     const description = document.querySelector('meta[name="description"]');
     if (description)
-      description.setAttribute(
-        "content",
-        "NexusGrid — a mobile-first operations case study from Studio Rikza, focused on clear routes, handoffs, and exception states.",
-      );
+      description.setAttribute("content", `${project.name} — ${project.summary}`);
   }
 
   /* ---------- BOOT ---------- */
@@ -1210,6 +1547,7 @@
       initExclusiveAccordion,
       initDetailModal,
       initLabsPlayground,
+      initHomeTokenPreview,
       initBenchmark,
       initStickyCompare,
       initConfigurator,

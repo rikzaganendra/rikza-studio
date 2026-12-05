@@ -35,11 +35,76 @@
   const SCROLL_CLOSE_PX = 20;
   const MOBILE_MQ = window.matchMedia("(min-width: 900px)");
 
+  function initPageSubnav() {
+    const main = document.querySelector("main");
+    const hero = main?.querySelector(":scope > section");
+    if (!main || !hero || main.querySelector(".page-subnav")) return;
+
+    document.querySelector(".subnav-local")?.remove();
+
+    const pageNames = {
+      "index.html": "Studio Rikza",
+      "work.html": "Work",
+      "case-study.html": "Vektoris",
+      "services.html": "Capabilities",
+      "about.html": "Studio",
+      "labs.html": "Labs",
+      "careers.html": "Careers",
+      "contact.html": "Contact",
+      "404.html": "Studio Rikza",
+    };
+    const projectNames = {
+      vektoris: "Vektoris",
+      "kinetik-labs": "Kinetik Labs",
+      monolith: "Monolith",
+      aurelia: "Aurelia",
+      northgrid: "Northgrid",
+      "solace-pay": "Solace Pay",
+      arcform: "Arcform",
+      "helio-cloud": "Helio Cloud",
+      stratos: "Stratos",
+      "lumina-bio": "Lumina Bio",
+      nexusgrid: "NexusGrid",
+      veridian: "Veridian",
+      "coda-core": "Coda Core",
+      altera: "Altera",
+      quantix: "Quantix",
+      "onda-studio": "Onda Studio",
+    };
+    const file = window.location.pathname.split("/").pop() || "index.html";
+    const project = new URLSearchParams(window.location.search).get("project");
+    const title =
+      file === "case-study.html" && project
+        ? projectNames[project.toLowerCase()] || "Vektoris"
+        : pageNames[file] || "Studio Rikza";
+
+    const subnav = document.createElement("div");
+    subnav.className = "page-subnav";
+    subnav.innerHTML =
+      '<div class="page-subnav__inner"><span class="page-subnav__title"></span><a class="page-subnav__cta" href="contact.html">Start a project</a></div>';
+    subnav.querySelector(".page-subnav__title").textContent = title;
+    hero.after(subnav);
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(
+        ([entry]) => subnav.classList.toggle("is-visible", !entry.isIntersecting),
+        { threshold: 0 },
+      );
+      observer.observe(hero);
+    } else {
+      window.addEventListener(
+        "scroll",
+        () => subnav.classList.toggle("is-visible", window.scrollY > hero.offsetHeight),
+        { passive: true },
+      );
+    }
+  }
+  initPageSubnav();
+
   let openTimer = null;
   let closeTimer = null;
   let overBar = false;
   let overFlyout = false;
-  let lastScrollY = window.scrollY;
   const state = {
     open: false,
     panel: null,
@@ -186,7 +251,7 @@
     }
   });
 
-  /* ---------- Headroom and flyout scroll behavior ---------- */
+  /* ---------- Flyout scroll behavior ---------- */
   window.addEventListener(
     "scroll",
     function () {
@@ -198,14 +263,6 @@
         closeFlyout();
       }
 
-      if (currentY <= 80 || currentY < lastScrollY) {
-        nav.removeAttribute("data-headroom-hidden");
-        nav.classList.remove("nav-hidden");
-      } else if (currentY > lastScrollY) {
-        nav.setAttribute("data-headroom-hidden", "true");
-        nav.classList.add("nav-hidden");
-      }
-      lastScrollY = currentY;
     },
     { passive: true },
   );

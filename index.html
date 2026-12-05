@@ -12,12 +12,6 @@
     />
     <meta name="theme-color" content="#FFFFFF" />
     <title>Studio Rikza — Design, Interface &amp; Frontend Engineering</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
@@ -83,10 +77,8 @@
           </li>
           <li><a class="nav-link" href="about.html">Studio</a></li>
           <li><a class="nav-link" href="labs.html">Labs</a></li>
-          <li><a class="nav-link" href="careers.html">Careers</a></li>
           <li><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
-        <div class="nav-meta"><a href="contact.html">Start a project →</a></div>
         <button
           class="nav-toggle"
           type="button"
@@ -121,7 +113,7 @@
                   >
                 </li>
                 <li>
-                  <a href="work.html?category=engineering"
+                  <a href="work.html?category=design-systems"
                     >Engineering work<span
                       >Production frontend and performance</span
                     ></a
@@ -156,21 +148,21 @@
               <p class="nav-flyout__col-title">Capabilities</p>
               <ul class="nav-flyout__list" role="list">
                 <li>
-                  <a href="services.html?pillar=design#capabilities"
+                  <a href="services.html#pricing"
                     >Product design<span
                       >Interface systems, design language, prototypes</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=systems#capabilities"
+                  <a href="services.html#tier-sprint"
                     >Design systems<span
                       >Tokens, components, documentation, governance</span
                     ></a
                   >
                 </li>
                 <li>
-                  <a href="services.html?pillar=engineering#capabilities"
+                  <a href="services.html#configurator"
                     >Frontend engineering<span
                       >Production interfaces, motion, performance</span
                     ></a
@@ -252,24 +244,39 @@
 
 
     <main id="main">
-      <section class="home-hero" data-theme="dark" aria-label="Studio Rikza introduction">
-        <div class="home-hero__inner">
-          <span class="home-hero__eyebrow" data-hero-reveal>Independent studio · Est. 2019</span>
-          <h1 class="home-hero__title" data-hero-reveal>
-            Interfaces that feel <em>inevitable.</em>
-          </h1>
-          <p class="home-hero__lede" data-hero-reveal>
-            Studio Rikza designs and engineers digital surfaces with quiet confidence.
-            We work with founders and product teams who care equally about the diagram
-            and the diff.
-          </p>
-          <div class="home-hero__actions" data-hero-reveal>
-            <a class="pill-btn pill-btn--solid" href="work.html">View work</a>
-            <a class="pill-btn pill-btn--frosted" href="contact.html">Start a project</a>
+      <section class="home-billboards" aria-label="Studio Rikza — featured work">
+        <article class="home-billboard home-billboard--dark" data-theme="dark">
+          <div class="home-billboard__copy">
+            <p class="home-billboard__eyebrow">Studio Rikza</p>
+            <h1 class="home-billboard__title">Interfaces that feel inevitable.</h1>
+            <p class="home-billboard__lede">Design, systems, and browser-native frontend engineering.</p>
+            <div class="home-billboard__actions"><a class="pill-btn pill-btn--solid" href="work.html">View work</a><a class="home-billboard__link" href="contact.html">Start a project <span aria-hidden="true">›</span></a></div>
           </div>
-        </div>
+          <div class="home-product home-product--vektoris" aria-label="Vektoris vector workspace preview">
+            <div class="home-product__topbar"><span>Vektoris</span><span>Canvas / Shared space</span><span>•••</span></div>
+            <div class="home-product__workspace"><aside><i></i><i></i><i></i><i></i></aside><div class="home-product__canvas"><span class="home-product__canvas-label">Launch system · v04</span><div class="home-product__art"><b></b><i></i><span></span></div><div class="home-product__canvas-footer"><span>Grid / 12 columns</span><span>Review ready</span></div></div><div class="home-product__inspector"><strong>Component</strong><span>Primary action</span><span>Spacing <b>16 px</b></span><span>Radius <b>22 px</b></span></div></div>
+          </div>
+        </article>
+        <article class="home-billboard home-billboard--light" data-theme="light">
+          <div class="home-billboard__copy"><p class="home-billboard__eyebrow">NexusGrid · Operations</p><h2 class="home-billboard__title">Operations that stay clear at the edge of a shift.</h2><p class="home-billboard__lede">A mobile-first operations system for routes, handoffs, and exceptions.</p><a class="home-billboard__dark-link" href="case-study.html?project=nexusgrid">Explore the case study <span aria-hidden="true">›</span></a></div>
+          <div class="home-ops-dashboard" aria-label="NexusGrid operations dashboard preview"><div class="home-ops-dashboard__rail"><span>N</span><i></i><i></i><i></i></div><div class="home-ops-dashboard__main"><div class="home-ops-dashboard__head"><div><small>MONDAY, 12 MAY</small><strong>Good morning, Maya.</strong></div><span class="home-ops-dashboard__status">Shift live</span></div><div class="home-ops-dashboard__metrics"><div><small>Active routes</small><strong>18</strong><span>2 need attention</span></div><div><small>Handoffs</small><strong>06</strong><span>All teams aligned</span></div><div><small>Exceptions</small><strong>03</strong><span>1 urgent</span></div></div><div class="home-ops-dashboard__route"><div class="home-ops-dashboard__route-title"><strong>Route overview</strong><span>View all routes ↗</span></div><div class="home-ops-dashboard__map"><i></i><i></i><i></i><span></span><b>18 active</b></div></div></div></div>
+        </article>
+        <article class="home-billboard home-billboard--offwhite" data-theme="light">
+          <div class="home-billboard__copy"><p class="home-billboard__eyebrow">Studio method · 03</p><h2 class="home-billboard__title">Design and code. One source of truth.</h2><p class="home-billboard__lede">Zero runtime dependencies. 60fps native motion.</p></div>
+          <div class="home-token-preview" data-home-token-preview aria-label="Interactive design token and motion preview">
+            <div class="home-token-preview__panel"><span class="home-token-preview__label">Surface / elevated</span><div class="home-token-preview__swatch" data-home-token-swatch></div><label class="home-token-preview__control">Radius <output data-home-token-radius-value>22px</output><input type="range" min="8" max="32" value="22" aria-label="Adjust surface radius" data-home-token-radius></label><code>--surface-radius: <span data-home-token-radius-code>22px</span></code><code>--space-4: 16px</code></div>
+            <div class="home-token-preview__curve"><span>Motion / decelerate</span><svg viewBox="0 0 280 150" role="img" aria-label="Smooth deceleration curve"><path class="home-token-preview__axis" d="M20 130H266M20 130V14"/><path class="home-token-preview__path" d="M20 130 C70 130 82 22 266 20"/><circle cx="266" cy="20" r="4"/></svg><code>cubic-bezier(0.16, 1, 0.3, 1)</code><button type="button" class="home-token-preview__button" data-home-motion-play>Preview motion</button></div>
+          </div>
+        </article>
       </section>
-
+      <section class="home-split-grid" aria-label="Selected studio capabilities">
+        <article class="home-split-panel home-split-panel--light"><p class="home-split-panel__eyebrow">Aurelia · Identity</p><h2>A considered identity, from first glance to final detail.</h2><p>Brand language and an editorial commerce experience for a modern skincare house.</p><a href="case-study.html?project=aurelia">Explore Aurelia <span aria-hidden="true">›</span></a><div class="split-visual split-visual--aurelia" aria-hidden="true"><span>AURELIA</span><i></i></div></article>
+        <article class="home-split-panel home-split-panel--dark"><p class="home-split-panel__eyebrow">Kinetik Labs · Product</p><h2>Make complex motion feel simple.</h2><p>A live-session workspace that turns motion experiments into clear, reusable systems.</p><a href="case-study.html?project=kinetik-labs">Explore Kinetik Labs <span aria-hidden="true">›</span></a><div class="split-visual split-visual--kinetik" aria-hidden="true"><i></i><i></i><i></i><b>01:24</b></div></article>
+        <article class="home-split-panel home-split-panel--dark"><p class="home-split-panel__eyebrow">Helio Cloud · Systems</p><h2>Every service, in a clearer orbit.</h2><p>A responsive monitoring surface for cloud infrastructure and incident response.</p><a href="case-study.html?project=helio-cloud">Explore Helio Cloud <span aria-hidden="true">›</span></a><div class="split-visual split-visual--helio" aria-hidden="true"><span></span><span></span><span></span><i></i></div></article>
+        <article class="home-split-panel home-split-panel--light"><p class="home-split-panel__eyebrow">Playground Labs · Open experiments</p><h2>Small ideas, made tangible.</h2><p>Test real interface patterns, adjust the tokens, and inspect how each detail behaves.</p><a href="labs.html">Enter the playground <span aria-hidden="true">›</span></a><div class="split-visual split-visual--labs" aria-hidden="true"><span>Ease</span><span>Surface</span><span>Grid</span></div></article>
+        <article class="home-split-panel home-split-panel--light"><p class="home-split-panel__eyebrow">Transparent scope · Studio services</p><h2>Clear work. Clear investment.</h2><p>Three engagement models, defined deliverables, and a scope you can shape before we begin.</p><a href="services.html#pricing">Compare engagement tiers <span aria-hidden="true">›</span></a><div class="split-visual split-visual--scope" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div></article>
+        <article class="home-split-panel home-split-panel--dark"><p class="home-split-panel__eyebrow">Onda Studio · Editorial</p><h2>A studio identity with room to move.</h2><p>An expressive portfolio system that connects a distinctive mark to a flexible editorial archive.</p><a href="case-study.html?project=onda-studio">Explore Onda Studio <span aria-hidden="true">›</span></a><div class="split-visual split-visual--onda" aria-hidden="true"><span>onda</span><i></i></div></article>
+      </section>
       <section class="logo-marquee" aria-label="Selected clients and partners">
         <div class="logo-track">
           <div class="logo-set">
@@ -418,813 +425,7 @@
           </div>
         </div>
       </section>
-
-      <section class="selected-work capability-shelf" data-gallery aria-label="Capabilities and outcomes">
-        <div class="container-wide selected-work__header">
-          <h2 class="editorial-headline" data-reveal="text">
-            <strong>From intention to shipped interface.</strong>
-            <span>Sixteen distinct systems, measured by what they let teams do.</span>
-          </h2>
-        </div>
-        <div class="selected-work__track carousel-track" data-gallery-track>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual"><span>Kinetik Labs</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Motion software</span>
-              <h3 class="selected-work-card__title">Turn motion data into a useful workflow.</h3>
-              <p class="selected-work-card__description">A tactile web interface for exploring labs, sessions, and live motion signals.</p>
-              <p class="selected-work-card__outcome">Deliverable: one responsive dashboard and motion review toolkit.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--onda"><span>Monolith</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Enterprise web</span>
-              <h3 class="selected-work-card__title">Make complex infrastructure feel legible.</h3>
-              <p class="selected-work-card__description">A modular interface for capacity, deployment, and system status.</p>
-              <p class="selected-work-card__outcome">Deliverable: one operational interface and implementation-ready system.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--systems"><span>Arcform</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Architecture</span>
-              <h3 class="selected-work-card__title">Present design work with more conviction.</h3>
-              <p class="selected-work-card__description">A portfolio and project system for a forward-looking architecture practice.</p>
-              <p class="selected-work-card__outcome">Deliverable: one editorial portfolio across desktop and mobile.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--engineering"><span>Stratos</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Climate technology</span>
-              <h3 class="selected-work-card__title">Make atmospheric data immediately useful.</h3>
-              <p class="selected-work-card__description">A clear monitoring dashboard for forecasts, alerts, and field teams.</p>
-              <p class="selected-work-card__outcome">Deliverable: one live data interface with documented alert states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--nexusgrid"><span>Quantix</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Analytics platform</span>
-              <h3 class="selected-work-card__title">Give dense data a calm point of view.</h3>
-              <p class="selected-work-card__description">A responsive quant workspace for models, comparisons, and exceptions.</p>
-              <p class="selected-work-card__outcome">Deliverable: one analytical surface verified across three breakpoints.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--motion"><span>Altera</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Energy intelligence</span>
-              <h3 class="selected-work-card__title">Turn resource forecasts into action.</h3>
-              <p class="selected-work-card__description">A strategic dashboard for energy scenarios and planning teams.</p>
-              <p class="selected-work-card__outcome">Deliverable: one planning interface with reusable data states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--brand"><span>Coda Core</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Developer platform</span>
-              <h3 class="selected-work-card__title">Make technical onboarding feel direct.</h3>
-              <p class="selected-work-card__description">A documentation-first product surface for teams building with APIs.</p>
-              <p class="selected-work-card__outcome">Deliverable: one developer portal from navigation through examples.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--luminabio"><span>Veridian</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Environmental research</span>
-              <h3 class="selected-work-card__title">Turn field evidence into a shared record.</h3>
-              <p class="selected-work-card__description">A publication and data system for environmental research teams.</p>
-              <p class="selected-work-card__outcome">Deliverable: one research archive with accessible reporting tools.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual"><span>Vektoris</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Vector design</span>
-              <h3 class="selected-work-card__title">Keep collaborative design work in one precise workspace.</h3>
-              <p class="selected-work-card__description">A vector editor with shared assets, review states, and a focused canvas.</p>
-              <p class="selected-work-card__outcome">Deliverable: one responsive editor with three shared collaboration states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--motion"><span>Aurelia</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Luxury commerce</span>
-              <h3 class="selected-work-card__title">Let considered objects speak through a quieter storefront.</h3>
-              <p class="selected-work-card__description">An editorial retail experience centered on material, provenance, and craft.</p>
-              <p class="selected-work-card__outcome">Deliverable: one commerce identity applied across product and checkout.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--engineering"><span>Northgrid</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Logistics</span>
-              <h3 class="selected-work-card__title">Give dispatch teams a clear view of every shipment.</h3>
-              <p class="selected-work-card__description">Route planning and exception handling for a distributed fleet.</p>
-              <p class="selected-work-card__outcome">Deliverable: one dispatch interface for routes, status, and exceptions.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--systems"><span>Solace Pay</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Financial technology</span>
-              <h3 class="selected-work-card__title">Make everyday payments feel clear and secure.</h3>
-              <p class="selected-work-card__description">A payment flow that makes balances, confirmation, and recovery easy to follow.</p>
-              <p class="selected-work-card__outcome">Deliverable: one checkout flow with explicit pending, success, and error states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--brand"><span>Helio Cloud</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Cloud infrastructure</span>
-              <h3 class="selected-work-card__title">Turn infrastructure signals into confident next steps.</h3>
-              <p class="selected-work-card__description">A monitoring surface for service health, deployments, and incident response.</p>
-              <p class="selected-work-card__outcome">Deliverable: one operations dashboard with reusable service states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--luminabio"><span>Lumina Bio</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Biotechnology</span>
-              <h3 class="selected-work-card__title">Make complex research easier to understand and act on.</h3>
-              <p class="selected-work-card__description">A patient and research portal for study discovery and readable results.</p>
-              <p class="selected-work-card__outcome">Deliverable: one accessible portal for research and patient journeys.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--nexusgrid"><span>NexusGrid</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Operations software</span>
-              <h3 class="selected-work-card__title">Keep distributed teams aligned through every shift.</h3>
-              <p class="selected-work-card__description">A mobile-first workspace for routes, ownership, and operational handoffs.</p>
-              <p class="selected-work-card__outcome">Deliverable: three shift workflows for routes, handoffs, and exceptions.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--onda"><span>Onda Studio</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Creative studio</span>
-              <h3 class="selected-work-card__title">Give independent creative work a flexible editorial home.</h3>
-              <p class="selected-work-card__description">A portfolio system for presenting projects with a distinct point of view.</p>
-              <p class="selected-work-card__outcome">Deliverable: one identity and editorial system across three page types.</p>
-            </div>
-          </article>
-        </div>
-        <div class="gal-nav container-wide capability-shelf__controls">
-          <button type="button" class="carousel-paddle" data-gallery-prev aria-label="Previous capability">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button type="button" class="carousel-paddle" data-gallery-next aria-label="Next capability">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </section>
-
-      <section
-        id="chapter-interface"
-        class="hl anchor-target"
-        data-highlights
-        aria-label="Interface highlights gallery"
-      >
-        <div class="container-wide" style="margin-bottom: 32px">
-          <h2 class="editorial-headline">
-            <strong>A studio practice, captured frame by frame.</strong>
-            <span>Small decisions, considered all the way through.</span>
-          </h2>
-          <p class="section-lede" data-reveal="text">
-            Fragments of shipped work — the surfaces, the states, the small
-            decisions that most users will never notice, and every one of them
-            will feel.
-          </p>
-        </div>
-        <div
-          class="hl__track carousel-track"
-          data-highlights-track
-          aria-live="polite"
-        >
-          <article class="hl-card hl-card--full" data-reveal="card">
-            <div class="hl-card__media" data-reveal-media>
-              <div class="media-frame media-frame--16-9">
-                <span class="media-label">Vektoris · Design workspace</span>
-              </div>
-            </div>
-            <div class="hl-card__body">
-              <p class="badge">Interface</p>
-              <h3 class="hl-card__title">
-                A vector workspace that keeps every decision in view.
-              </h3>
-              <p class="hl-card__sub">
-                Precise canvas controls, shared assets, and a review surface
-                designed for distributed creative teams.
-              </p>
-            </div>
-          </article>
-          <article class="hl-card hl-card--medium" data-reveal="card">
-            <div class="hl-card__media" data-reveal-media>
-              <div class="media-frame media-frame--16-9">
-                <span class="media-label">Onda Studio · Portfolio</span>
-              </div>
-            </div>
-            <div class="hl-card__body">
-              <p class="badge">Creative</p>
-              <h3 class="hl-card__title">A portfolio with a clear point of view.</h3>
-              <p class="hl-card__sub">
-                Expressive type · disciplined pacing · a flexible project system.
-              </p>
-            </div>
-          </article>
-          <article class="hl-card hl-card--medium" data-reveal="card">
-            <div class="hl-card__media" data-reveal-media>
-              <div class="media-frame media-frame--16-9">
-                <span class="media-label">NexusGrid · Operations</span>
-              </div>
-            </div>
-            <div class="hl-card__body">
-              <p class="badge">Operations</p>
-              <h3 class="hl-card__title">
-                A mobile operations surface built for live work.
-              </h3>
-              <p class="hl-card__sub">
-                One-handed navigation · visible ownership · zero ambiguous states.
-              </p>
-            </div>
-          </article>
-          <article
-            class="hl-card hl-card--medium hl-card--media-only"
-            data-reveal="card"
-          >
-            <div class="hl-card__media" data-reveal-media>
-              <div class="media-frame media-frame--16-9">
-                <span class="media-label">Kinetik Labs · Motion study</span>
-              </div>
-            </div>
-          </article>
-        </div>
-        <div class="hl-footer container-wide carousel-controls">
-          <button
-            type="button"
-            class="carousel-paddle"
-            data-highlights-prev
-            aria-label="Previous highlight"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <div class="hl-capsule">
-            <button
-              type="button"
-              class="hl-capsule__play"
-              data-highlights-play
-              aria-label="Pause highlights autoplay"
-              aria-pressed="false"
-            >
-              <svg data-icon-pause viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-                <rect x="2" y="1.2" width="2.6" height="9.6" rx="0.5" />
-                <rect x="7.4" y="1.2" width="2.6" height="9.6" rx="0.5" />
-              </svg>
-              <svg data-icon-play viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
-                <path d="M3 1.5 10 6l-7 4.5z" />
-              </svg>
-            </button>
-            <div
-              class="hl-capsule__dots"
-              data-highlights-dots
-              role="tablist"
-              aria-label="Highlight pagination"
-            >
-              <button
-                class="hl-capsule__dot is-active"
-                data-highlights-dot
-                role="tab"
-                aria-selected="true"
-                aria-label="Highlight 1"
-              ></button>
-              <button
-                class="hl-capsule__dot"
-                data-highlights-dot
-                role="tab"
-                aria-selected="false"
-                aria-label="Highlight 2"
-              ></button>
-              <button
-                class="hl-capsule__dot"
-                data-highlights-dot
-                role="tab"
-                aria-selected="false"
-                aria-label="Highlight 3"
-              ></button>
-              <button
-                class="hl-capsule__dot"
-                data-highlights-dot
-                role="tab"
-                aria-selected="false"
-                aria-label="Highlight 4"
-              ></button>
-            </div>
-          </div>
-          <button
-            type="button"
-            class="carousel-paddle"
-            data-highlights-next
-            aria-label="Next highlight"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </section>
-
-      <section class="selected-work" data-selected-work aria-label="Selected work">
-        <div class="container-wide selected-work__header">
-          <h2 class="editorial-headline" data-reveal="text">
-            <strong>Work made to move things forward.</strong>
-            <span>Sixteen collaborations, from first principle to final detail.</span>
-          </h2>
-        </div>
-        <div class="selected-work__track carousel-track" data-selected-work-track>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual"><span>Vektoris</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Vector design platform</span>
-              <h3 class="selected-work-card__title"><a href="case-study.html">A vector workspace built for shared momentum.</a></h3>
-              <p class="selected-work-card__description">A precise editor and asset system for distributed design teams.</p>
-              <p class="selected-work-card__outcome">Deliverable: one responsive product surface across three viewports.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--onda"><span>Onda Studio</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Creative studio</span>
-              <h3 class="selected-work-card__title"><a href="work.html?category=brand">A studio identity with room to move.</a></h3>
-              <p class="selected-work-card__description">Brand direction, portfolio, and a flexible interface for independent projects.</p>
-              <p class="selected-work-card__outcome">Deliverable: one identity and editorial system across web and social.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--nexusgrid"><span>NexusGrid</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Operations platform</span>
-              <h3 class="selected-work-card__title"><a href="case-study.html?project=nexusgrid">A clearer view of distributed operations.</a></h3>
-              <p class="selected-work-card__description">Mobile-first tools for routes, handoffs, and operational exceptions.</p>
-              <p class="selected-work-card__outcome">Deliverable: one mobile workflow across route and shift states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--luminabio"><span>Lumina Bio</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Biotechnology</span>
-              <h3 class="selected-work-card__title"><a href="work.html?category=engineering">Complex research, made understandable.</a></h3>
-              <p class="selected-work-card__description">A patient and research portal for study discovery and clear results.</p>
-              <p class="selected-work-card__outcome">Deliverable: one accessible research interface with clear next actions.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--systems"><span>Solace Pay</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Fintech</span>
-              <h3 class="selected-work-card__title"><a href="work.html?category=interface">Payments without unnecessary friction.</a></h3>
-              <p class="selected-work-card__description">A trustworthy checkout and account system for everyday transactions.</p>
-              <p class="selected-work-card__outcome">Deliverable: one responsive payment flow with explicit error states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--brand"><span>Helio Cloud</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Cloud infrastructure</span>
-              <h3 class="selected-work-card__title"><a href="work.html?category=engineering">Infrastructure status in one calm view.</a></h3>
-              <p class="selected-work-card__description">Cloud monitoring and incident workflows designed for fast decisions.</p>
-              <p class="selected-work-card__outcome">Deliverable: one live operations dashboard and component system.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--motion"><span>Aurelia</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Luxury retail</span>
-              <h3 class="selected-work-card__title"><a href="work.html?category=brand">A polished identity for considered objects.</a></h3>
-              <p class="selected-work-card__description">Editorial commerce that makes material, craft, and provenance visible.</p>
-              <p class="selected-work-card__outcome">Deliverable: one commerce identity and responsive storefront.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--engineering"><span>Northgrid</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Logistics technology</span>
-              <h3 class="selected-work-card__title"><a href="services.html?pillar=engineering#capabilities">A control room for every shipment.</a></h3>
-              <p class="selected-work-card__description">Accessible route planning and exception workflows for moving fleets.</p>
-              <p class="selected-work-card__outcome">Deliverable: one production-ready dispatch interface.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual"><span>Kinetik Labs</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Motion software</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Make motion data useful to the people shaping it.</a></h3>
-              <p class="selected-work-card__description">A tactile workspace for exploring sessions, motion signals, and review notes.</p>
-              <p class="selected-work-card__outcome">Deliverable: one responsive dashboard and motion review toolkit.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--brand"><span>Monolith</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Enterprise infrastructure</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Make complex infrastructure feel legible.</a></h3>
-              <p class="selected-work-card__description">A modular interface for capacity, deployment, and system status.</p>
-              <p class="selected-work-card__outcome">Deliverable: one operational interface across three service states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--systems"><span>Arcform</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Architecture</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Present built work with more clarity and conviction.</a></h3>
-              <p class="selected-work-card__description">A portfolio for an architecture practice, balancing project imagery and detail.</p>
-              <p class="selected-work-card__outcome">Deliverable: one editorial portfolio across desktop and mobile.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--engineering"><span>Stratos</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Climate technology</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Turn atmospheric data into a clear operating picture.</a></h3>
-              <p class="selected-work-card__description">A monitoring dashboard for forecasts, alerts, and field teams.</p>
-              <p class="selected-work-card__outcome">Deliverable: one live data interface with documented alert states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--luminabio"><span>Veridian</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Environmental research</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Bring field evidence into one shared record.</a></h3>
-              <p class="selected-work-card__description">A publication and data system for research teams in the field and the lab.</p>
-              <p class="selected-work-card__outcome">Deliverable: one evidence archive with accessible reporting views.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--brand"><span>Coda Core</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Developer tools</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Make technical onboarding feel direct.</a></h3>
-              <p class="selected-work-card__description">A documentation-first portal for teams building with APIs.</p>
-              <p class="selected-work-card__outcome">Deliverable: one developer portal from navigation through examples.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--motion"><span>Altera</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Energy intelligence</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Turn energy scenarios into a practical planning tool.</a></h3>
-              <p class="selected-work-card__description">A calm interface for forecasts, resource decisions, and operational context.</p>
-              <p class="selected-work-card__outcome">Deliverable: one planning interface with reusable data states.</p>
-            </div>
-          </article>
-          <article class="selected-work-card">
-            <div class="selected-work-card__visual selected-work-card__visual--systems"><span>Quantix</span></div>
-            <div class="selected-work-card__copy">
-              <span class="selected-work-card__category">Quantitative analytics</span>
-              <h3 class="selected-work-card__title"><a href="work.html">Give dense analysis a calmer point of view.</a></h3>
-              <p class="selected-work-card__description">A responsive workspace for models, comparisons, and exceptions.</p>
-              <p class="selected-work-card__outcome">Deliverable: one analytical surface verified across three breakpoints.</p>
-            </div>
-          </article>
-        </div>
-        <div class="selected-work__controls container-wide shelf-controls">
-          <button type="button" class="carousel-paddle" data-selected-work-prev aria-label="Previous work card">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button type="button" class="carousel-paddle" data-selected-work-next aria-label="Next work card">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </section>
-
-      <section class="coupled-showcase section section--surface" data-coupled-shelf aria-label="Featured experiences and supporting systems">
-        <div class="container-wide">
-          <h2 class="editorial-headline" data-reveal="text">
-            <strong>Endless possibilities, carefully connected.</strong>
-            <span>Flagship experiences above. The systems behind them below.</span>
-          </h2>
-        </div>
-        <div class="coupled-track coupled-track--featured" data-coupled-track="feature" role="region" aria-label="Featured experiences" tabindex="0">
-          <a class="coupled-card coupled-card--featured coupled-card--vektoris" href="case-study.html">
-            <span class="coupled-card__category">Vector design</span>
-            <strong>Vektoris</strong>
-            <span class="coupled-card__description">A precise collaborative workspace for distributed design teams.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Motion software</span>
-            <strong>Kinetik Labs</strong>
-            <span class="coupled-card__description">An exploratory workspace for motion signals, sessions, and review.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Enterprise infrastructure</span>
-            <strong>Monolith</strong>
-            <span class="coupled-card__description">A modular control surface for capacity, deployment, and service health.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html?category=brand">
-            <span class="coupled-card__category">Luxury commerce</span>
-            <strong>Aurelia</strong>
-            <span class="coupled-card__description">An editorial storefront shaped around material, craft, and provenance.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Logistics</span>
-            <strong>Northgrid</strong>
-            <span class="coupled-card__description">Route planning and exception workflows for teams moving fleets.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Financial technology</span>
-            <strong>Solace Pay</strong>
-            <span class="coupled-card__description">A trustworthy payment journey with clear confirmation and recovery.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html?category=brand">
-            <span class="coupled-card__category">Architecture</span>
-            <strong>Arcform</strong>
-            <span class="coupled-card__description">An image-led portfolio that gives every built project room to breathe.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Cloud infrastructure</span>
-            <strong>Helio Cloud</strong>
-            <span class="coupled-card__description">Service health and incident context in one calm operations view.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Climate technology</span>
-            <strong>Stratos</strong>
-            <span class="coupled-card__description">Forecasts and field alerts designed for quick environmental decisions.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured coupled-card--nexusgrid" href="case-study.html?project=nexusgrid">
-            <span class="coupled-card__category">Operations</span>
-            <strong>NexusGrid</strong>
-            <span class="coupled-card__description">Clear routes, handoffs, and exception states for teams in motion.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Environmental research</span>
-            <strong>Veridian</strong>
-            <span class="coupled-card__description">A shared evidence archive for field researchers and public reporting.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Biotechnology</span>
-            <strong>Lumina Bio</strong>
-            <span class="coupled-card__description">Research discovery and patient information made approachable.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Developer tools</span>
-            <strong>Coda Core</strong>
-            <span class="coupled-card__description">A clear API learning surface with reusable examples and guidance.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Energy intelligence</span>
-            <strong>Altera</strong>
-            <span class="coupled-card__description">Scenario planning for resource decisions and energy operations.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured" href="work.html">
-            <span class="coupled-card__category">Quantitative analytics</span>
-            <strong>Quantix</strong>
-            <span class="coupled-card__description">A focused workspace for model comparison and analytical exceptions.</span>
-          </a>
-          <a class="coupled-card coupled-card--featured coupled-card--onda" href="work.html?category=brand">
-            <span class="coupled-card__category">Creative studio</span>
-            <strong>Onda Studio</strong>
-            <span class="coupled-card__description">An expressive portfolio and identity system built for independent work.</span>
-          </a>
-        </div>
-        <div class="coupled-track coupled-track--support" data-coupled-track="support" role="region" aria-label="Supporting systems" tabindex="0">
-          <a class="coupled-card coupled-card--support" href="services.html?pillar=systems#capabilities">
-            <span class="coupled-card__category">Design system</span>
-            <strong>Tokens that travel.</strong>
-            <span>Color, type, and space in one shared language.</span>
-          </a>
-          <a class="coupled-card coupled-card--support" href="labs.html">
-            <span class="coupled-card__category">Motion</span>
-            <strong>Three curves. One intent.</strong>
-            <span>Deceleration, morphing, and a quieter curtain.</span>
-          </a>
-          <a class="coupled-card coupled-card--support" href="services.html?pillar=systems#capabilities">
-            <span class="coupled-card__category">Components</span>
-            <strong>Patterns, not patches.</strong>
-            <span>Reusable interactions with meaningful states.</span>
-          </a>
-          <a class="coupled-card coupled-card--support" href="work.html?category=interface">
-            <span class="coupled-card__category">Responsive layout</span>
-            <strong>One surface, every screen.</strong>
-            <span>Content that adapts without losing its rhythm.</span>
-          </a>
-          <a class="coupled-card coupled-card--support" href="contact.html">
-            <span class="coupled-card__category">Accessibility</span>
-            <strong>Clear at every input.</strong>
-            <span>Keyboard, touch, and reduced motion belong in the brief.</span>
-          </a>
-          <a class="coupled-card coupled-card--support" href="labs.html">
-            <span class="coupled-card__category">Live preview</span>
-            <strong>Test the details.</strong>
-            <span>Change a token and see the interface respond.</span>
-          </a>
-        </div>
-        <div class="container-wide coupled-showcase__controls">
-          <button type="button" class="carousel-paddle" data-coupled-prev aria-label="Previous showcase cards">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button type="button" class="carousel-paddle" data-coupled-next aria-label="Next showcase cards">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
-        </div>
-      </section>
-
-      <section
-        id="chapter-systems"
-        class="section section--surface anchor-target"
-        aria-label="Why Studio Rikza"
-      >
-        <div class="container-wide">
-          <div class="section-header">
-            <p class="section-eyebrow">Why Studio Rikza</p>
-            <h2 class="section-title" data-reveal="text">
-              Four working principles we hold to.
-            </h2>
-            <p class="section-lede">
-              We are a small studio by design. What we ship is what we can
-              defend — the architecture, the type, the motion, and the diff.
-            </p>
-          </div>
-          <div class="xacc" data-xacc data-xacc-exclusive="true">
-            <div class="xacc__row" data-xacc-row>
-              <button
-                type="button"
-                class="xacc__trigger"
-                data-xacc-trigger
-                aria-expanded="true"
-                aria-controls="xacc-panel-1"
-              >
-                <span class="xacc__label"
-                  ><span class="xacc__title"
-                    >Design and engineering are one conversation.</span
-                  ><span class="xacc__sub"
-                    >No handoff. No translation loss.</span
-                  ></span
-                >
-                <span class="xacc__chev" aria-hidden="true"></span>
-              </button>
-              <div
-                class="xacc__panel"
-                data-xacc-panel
-                id="xacc-panel-1"
-                role="region"
-              >
-                <div class="xacc__panel-inner">
-                  <div class="xacc__panel-copy">
-                    The people who design the interface are the people who write
-                    the CSS. There is no clean handoff, no comp-to-code
-                    translation loss, and no place for a spec to quietly rot.
-                    Decisions ship as live code and are reviewed in the browser,
-                    not the deck.
-                  </div>
-                  <div class="xacc__visual">
-                    <div class="media-frame media-frame--16-9">
-                      <span class="media-label">Design → Code</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="xacc__row" data-xacc-row>
-              <button
-                type="button"
-                class="xacc__trigger"
-                data-xacc-trigger
-                aria-expanded="false"
-                aria-controls="xacc-panel-2"
-              >
-                <span class="xacc__label"
-                  ><span class="xacc__title"
-                    >Restraint is a feature, not a limitation.</span
-                  ><span class="xacc__sub"
-                    >Every pixel earns its place.</span
-                  ></span
-                >
-                <span class="xacc__chev" aria-hidden="true"></span>
-              </button>
-              <div
-                class="xacc__panel"
-                data-xacc-panel
-                id="xacc-panel-2"
-                role="region"
-              >
-                <div class="xacc__panel-inner">
-                  <div class="xacc__panel-copy">
-                    We use one accent color. One radius family. One easing
-                    vocabulary. Restraint is how surfaces stay legible at 10,000
-                    feet and quiet at 10 inches. Everything you remove is a
-                    decision you no longer have to defend six months from now.
-                  </div>
-                  <div class="xacc__visual">
-                    <div class="media-frame media-frame--16-9">
-                      <span class="media-label">Restraint</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="xacc__row" data-xacc-row>
-              <button
-                type="button"
-                class="xacc__trigger"
-                data-xacc-trigger
-                aria-expanded="false"
-                aria-controls="xacc-panel-3"
-              >
-                <span class="xacc__label"
-                  ><span class="xacc__title"
-                    >Motion is choreography, not decoration.</span
-                  ><span class="xacc__sub"
-                    >Timing is part of the spec.</span
-                  ></span
-                >
-                <span class="xacc__chev" aria-hidden="true"></span>
-              </button>
-              <div
-                class="xacc__panel"
-                data-xacc-panel
-                id="xacc-panel-3"
-                role="region"
-              >
-                <div class="xacc__panel-inner">
-                  <div class="xacc__panel-copy">
-                    Every transition in a Studio Rikza interface has a duration,
-                    an easing curve, and a reason. Nothing animates by default.
-                    Motion exists to explain spatial change, to signal
-                    causality, and to make the interface feel like a physical
-                    object rather than a rendering of one.
-                  </div>
-                  <div class="xacc__visual">
-                    <div class="media-frame media-frame--16-9">
-                      <span class="media-label">Choreography</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="xacc__row" data-xacc-row>
-              <button
-                type="button"
-                class="xacc__trigger"
-                data-xacc-trigger
-                aria-expanded="false"
-                aria-controls="xacc-panel-4"
-              >
-                <span class="xacc__label"
-                  ><span class="xacc__title"
-                    >Accessibility is not a review, it is the brief.</span
-                  ><span class="xacc__sub"
-                    >Ship it correct the first time.</span
-                  ></span
-                >
-                <span class="xacc__chev" aria-hidden="true"></span>
-              </button>
-              <div
-                class="xacc__panel"
-                data-xacc-panel
-                id="xacc-panel-4"
-                role="region"
-              >
-                <div class="xacc__panel-inner">
-                  <div class="xacc__panel-copy">
-                    Keyboard navigation, prefers-reduced-motion, correct ARIA,
-                    focus management, contrast, and reduced-motion fallbacks are
-                    scoped into the design — not bolted on at QA. If an
-                    interaction cannot survive a screen reader or a keyboard, we
-                    do not ship it.
-                  </div>
-                  <div class="xacc__visual">
-                    <div class="media-frame media-frame--16-9">
-                      <span class="media-label">Accessibility</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="cta-close" aria-label="Start a project">
-        <div class="cta-close__inner">
-          <p class="cta-close__eyebrow">Start a project · Q1 2026 openings</p>
-          <h2 class="cta-close__title">
-            If the product matters, we should talk.
-          </h2>
-          <p class="cta-close__lede">
-            Tell us what you are building. We take on a small number of
-            engagements each quarter — most begin with a two-week scope review,
-            no obligation.
-          </p>
-          <div class="cta-close__actions">
-            <a class="pill-btn pill-btn--solid" href="contact.html"
-              >Start a project</a
-            >
-            <a class="pill-btn pill-btn--outline" href="work.html"
-              >See the archive</a
-            >
-          </div>
-        </div>
-      </section>
+      <section class="home-principles" aria-label="Four working principles"><div class="home-principles__inner"><p class="home-principles__eyebrow">Studio Rikza · Principles</p><h2>Four working principles.</h2><div class="home-principles__grid"><article><span>01</span><h3>Native first.</h3><p>Use the platform well before adding another layer.</p></article><article><span>02</span><h3>Motion with purpose.</h3><p>Every transition helps people understand what changed.</p></article><article><span>03</span><h3>Performance is design.</h3><p>Keep the first useful surface fast, focused, and accessible.</p></article><article><span>04</span><h3>One source of truth.</h3><p>Carry tokens and intent from design through shipped code.</p></article></div></div></section>
     </main>
 
     <footer class="site-footer">
@@ -1262,7 +463,7 @@
               frontend engineering. Working since 2019.
             </p>
             <p class="footer-brand__meta">
-              Remote · New York · 40.7128° N<br />hello@studio-rikza.com
+              Jakarta, Indonesia · Remote Worldwide<br />hello@studio-rikza.com
             </p>
           </div>
           <div class="footer-col">
@@ -1270,7 +471,7 @@
             <ul role="list">
               <li><a href="work.html">Archive</a></li>
               <li><a href="case-study.html">Vektoris</a></li>
-              <li><a href="case-study.html">Onda Studio</a></li>
+              <li><a href="case-study.html?project=onda-studio">Onda Studio</a></li>
               <li><a href="case-study.html?project=nexusgrid">NexusGrid</a></li>
             </ul>
           </div>

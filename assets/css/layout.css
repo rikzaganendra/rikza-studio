@@ -64,7 +64,9 @@ a {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-height) + 16px);
+  scroll-padding-top: calc(
+    var(--nav-height) + var(--nav-subnav-height) + 16px
+  );
 }
 @media (prefers-reduced-motion: reduce) {
   html {
