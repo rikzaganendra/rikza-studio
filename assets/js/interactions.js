@@ -1419,6 +1419,156 @@
     });
   }
 
+  function initCinematicBanner() {
+    const section = document.querySelector("[data-film-section]");
+    const canvas = section?.querySelector("[data-film-canvas]");
+    const video = section?.querySelector("[data-film-video]");
+    const context = canvas?.getContext("2d");
+    if (!section || !canvas || !video || !context) return;
+
+    let visible = false;
+    let animationFrame = 0;
+    let width = 0;
+    let height = 0;
+    let streamReady = false;
+
+    function resizeCanvas() {
+      const bounds = section.getBoundingClientRect();
+      const scale = Math.min(window.devicePixelRatio || 1, 1.5);
+      width = Math.max(1, Math.round(bounds.width * scale));
+      height = Math.max(1, Math.round(bounds.height * scale));
+      canvas.width = width;
+      canvas.height = height;
+      if (prefersReduced()) drawFrame(0);
+    }
+
+    function drawFrame(timestamp) {
+      const ctx = context;
+      const shift = Math.sin(timestamp * 0.00012);
+      const background = ctx.createLinearGradient(0, 0, width, height);
+      background.addColorStop(0, "#080a0f");
+      background.addColorStop(0.52, "#15243b");
+      background.addColorStop(1, "#0c1119");
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, width, height);
+
+      const glowX = width * (0.72 + shift * 0.08);
+      const glowY = height * (0.34 + Math.cos(timestamp * 0.0001) * 0.08);
+      const glow = ctx.createRadialGradient(glowX, glowY, 8, glowX, glowY, width * 0.5);
+      glow.addColorStop(0, "rgba(80, 145, 210, 0.62)");
+      glow.addColorStop(0.45, "rgba(39, 81, 132, 0.25)");
+      glow.addColorStop(1, "rgba(9, 15, 25, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.save();
+      ctx.globalAlpha = 0.14;
+      ctx.strokeStyle = "#b9d8fa";
+      ctx.lineWidth = Math.max(1, width / 1800);
+      const grid = Math.max(38, width / 28);
+      for (let x = 0; x < width; x += grid) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += grid) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const centerX = width * 0.72 + shift * width * 0.025;
+      const centerY = height * 0.55;
+      [0.2, 0.32, 0.44].forEach((radius, index) => {
+        ctx.beginPath();
+        ctx.ellipse(centerX, centerY, width * radius, height * (radius * 0.55), shift * 0.12, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(205, 229, 255, ${0.22 - index * 0.045})`;
+        ctx.lineWidth = Math.max(1, width / 1500);
+        ctx.stroke();
+      });
+
+      const panelWidth = width * 0.22;
+      const panelHeight = height * 0.3;
+      const panelX = width * 0.58 - shift * width * 0.02;
+      const panelY = height * 0.34;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.08)";
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
+      ctx.lineWidth = Math.max(1, width / 1500);
+      ctx.beginPath();
+      ctx.roundRect(panelX, panelY, panelWidth, panelHeight, Math.max(10, width / 100));
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
+      for (let line = 0; line < 4; line += 1) {
+        ctx.fillRect(panelX + panelWidth * 0.1, panelY + panelHeight * (0.2 + line * 0.13), panelWidth * (0.5 + (line % 2) * 0.2), Math.max(2, height / 420));
+      }
+    }
+
+    function animate(timestamp) {
+      animationFrame = 0;
+      if (!visible || document.hidden || prefersReduced()) return;
+      drawFrame(timestamp);
+      animationFrame = requestAnimationFrame(animate);
+    }
+
+    function updateDimming() {
+      const bounds = section.getBoundingClientRect();
+      const sectionCenter = bounds.top + bounds.height / 2;
+      const maxDistance = Math.max(1, (window.innerHeight + bounds.height) / 2);
+      const distance = clamp(Math.abs(sectionCenter - window.innerHeight / 2) / maxDistance, 0, 1);
+      section.style.setProperty("--film-dim", (0.08 + distance * 0.37).toFixed(3));
+    }
+
+    function setVisible(nextVisible) {
+      visible = nextVisible;
+      if (animationFrame) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = 0;
+      }
+      if (!visible || document.hidden) {
+        video.pause();
+        return;
+      }
+      if (prefersReduced()) drawFrame(0);
+      else animationFrame = requestAnimationFrame(animate);
+      video.play().then(() => {
+        section.dataset.videoReady = "true";
+      }).catch((error) => {
+        if (error.name !== "AbortError") {
+          console.warn("[interactions] cinematic banner playback failed", error);
+        }
+      });
+    }
+
+    resizeCanvas();
+    try {
+      if (typeof canvas.captureStream === "function") {
+        video.muted = true;
+        video.srcObject = canvas.captureStream(24);
+        streamReady = true;
+      }
+    } catch (error) {
+      console.warn("[interactions] cinematic canvas stream unavailable", error);
+    }
+    if (!streamReady) video.hidden = true;
+
+    const observer = new IntersectionObserver(
+      (entries) => setVisible(entries[0]?.isIntersecting ?? false),
+      { threshold: 0.05 },
+    );
+    observer.observe(section);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) setVisible(false);
+      else if (section.getBoundingClientRect().bottom > 0 && section.getBoundingClientRect().top < window.innerHeight) setVisible(true);
+    });
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+    window.addEventListener("scroll", rafPassive(updateDimming), { passive: true });
+    updateDimming();
+  }
+
   /* ---------- 13. Hero, scroll reveal, and scrub motion ---------- */
   function initRevealEngine() {
     if (prefersReduced()) return;
@@ -1812,6 +1962,7 @@
       initBenchmark,
       initStickyCompare,
       initConfigurator,
+      initCinematicBanner,
       initRevealEngine,
     ].forEach((fn) => {
       try {

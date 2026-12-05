@@ -244,71 +244,81 @@
 
 
     <main id="main">
-      <section class="home-billboards" aria-label="Studio Rikza — featured work">
-        <article class="home-billboard home-billboard--dark" data-theme="dark">
-          <div class="home-billboard__copy">
-            <p class="home-billboard__eyebrow">Studio Rikza</p>
-            <h1 class="home-billboard__title">Interfaces that feel inevitable.</h1>
-            <p class="home-billboard__lede">Design, systems, and browser-native frontend engineering.</p>
-            <div class="home-billboard__actions"><a class="pill-btn pill-btn--solid" href="work.html">View work</a><a class="home-billboard__link" href="contact.html">Start a project <span aria-hidden="true">›</span></a></div>
+      <section class="home-mosaic" aria-label="Studio Rikza interface engineering">
+        <div class="home-mosaic__grid">
+          <div class="home-mosaic__tile home-mosaic__tile--canvas" aria-hidden="true">
+            <span class="mosaic-label">Vektoris · Shared canvas</span>
+            <div class="mosaic-canvas"><i></i><i></i><b></b></div>
           </div>
-          <div class="home-product home-product--vektoris" aria-label="Vektoris vector workspace preview">
-            <div class="home-product__topbar"><span>Vektoris</span><span>Canvas / Shared space</span><span>•••</span></div>
-            <div class="home-product__workspace"><aside><i></i><i></i><i></i><i></i></aside><div class="home-product__canvas"><span class="home-product__canvas-label">Launch system · v04</span><div class="home-product__art"><b></b><i></i><span></span></div><div class="home-product__canvas-footer"><span>Grid / 12 columns</span><span>Review ready</span></div></div><div class="home-product__inspector"><strong>Component</strong><span>Primary action</span><span>Spacing <b>16 px</b></span><span>Radius <b>22 px</b></span></div></div>
+          <div class="home-mosaic__tile home-mosaic__tile--system" aria-hidden="true">
+            <span class="mosaic-label">Design tokens</span>
+            <div class="mosaic-token-list"><i></i><i></i><i></i><i></i></div>
           </div>
-        </article>
-        <article class="home-billboard home-billboard--light" data-theme="light">
-          <div class="home-billboard__copy"><p class="home-billboard__eyebrow">NexusGrid · Operations</p><h2 class="home-billboard__title">Operations that stay clear at the edge of a shift.</h2><p class="home-billboard__lede">A mobile-first operations system for routes, handoffs, and exceptions.</p><a class="home-billboard__dark-link" href="case-study.html?project=nexusgrid">Explore the case study <span aria-hidden="true">›</span></a></div>
-          <div class="home-ops-dashboard" aria-label="NexusGrid operations dashboard preview"><div class="home-ops-dashboard__rail"><span>N</span><i></i><i></i><i></i></div><div class="home-ops-dashboard__main"><div class="home-ops-dashboard__head"><div><small>MONDAY, 12 MAY</small><strong>Good morning, Maya.</strong></div><span class="home-ops-dashboard__status">Shift live</span></div><div class="home-ops-dashboard__metrics"><div><small>Active routes</small><strong>18</strong><span>2 need attention</span></div><div><small>Handoffs</small><strong>06</strong><span>All teams aligned</span></div><div><small>Exceptions</small><strong>03</strong><span>1 urgent</span></div></div><div class="home-ops-dashboard__route"><div class="home-ops-dashboard__route-title"><strong>Route overview</strong><span>View all routes ↗</span></div><div class="home-ops-dashboard__map"><i></i><i></i><i></i><span></span><b>18 active</b></div></div></div></div>
-        </article>
-        <article class="home-billboard home-billboard--offwhite home-billboard--proof" data-theme="light">
-          <div class="home-billboard__copy">
-            <p class="home-billboard__eyebrow">Built around real decisions</p>
-            <h2 class="home-billboard__title">Faster pages. Higher trust.</h2>
-            <p class="home-billboard__lede">Every millisecond and every tap decides whether a visitor stays or leaves.</p>
+          <div class="home-mosaic__tile home-mosaic__tile--hero">
+            <p class="home-mosaic__eyebrow">Independent design &amp; engineering studio</p>
+            <h1>Interfaces engineered to perform.</h1>
+            <p>Clear product thinking, considered visual systems, and fast browser-native builds.</p>
+            <a class="pill-btn pill-btn--solid" href="work.html">Explore selected work <span aria-hidden="true">→</span></a>
+            <span class="home-mosaic__mark" aria-hidden="true">R</span>
           </div>
-          <div class="home-value-proof" data-value-proof>
-            <article class="value-proof-card">
-              <div class="value-proof-card__heading"><span>01 · Speed &amp; first impression</span><h3>Show the useful part first.</h3></div>
-              <div class="value-proof-toggle" role="group" aria-label="Compare page loading experience">
-                <button type="button" data-proof-speed="slow" aria-pressed="true">Bloated Template <small>3.4s</small></button>
-                <button type="button" data-proof-speed="fast" aria-pressed="false">Studio Rikza Build <small>0.6s</small></button>
-              </div>
-              <div class="proof-speed-preview" data-proof-speed-preview data-mode="slow" aria-live="polite">
-                <div class="proof-window__bar"><i></i><i></i><i></i><span>studio.example</span></div>
-                <div class="proof-speed-preview__screen">
-                  <div class="proof-speed-preview__loading" data-proof-loading><span class="proof-spinner" aria-hidden="true"></span><strong>Loading page…</strong><small>Waiting for scripts</small></div>
-                  <div class="proof-speed-preview__ready" data-proof-ready hidden><span>Product overview</span><strong>Everything you need, ready now.</strong><button type="button">Explore the product</button></div>
-                </div>
-                <p class="proof-speed-preview__status" data-proof-speed-status>Expected load: 3.4 seconds</p>
-              </div>
-              <p class="value-proof-card__copy">A slow first screen costs attention. We keep the build lean so visitors can start using the page sooner.</p>
-            </article>
-            <article class="value-proof-card">
-              <div class="value-proof-card__heading"><span>02 · Clarity &amp; conversion</span><h3>One clear next step.</h3></div>
-              <div class="value-proof-toggle" role="group" aria-label="Compare interface clarity">
-                <button type="button" data-proof-flow="cluttered" aria-pressed="true">Cluttered Interface</button>
-                <button type="button" data-proof-flow="focused" aria-pressed="false">Focused Flow</button>
-              </div>
-              <div class="proof-flow-preview" data-proof-flow-preview data-mode="cluttered" aria-live="polite">
-                <div class="proof-window__bar"><i></i><i></i><i></i><span>Choose your plan</span></div>
-                <div class="proof-flow-preview__screen">
-                  <div class="proof-flow-preview__clutter" data-proof-clutter><strong>Choose your plan</strong><div><button>Basic</button><button>Pro</button><button>Team</button><button>Enterprise</button></div><small>Compare · Learn more · Contact · FAQ · Settings</small></div>
-                  <div class="proof-flow-preview__focused" data-proof-focused hidden><span>Recommended plan</span><strong>Studio</strong><small>Everything you need to get started.</small><button type="button">Continue</button><a href="contact.html">Ask a question</a></div>
-                </div>
-              </div>
-              <p class="value-proof-card__copy">Clear choices reduce hesitation, helping more visitors complete a purchase or get in touch.</p>
-            </article>
+          <div class="home-mosaic__tile home-mosaic__tile--checkout" aria-hidden="true">
+            <span class="mosaic-label">Solace Pay · Checkout</span>
+            <div class="mosaic-checkout"><i></i><b></b><span>Payment confirmed</span></div>
           </div>
-        </article>
+          <div class="home-mosaic__tile home-mosaic__tile--routes" aria-hidden="true">
+            <span class="mosaic-label">NexusGrid · Live shift</span>
+            <div class="mosaic-route"><i></i><i></i><i></i><b>18 routes</b></div>
+          </div>
+          <div class="home-mosaic__tile home-mosaic__tile--identity" aria-hidden="true">
+            <span class="mosaic-label">AY PROJECT · Identity</span>
+            <strong>AY</strong>
+          </div>
+          <div class="home-mosaic__tile home-mosaic__tile--motion" aria-hidden="true">
+            <span class="mosaic-label">Motion study</span>
+            <div class="mosaic-motion"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="home-mosaic__tile home-mosaic__tile--commerce" aria-hidden="true">
+            <span class="mosaic-label">Commerce · Product detail</span>
+            <div class="mosaic-product"><b></b><i></i><i></i></div>
+          </div>
+          <div class="home-mosaic__tile home-mosaic__tile--code" aria-hidden="true">
+            <span class="mosaic-label">Native by default</span>
+            <code>&lt; 10 KB JS</code>
+          </div>
+        </div>
       </section>
-      <section class="home-split-grid" aria-label="Selected studio capabilities">
-        <article class="home-split-panel home-split-panel--light"><p class="home-split-panel__eyebrow">Aurelia · Identity</p><h2>A considered identity, from first glance to final detail.</h2><p>Brand language and an editorial commerce experience for a modern skincare house.</p><a href="case-study.html?project=aurelia">Explore Aurelia <span aria-hidden="true">›</span></a><div class="split-visual split-visual--aurelia" aria-hidden="true"><span>AURELIA</span><i></i></div></article>
-        <article class="home-split-panel home-split-panel--dark"><p class="home-split-panel__eyebrow">Kinetik Labs · Product</p><h2>Make complex motion feel simple.</h2><p>A live-session workspace that turns motion experiments into clear, reusable systems.</p><a href="case-study.html?project=kinetik-labs">Explore Kinetik Labs <span aria-hidden="true">›</span></a><div class="split-visual split-visual--kinetik" aria-hidden="true"><i></i><i></i><i></i><b>01:24</b></div></article>
-        <article class="home-split-panel home-split-panel--dark"><p class="home-split-panel__eyebrow">Helio Cloud · Systems</p><h2>Every service, in a clearer orbit.</h2><p>A responsive monitoring surface for cloud infrastructure and incident response.</p><a href="case-study.html?project=helio-cloud">Explore Helio Cloud <span aria-hidden="true">›</span></a><div class="split-visual split-visual--helio" aria-hidden="true"><span></span><span></span><span></span><i></i></div></article>
-        <article class="home-split-panel home-split-panel--light"><p class="home-split-panel__eyebrow">Playground Labs · Open experiments</p><h2>Small ideas, made tangible.</h2><p>Test real interface patterns, adjust the tokens, and inspect how each detail behaves.</p><a href="labs.html">Enter the playground <span aria-hidden="true">›</span></a><div class="split-visual split-visual--labs" aria-hidden="true"><span>Ease</span><span>Surface</span><span>Grid</span></div></article>
-        <article class="home-split-panel home-split-panel--light"><p class="home-split-panel__eyebrow">Transparent scope · Studio services</p><h2>Clear work. Clear investment.</h2><p>Three engagement models, defined deliverables, and a scope you can shape before we begin.</p><a href="services.html#pricing">Compare engagement tiers <span aria-hidden="true">›</span></a><div class="split-visual split-visual--scope" aria-hidden="true"><span>01</span><span>02</span><span>03</span></div></article>
-        <article class="home-split-panel home-split-panel--dark"><p class="home-split-panel__eyebrow">Onda Studio · Editorial</p><h2>A studio identity with room to move.</h2><p>An expressive portfolio system that connects a distinctive mark to a flexible editorial archive.</p><a href="case-study.html?project=onda-studio">Explore Onda Studio <span aria-hidden="true">›</span></a><div class="split-visual split-visual--onda" aria-hidden="true"><span>onda</span><i></i></div></article>
+
+      <section class="home-pillars" aria-label="Studio capabilities">
+        <div class="home-pillar-grid">
+          <article class="home-pillar home-pillar--interfaces">
+            <p class="home-pillar__eyebrow">Product design · Frontend</p>
+            <h2>Web &amp; Product Interfaces</h2>
+            <p>Fast, responsive product surfaces built around the decisions people need to make.</p>
+            <div class="home-pillar__visual home-pillar__visual--interface" aria-hidden="true"><span>Workspace overview</span><i></i><i></i><b>Ready to review</b></div>
+            <div class="home-pillar__actions"><a href="work.html?category=interface">Explore</a><a href="case-study.html?project=nexusgrid">Live Demo <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="home-pillar home-pillar--kits">
+            <p class="home-pillar__eyebrow">Vanilla HTML · CSS · JS</p>
+            <h2>Zero-Dependency UI Kits</h2>
+            <p>Small, accessible interface foundations that work with the browser—not against it.</p>
+            <div class="home-pillar__visual home-pillar__visual--kit" aria-hidden="true"><span>Button</span><span>Input</span><span>Dialog</span><i></i></div>
+            <div class="home-pillar__actions"><a href="labs.html">Explore</a><a href="labs.html">Enter Labs <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="home-pillar home-pillar--brand">
+            <p class="home-pillar__eyebrow">Identity · Editorial · Print</p>
+            <h2>Brand &amp; Print Systems</h2>
+            <p>A distinct visual language, carried consistently from the first mark to the final page.</p>
+            <div class="home-pillar__visual home-pillar__visual--brand" aria-hidden="true"><span>AY</span><i>PROJECT</i><b>Identity / 2026</b></div>
+            <div class="home-pillar__actions"><a href="work.html?category=brand">Explore</a><a href="case-study.html?project=ay-project">Live Demo <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="home-pillar home-pillar--overhaul">
+            <p class="home-pillar__eyebrow">Research · Rebuild · Refine</p>
+            <h2>Concept Rebuilds &amp; Overhauls</h2>
+            <p>We make complex flows easier to understand, then rebuild the interface to match.</p>
+            <div class="home-pillar__visual home-pillar__visual--overhaul" aria-hidden="true"><span>Before</span><i>→</i><b>After</b></div>
+            <div class="home-pillar__actions"><a href="work.html">Explore</a><a href="labs.html">Live Demo <span aria-hidden="true">↗</span></a></div>
+          </article>
+        </div>
       </section>
       <section class="logo-marquee" aria-label="Selected clients and partners">
         <div class="logo-track">
@@ -511,20 +521,20 @@
           <p class="section-lede">Six product surfaces, paired with the human reason to get them right.</p>
         </div>
         <div class="coupled-track coupled-track--featured" data-coupled-track="feature" role="region" aria-label="Product interface examples" tabindex="0">
-          <article class="coupled-card coupled-card--featured coupled-card--vektoris"><div class="coupled-ui coupled-ui--canvas"><span>Vektoris / Shared canvas</span><i></i><b>Launch system <small>Review ready</small></b></div><span class="coupled-card__category">Creative workspace</span><strong>One source for the latest work.</strong></article>
-          <article class="coupled-card coupled-card--featured coupled-card--solace"><div class="coupled-ui coupled-ui--checkout"><span>Order review</span><b>$148.00</b><i>Payment confirmed</i><small>Receipt sent to your email</small></div><span class="coupled-card__category">Solace Pay / Checkout</span><strong>Make the next payment step clear.</strong></article>
-          <article class="coupled-card coupled-card--featured coupled-card--nexusgrid"><div class="coupled-ui coupled-ui--field"><span>Shift overview</span><b>Route 08 <small>Assigned · Maya</small></b><i>Handoff due 14:30</i></div><span class="coupled-card__category">NexusGrid / Field operations</span><strong>Put the handoff in one glance.</strong></article>
-          <article class="coupled-card coupled-card--featured coupled-card--helio"><div class="coupled-ui coupled-ui--health"><span>Service health</span><b><i></i> API gateway <small>Operational</small></b><i></i> Database <small>Investigating</small></div><span class="coupled-card__category">Helio Cloud / Monitoring</span><strong>Show the signal and its owner.</strong></article>
-          <article class="coupled-card coupled-card--featured coupled-card--monolith"><div class="coupled-ui coupled-ui--system"><span>Component library</span><b>Button / Primary</b><i><small>Hover</small><small>Focus</small><small>Disabled</small></i></div><span class="coupled-card__category">Monolith / System patterns</span><strong>Make every state feel related.</strong></article>
-          <article class="coupled-card coupled-card--featured coupled-card--onda"><div class="coupled-ui coupled-ui--parity"><span>Design → browser</span><b>Space / 24px</b><i></i><small>Matched at 375 · 768 · 1260px</small></div><span class="coupled-card__category">Onda Studio / Design parity</span><strong>Keep the shipped interface true to intent.</strong></article>
+          <article class="coupled-card coupled-card--featured coupled-card--vektoris"><div class="coupled-ui coupled-ui--canvas"><span>Vektoris / Shared canvas</span><i></i><b>Launch system <small>Review ready</small></b></div><span class="coupled-card__category">Creative workspace</span><strong>One source for the latest work.</strong><a class="coupled-card__arrow" href="case-study.html?project=vektoris" aria-label="Explore Vektoris"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--featured coupled-card--solace"><div class="coupled-ui coupled-ui--checkout"><span>Order review</span><b>$148.00</b><i>Payment confirmed</i><small>Receipt sent to your email</small></div><span class="coupled-card__category">Solace Pay / Checkout</span><strong>Make the next payment step clear.</strong><a class="coupled-card__arrow" href="case-study.html?project=solace-pay" aria-label="Explore Solace Pay"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--featured coupled-card--nexusgrid"><div class="coupled-ui coupled-ui--field"><span>Shift overview</span><b>Route 08 <small>Assigned · Maya</small></b><i>Handoff due 14:30</i></div><span class="coupled-card__category">NexusGrid / Field operations</span><strong>Put the handoff in one glance.</strong><a class="coupled-card__arrow" href="case-study.html?project=nexusgrid" aria-label="Explore NexusGrid"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--featured coupled-card--helio"><div class="coupled-ui coupled-ui--health"><span>Service health</span><b><i></i> API gateway <small>Operational</small></b><i></i> Database <small>Investigating</small></div><span class="coupled-card__category">Helio Cloud / Monitoring</span><strong>Show the signal and its owner.</strong><a class="coupled-card__arrow" href="case-study.html?project=helio-cloud" aria-label="Explore Helio Cloud"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--featured coupled-card--monolith"><div class="coupled-ui coupled-ui--system"><span>Component library</span><b>Button / Primary</b><i><small>Hover</small><small>Focus</small><small>Disabled</small></i></div><span class="coupled-card__category">Monolith / System patterns</span><strong>Make every state feel related.</strong><a class="coupled-card__arrow" href="case-study.html?project=monolith" aria-label="Explore Monolith"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--featured coupled-card--onda"><div class="coupled-ui coupled-ui--parity"><span>Design → browser</span><b>Space / 24px</b><i></i><small>Matched at 375 · 768 · 1260px</small></div><span class="coupled-card__category">Onda Studio / Design parity</span><strong>Keep the shipped interface true to intent.</strong><a class="coupled-card__arrow" href="case-study.html?project=onda-studio" aria-label="Explore Onda Studio"><span aria-hidden="true">→</span></a></article>
         </div>
         <div class="coupled-track coupled-track--support" data-coupled-track="support" role="region" aria-label="User and business outcomes" tabindex="0">
-          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Speed</span><strong>Useful content, without the spinner.</strong><span>Fast first views keep people moving instead of waiting for a heavy interface.</span></article>
-          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Checkout recovery</span><strong>An error should not erase the order.</strong><span>Clear recovery steps help customers fix a payment and complete checkout.</span></article>
-          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Field navigation</span><strong>One-hand use matters on the move.</strong><span>Large targets and visible handoffs reduce missed steps in the field.</span></article>
-          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Faster decisions</span><strong>Put status beside the next action.</strong><span>People can respond to a service issue without hunting across dashboards.</span></article>
-          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Design systems</span><strong>Consistency lowers the cost of change.</strong><span>Shared components let teams improve a pattern once and use it everywhere.</span></article>
-          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Design-to-code parity</span><strong>Fewer surprises at handoff.</strong><span>Responsive tokens and browser checks keep the built result close to the agreed design.</span></article>
+          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Speed</span><strong>Useful content, without the spinner.</strong><span>Fast first views keep people moving instead of waiting for a heavy interface.</span><a class="coupled-card__arrow" href="services.html#pricing" aria-label="Explore our performance approach"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Checkout recovery</span><strong>An error should not erase the order.</strong><span>Clear recovery steps help customers fix a payment and complete checkout.</span><a class="coupled-card__arrow" href="case-study.html?project=solace-pay" aria-label="Explore Solace Pay"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Field navigation</span><strong>One-hand use matters on the move.</strong><span>Large targets and visible handoffs reduce missed steps in the field.</span><a class="coupled-card__arrow" href="case-study.html?project=nexusgrid" aria-label="Explore NexusGrid"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Faster decisions</span><strong>Put status beside the next action.</strong><span>People can respond to a service issue without hunting across dashboards.</span><a class="coupled-card__arrow" href="case-study.html?project=helio-cloud" aria-label="Explore Helio Cloud"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Design systems</span><strong>Consistency lowers the cost of change.</strong><span>Shared components let teams improve a pattern once and use it everywhere.</span><a class="coupled-card__arrow" href="case-study.html?project=monolith" aria-label="Explore Monolith"><span aria-hidden="true">→</span></a></article>
+          <article class="coupled-card coupled-card--support"><span class="coupled-card__category">Design-to-code parity</span><strong>Fewer surprises at handoff.</strong><span>Responsive tokens and browser checks keep the built result close to the agreed design.</span><a class="coupled-card__arrow" href="case-study.html?project=onda-studio" aria-label="Explore Onda Studio"><span aria-hidden="true">→</span></a></article>
         </div>
         <div class="coupled-showcase__controls" data-gallery-dock>
           <button type="button" class="carousel-paddle" data-coupled-prev aria-label="Previous paired cards"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
@@ -543,6 +553,16 @@
           </button>
           <button type="button" class="carousel-paddle" data-coupled-next aria-label="Next paired cards"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
         </div>
+      </section>
+
+      <section class="home-film" data-film-section aria-label="Crafted in Jakarta">
+        <canvas class="home-film__canvas" data-film-canvas aria-hidden="true"></canvas>
+        <video class="home-film__video" data-film-video autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <div class="home-film__copy">
+          <p>Studio Rikza · Jakarta, Indonesia</p>
+          <h2>Crafted in Jakarta.<br>Built for the web.</h2>
+        </div>
+        <a class="home-film__link" href="labs.html">Enter Studio Labs <span aria-hidden="true">↗</span></a>
       </section>
 
       <section class="home-principles" aria-label="Four working principles"><div class="home-principles__inner"><p class="home-principles__eyebrow">Studio Rikza · Principles</p><h2>Four working principles.</h2><div class="home-principles__grid"><article><span>01</span><h3>Native first.</h3><p>Use the platform well before adding another layer.</p></article><article><span>02</span><h3>Motion with purpose.</h3><p>Every transition helps people understand what changed.</p></article><article><span>03</span><h3>Performance is design.</h3><p>Keep the first useful surface fast, focused, and accessible.</p></article><article><span>04</span><h3>One source of truth.</h3><p>Carry tokens and intent from design through shipped code.</p></article></div></div></section>
