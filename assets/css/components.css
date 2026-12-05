@@ -1109,63 +1109,65 @@
 }
 
 /* ===================== 5. HIGHLIGHTS GALLERY ===================== */
-.marquee-viewport {
+.logo-marquee {
   position: relative;
   width: 100%;
   overflow: hidden;
   box-sizing: border-box;
-  padding: 36px 0;
+  padding: 28px 0;
   background: #fff;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   -webkit-mask-image: linear-gradient(
     to right,
-    transparent 0%,
-    #000 10%,
-    #000 90%,
-    transparent 100%
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
   );
   mask-image: linear-gradient(
     to right,
-    transparent 0%,
-    #000 10%,
-    #000 90%,
-    transparent 100%
+    transparent,
+    #000 12%,
+    #000 88%,
+    transparent
   );
 }
-.marquee-track {
+.logo-track {
   display: flex;
+  align-items: center;
   width: max-content;
-  gap: 64px;
+  gap: 56px;
   will-change: transform;
-  animation: marquee 34s linear infinite;
+  animation: marqueeScroll 52s linear infinite;
 }
-.marquee-half {
+.logo-set {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 64px;
-  padding-right: 64px;
+  gap: 56px;
 }
-.marquee-half--duplicate {
-  margin-left: -64px;
+.logo-item {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: #86868b;
+  transition: color 0.25s ease;
 }
-.marquee-name {
-  flex: 0 0 220px;
+.logo-item:hover {
   color: #1d1d1f;
-  opacity: 0.72;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  text-align: center;
-  white-space: nowrap;
 }
-@keyframes marquee {
+.logo-item svg {
+  display: block;
+  flex: 0 0 auto;
+}
+.logo-marquee:hover .logo-track {
+  animation-play-state: paused;
+}
+@keyframes marqueeScroll {
   from {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    transform: translate3d(calc(-50% - 28px), 0, 0);
   }
 }
 .hl {
@@ -1280,13 +1282,13 @@
   border-radius: 20px;
   background: #e8e8ed;
 }
-.selected-work-card__visual--atlas {
+.selected-work-card__visual--onda {
   background: #e5e9f1;
 }
-.selected-work-card__visual--kestrel {
+.selected-work-card__visual--nexusgrid {
   background: #e5eee9;
 }
-.selected-work-card__visual--lumen {
+.selected-work-card__visual--luminabio {
   background: #f0e9df;
 }
 .selected-work-card__visual span {
@@ -1405,16 +1407,16 @@
   font-size: 15px;
   line-height: 1.5;
 }
-.coupled-card--meridian {
+.coupled-card--vektoris {
   background: radial-gradient(80% 80% at 82% 18%, rgba(0, 113, 227, 0.42), transparent 62%), #1d1d1f;
 }
-.coupled-card--kestrel {
+.coupled-card--nexusgrid {
   background: radial-gradient(80% 80% at 80% 20%, rgba(48, 209, 88, 0.24), transparent 62%), #1d1d1f;
 }
-.coupled-card--atlas {
+.coupled-card--onda {
   background: radial-gradient(80% 80% at 82% 18%, rgba(181, 149, 255, 0.28), transparent 62%), #1d1d1f;
 }
-.coupled-card--lumen {
+.coupled-card--luminabio {
   background: radial-gradient(80% 80% at 82% 18%, rgba(255, 159, 10, 0.28), transparent 62%), #1d1d1f;
 }
 .coupled-card--support {
@@ -2429,7 +2431,7 @@
 
 /* ===================== REDUCED MOTION ===================== */
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
+  .logo-track {
     animation: none;
   }
   .ent-stage,

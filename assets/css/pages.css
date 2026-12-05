@@ -1628,55 +1628,55 @@
   max-width: 48ch;
   color: var(--text-secondary);
 }
-.case-kestrel {
+.case-nexusgrid {
   padding-top: calc(var(--nav-height) + 56px);
 }
-.case-kestrel__title {
+.case-nexusgrid__title {
   max-width: 17ch;
   font-size: clamp(40px, 6.4vw, 80px);
 }
-.case-kestrel__lede {
+.case-nexusgrid__lede {
   max-width: 62ch;
   font-size: 21px;
 }
-.case-kestrel__hero {
+.case-nexusgrid__hero {
   margin-top: 48px;
 }
-.case-kestrel__facts {
+.case-nexusgrid__facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
   padding-block: 32px;
   border-bottom: 1px solid var(--border-hairline);
 }
-.case-kestrel__facts div {
+.case-nexusgrid__facts div {
   display: grid;
   gap: 8px;
 }
-.case-kestrel__facts span {
+.case-nexusgrid__facts span {
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
 }
-.case-kestrel__facts strong {
+.case-nexusgrid__facts strong {
   font-size: 15px;
   font-weight: 600;
 }
-.case-kestrel__story {
+.case-nexusgrid__story {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(28px, 6vw, 80px);
   max-width: 1000px;
   margin: clamp(56px, 8vw, 96px) auto;
 }
-.case-kestrel__story h2 {
+.case-nexusgrid__story h2 {
   max-width: 16ch;
   margin-bottom: 16px;
   font-size: clamp(24px, 3vw, 36px);
   letter-spacing: -0.03em;
   line-height: 1.1;
 }
-.case-kestrel__story article > p:last-child {
+.case-nexusgrid__story article > p:last-child {
   color: var(--text-secondary);
   font-size: 16px;
   line-height: 1.6;
@@ -1740,10 +1740,10 @@
     min-height: 300px;
     height: 42vh;
   }
-  .case-kestrel__facts {
+  .case-nexusgrid__facts {
     grid-template-columns: 1fr;
   }
-  .case-kestrel__story {
+  .case-nexusgrid__story {
     grid-template-columns: 1fr;
   }
 }

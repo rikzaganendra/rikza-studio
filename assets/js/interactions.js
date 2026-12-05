@@ -1173,11 +1173,11 @@
 
   function initCaseStudyRoute() {
     const page = document.querySelector("[data-case-study-page]");
-    const caseStudy = page?.querySelector("[data-case-kestrel]");
+    const caseStudy = page?.querySelector("[data-case-nexusgrid]");
     if (!page || !caseStudy) return;
     if (
       new URLSearchParams(window.location.search).get("project")?.toLowerCase() !==
-      "kestrel"
+      "nexusgrid"
     )
       return;
 
@@ -1188,12 +1188,12 @@
     const localNav = document.querySelector(".subnav-local");
     if (localNav) localNav.hidden = true;
 
-    document.title = "Kestrel — Case Study — Studio Rikza";
+    document.title = "NexusGrid — Case Study — Studio Rikza";
     const description = document.querySelector('meta[name="description"]');
     if (description)
       description.setAttribute(
         "content",
-        "Kestrel — a mobile-first operations case study from Studio Rikza, focused on clear routes, handoffs, and exception states.",
+        "NexusGrid — a mobile-first operations case study from Studio Rikza, focused on clear routes, handoffs, and exception states.",
       );
   }
 
