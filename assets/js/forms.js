@@ -288,7 +288,6 @@
       form
         .querySelectorAll('input[type="radio"]')
         .forEach((r) => r.removeAttribute("aria-invalid"));
-      updateSummary(form);
     });
   }
 
