@@ -1224,7 +1224,7 @@
   border-radius: 0;
   transition: transform 500ms var(--ease-decelerate);
 }
-.hl-card:hover .hl-card__media .media-frame {
+a.hl-card:hover .hl-card__media .media-frame {
   transform: scale(1.03);
 }
 .hl-card__body {
@@ -1296,10 +1296,14 @@
   background: #e8e8ed;
   color: #1d1d1f;
   text-decoration: none;
-  transition: transform 320ms var(--ease-decelerate);
+  transition:
+    transform 450ms var(--ease-card-hover),
+    box-shadow 450ms var(--ease-card-hover);
+  box-shadow: var(--shadow-card-rest);
 }
 .selected-work-card__visual:hover {
   transform: scale(1.014);
+  box-shadow: var(--shadow-card-hover);
 }
 .selected-work-card__visual > span {
   justify-self: start;
@@ -1500,12 +1504,14 @@
   scroll-snap-align: start;
   transition:
     filter var(--dur-fast) var(--ease-morph),
-    transform 320ms var(--ease-decelerate);
+    transform 450ms var(--ease-card-hover),
+    box-shadow 450ms var(--ease-card-hover);
+  box-shadow: var(--shadow-card-rest);
 }
 a.coupled-card:hover {
   filter: brightness(1.08);
   transform: scale(1.014);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-card-hover);
 }
 .coupled-card strong {
   max-width: 12ch;

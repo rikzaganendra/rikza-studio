@@ -216,6 +216,17 @@
 .footer-col a:hover {
   color: var(--accent-blue);
 }
+.footer-status {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.footer-status::first-letter {
+  color: #30d158;
+}
+body[data-page="labs"] .footer-status {
+  color: #a1a1a6;
+}
 .footer-meta {
   padding-top: 24px;
   border-top: 1px solid var(--border-hairline);
@@ -2240,8 +2251,7 @@
     background-color var(--dur-fast) var(--ease-morph),
     color var(--dur-fast) var(--ease-morph);
 }
-.page-subnav__cta:hover,
-.project-card__details:hover {
+.page-subnav__cta:hover {
   transform: scale(1.035);
 }
 .split-visual {
@@ -2325,6 +2335,32 @@
 .home-principles__grid article {
   padding-top: 18px;
   border-top: 1px solid #d2d2d7;
+}
+
+.value-proof-card,
+.labs-sandbox,
+.labs-test-card,
+.labs-craft-card,
+.home-principles__grid article,
+.standard-card,
+.case-system-card,
+.work-spotlight,
+.tier-card {
+  transform: none;
+  transition-property: border-color, background-color, color;
+}
+
+.value-proof-card:hover,
+.labs-sandbox:hover,
+.labs-test-card:hover,
+.labs-craft-card:hover,
+.home-principles__grid article:hover,
+.standard-card:hover,
+.case-system-card:hover,
+.work-spotlight:hover,
+.tier-card:hover {
+  transform: none;
+  box-shadow: none;
 }
 .home-principles__grid article > span {
   color: #86868b;
@@ -2463,9 +2499,15 @@
   overflow: hidden;
   border-radius: 22px;
   background: #f5f5f7;
-  transition: transform 220ms var(--ease-decelerate);
+  box-shadow: var(--shadow-card-rest);
+  transition:
+    transform 450ms var(--ease-card-hover),
+    box-shadow 450ms var(--ease-card-hover);
 }
-.project-card:hover { transform: scale(1.012); }
+.project-card:hover {
+  transform: scale(1.014);
+  box-shadow: var(--shadow-card-hover);
+}
 .project-card[hidden] { display: none !important; }
 .project-card__link { display: block; height: 100%; }
 .project-card__visual {
@@ -2640,13 +2682,13 @@
   background: #fff;
   color: #1d1d1f;
   text-decoration: none;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
-  transition: transform .45s cubic-bezier(.25, .1, .25, 1), box-shadow .45s cubic-bezier(.25, .1, .25, 1);
+  box-shadow: var(--shadow-card-rest);
+  transition: transform .45s var(--ease-card-hover), box-shadow .45s var(--ease-card-hover);
 }
 .next-project__card:hover,
 .next-project__card:focus-visible {
   transform: scale(1.014);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .04);
+  box-shadow: var(--shadow-card-hover);
 }
 .next-project__card:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; }
 .next-project__preview {
@@ -2852,7 +2894,7 @@
   grid-auto-flow: row dense;
   align-items: stretch;
 }
-.project-card { box-shadow: 0 2px 12px rgba(0, 0, 0, .04); transition: transform .45s cubic-bezier(.25, .1, .25, 1), box-shadow .45s cubic-bezier(.25, .1, .25, 1); }
+.project-card { box-shadow: var(--shadow-card-rest); transition: transform .45s var(--ease-card-hover), box-shadow .45s var(--ease-card-hover); }
 .project-card:nth-child(1) { grid-column: span 6; }
 .project-card:nth-child(1) .project-card__link { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
 .project-card:nth-child(2),
@@ -2866,11 +2908,10 @@
 .project-card:nth-child(15) { grid-column: span 2; }
 .project-card:nth-child(16) { grid-column: span 6; }
 .project-card:nth-child(1) .project-card__visual { min-height: 100%; }
-.project-card:hover { transform: scale(1.014); box-shadow: 0 12px 32px rgba(0, 0, 0, .08), 0 2px 6px rgba(0, 0, 0, .04); }
-.project-card__visual { overflow: hidden; transition: transform .45s cubic-bezier(.25, .1, .25, 1); }
+.project-card:hover { transform: scale(1.014); box-shadow: var(--shadow-card-hover); }
+.project-card__visual { overflow: hidden; transition: transform .45s var(--ease-card-hover); }
 .project-card:hover .project-card__visual { transform: scale(1.03); }
-.project-card__details { transition: transform .45s cubic-bezier(.25, .1, .25, 1), background-color .25s ease, color .25s ease; }
-.project-card__details:hover { transform: scale(1.014); }
+.project-card__details { transition: background-color .25s ease, color .25s ease; }
 
 .coupled-showcase { position: relative; overflow: clip; }
 .coupled-showcase [data-coupled-track] {
