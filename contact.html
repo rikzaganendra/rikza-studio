@@ -210,22 +210,22 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Navigate</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 0">
+            <li>
               <a href="work.html">Work</a>
             </li>
-            <li style="--i: 1">
+            <li>
               <a href="services.html">Capabilities</a>
             </li>
-            <li style="--i: 2">
+            <li>
               <a href="about.html">Studio</a>
             </li>
-            <li style="--i: 3">
+            <li>
               <a href="labs.html">Labs</a>
             </li>
-            <li style="--i: 4">
+            <li>
               <a href="careers.html">Careers</a>
             </li>
-            <li style="--i: 5">
+            <li>
               <a href="contact.html">Contact</a>
             </li>
           </ul>
@@ -233,7 +233,7 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Begin</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 6">
+            <li>
               <a href="contact.html">Start a project <small>→</small></a>
             </li>
           </ul>
@@ -260,7 +260,7 @@
         class="section section--flush-top"
         aria-label="Project intake form"
       >
-        <div class="container-wide" style="max-width: 820px">
+        <div class="container-wide contact-form-width">
           <form class="intake-form" id="intakeForm" novalidate>
             <input type="hidden" name="product" value="" />
             <input type="hidden" name="license" value="" />
@@ -477,13 +477,9 @@
             </div>
             <p
               id="intakeSuccess"
+              class="intake-success"
               aria-live="polite"
-              style="
-                display: none;
-                font-size: 14px;
-                color: var(--accent-green);
-                margin-top: 16px;
-              "
+              hidden
             >
               Thanks — your brief has been recorded. We will reply within two
               business days.
@@ -493,7 +489,7 @@
       </section>
 
       <section class="section section--surface" aria-label="Direct contact">
-        <div class="container-wide" style="max-width: 820px">
+        <div class="container-wide contact-form-width">
           <p class="section-eyebrow">Direct contact</p>
           <h2 class="section-title">Prefer email?</h2>
           <p class="section-lede">

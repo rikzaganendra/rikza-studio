@@ -211,22 +211,22 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Navigate</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 0">
+            <li>
               <a href="work.html">Work</a>
             </li>
-            <li style="--i: 1">
+            <li>
               <a href="services.html">Capabilities</a>
             </li>
-            <li style="--i: 2">
+            <li>
               <a href="about.html">Studio</a>
             </li>
-            <li style="--i: 3">
+            <li>
               <a href="labs.html">Labs</a>
             </li>
-            <li style="--i: 4">
+            <li>
               <a href="careers.html">Careers</a>
             </li>
-            <li style="--i: 5">
+            <li>
               <a href="contact.html">Contact</a>
             </li>
           </ul>
@@ -234,7 +234,7 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Begin</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 6">
+            <li>
               <a href="contact.html">Start a project <small>→</small></a>
             </li>
           </ul>
@@ -244,46 +244,63 @@
 
 
     <main id="main">
-      <section class="home-mosaic" aria-label="Studio Rikza interface engineering">
-        <div class="home-mosaic__grid">
-          <div class="home-mosaic__tile home-mosaic__tile--canvas" aria-hidden="true">
-            <span class="mosaic-label">Vektoris · Shared canvas</span>
-            <div class="mosaic-canvas"><i></i><i></i><b></b></div>
+      <section class="home-product-stage" data-home-product-stage aria-label="Studio Rikza product interface showcase">
+        <div class="home-product-stage__intro">
+          <h1>Interfaces that perform.</h1>
+          <p>Clear product thinking, considered visual systems, and fast browser-native builds.</p>
+          <div class="home-product-stage__actions">
+            <a class="pill-btn pill-btn--solid" href="contact.html">Start a project</a>
+            <a class="home-product-stage__secondary" href="work.html">Explore selected work <span aria-hidden="true">›</span></a>
           </div>
-          <div class="home-mosaic__tile home-mosaic__tile--system" aria-hidden="true">
-            <span class="mosaic-label">Design tokens</span>
-            <div class="mosaic-token-list"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="home-product-stage__frame" data-active-view="vektoris">
+          <div class="home-product-stage__toolbar">
+            <div class="home-product-stage__switcher" role="group" aria-label="Preview a selected project">
+              <button type="button" data-home-stage-tab="vektoris" aria-pressed="true">Vektoris</button>
+              <button type="button" data-home-stage-tab="nexusgrid" aria-pressed="false">NexusGrid</button>
+              <button type="button" data-home-stage-tab="solace" aria-pressed="false">Solace Pay</button>
+            </div>
           </div>
-          <div class="home-mosaic__tile home-mosaic__tile--hero">
-            <p class="home-mosaic__eyebrow">Independent design &amp; engineering studio</p>
-            <h1>Interfaces engineered to perform.</h1>
-            <p>Clear product thinking, considered visual systems, and fast browser-native builds.</p>
-            <a class="pill-btn pill-btn--solid" href="work.html">Explore selected work <span aria-hidden="true">→</span></a>
-            <span class="home-mosaic__mark" aria-hidden="true">R</span>
-          </div>
-          <div class="home-mosaic__tile home-mosaic__tile--checkout" aria-hidden="true">
-            <span class="mosaic-label">Solace Pay · Checkout</span>
-            <div class="mosaic-checkout"><i></i><b></b><span>Payment confirmed</span></div>
-          </div>
-          <div class="home-mosaic__tile home-mosaic__tile--routes" aria-hidden="true">
-            <span class="mosaic-label">NexusGrid · Live shift</span>
-            <div class="mosaic-route"><i></i><i></i><i></i><b>18 routes</b></div>
-          </div>
-          <div class="home-mosaic__tile home-mosaic__tile--identity" aria-hidden="true">
-            <span class="mosaic-label">AY PROJECT · Identity</span>
-            <strong>AY</strong>
-          </div>
-          <div class="home-mosaic__tile home-mosaic__tile--motion" aria-hidden="true">
-            <span class="mosaic-label">Motion study</span>
-            <div class="mosaic-motion"><i></i><i></i><i></i><i></i></div>
-          </div>
-          <div class="home-mosaic__tile home-mosaic__tile--commerce" aria-hidden="true">
-            <span class="mosaic-label">Commerce · Product detail</span>
-            <div class="mosaic-product"><b></b><i></i><i></i></div>
-          </div>
-          <div class="home-mosaic__tile home-mosaic__tile--code" aria-hidden="true">
-            <span class="mosaic-label">Native by default</span>
-            <code>&lt; 10 KB JS</code>
+          <div class="home-product-stage__viewport">
+            <article class="home-product-stage__panel" data-home-stage-panel="vektoris" aria-label="Vektoris shared design workspace">
+              <div class="home-app home-app--vektoris">
+                <header class="home-app__topbar"><span class="home-app__brand"><b>V</b> Vektoris</span><span class="home-app__breadcrumb">Workspace / Spring identity</span><span class="home-app__top-action">Share canvas</span></header>
+                <div class="home-app__layout">
+                  <aside class="home-app__sidebar"><span class="home-app__workspace-name">Studio workspace</span><nav aria-label="Vektoris workspace"><span class="is-current">Canvas</span><span>Projects</span><span>Shared with me</span><span>Archive</span></nav><span class="home-app__sidebar-note">Recent projects</span><span class="home-app__project-link">Spring identity</span><span class="home-app__project-link">Field notes</span></aside>
+                  <div class="home-app__content">
+                    <div class="home-app__page-heading"><div><h2>Spring identity</h2><p>Brand direction · Updated 12 minutes ago</p></div><span class="home-app__avatar-stack"><i>AL</i><i>MK</i><i>+2</i></span></div>
+                    <div class="home-app__canvas">
+                      <div class="home-app__canvas-heading"><span>Campaign canvas</span><span>100%</span></div>
+                      <div class="home-app__artboard"><span>FIELD NOTES&nbsp; / &nbsp;CAMPAIGN</span><strong>Make room<br>for wonder.</strong><i>VISUAL SYSTEM — CONCEPT A</i></div>
+                      <div class="home-app__canvas-footer"><span>12 assets</span><span>3 comments</span><span>Ready for review</span></div>
+                    </div>
+                  </div>
+                  <aside class="home-app__inspector"><h3>Selected layer</h3><strong>Headline / Primary</strong><span>Typography</span><div class="home-app__inspector-swatch"></div><span>Color · Ink / 900</span><div class="home-app__inspector-line"></div><span>Spacing</span><b>24 px</b></aside>
+                </div>
+              </div>
+            </article>
+            <article class="home-product-stage__panel" data-home-stage-panel="nexusgrid" aria-label="NexusGrid operations dashboard" hidden>
+              <div class="home-app home-app--nexusgrid">
+                <header class="home-app__topbar"><span class="home-app__brand"><b>N</b> NexusGrid</span><span class="home-app__breadcrumb">Operations / Shift overview</span><span class="home-app__top-action">Export report</span></header>
+                <div class="home-app__layout">
+                  <aside class="home-app__sidebar"><span class="home-app__workspace-name">North district</span><nav aria-label="NexusGrid operations"><span class="is-current">Overview</span><span>Live routes</span><span>Team</span><span>Reports</span></nav><span class="home-app__sidebar-note">Shift lead</span><span class="home-app__project-link">Maya Chen · Online</span></aside>
+                  <div class="home-app__content">
+                    <div class="home-app__page-heading"><div><h2>Shift overview</h2><p>Tuesday, 18 August · Day shift</p></div><span class="home-app__status"><i></i> All systems operational</span></div>
+                    <div class="home-app__metrics"><div><span>Active routes</span><strong>18</strong><small>Across 4 zones</small></div><div><span>On schedule</span><strong>94%</strong><small>+6% this week</small></div><div><span>Open handoffs</span><strong>03</strong><small>Next due 14:30</small></div></div>
+                    <div class="home-app__table"><div class="home-app__table-heading"><strong>Route activity</strong><span>View all routes&nbsp; →</span></div><div><i class="home-app__route-dot"></i><strong>Route 08</strong><span>Central district</span><b>In progress</b></div><div><i class="home-app__route-dot home-app__route-dot--amber"></i><strong>Route 12</strong><span>East district</span><b>Handoff due</b></div><div><i class="home-app__route-dot"></i><strong>Route 16</strong><span>West district</span><b>In progress</b></div></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="home-product-stage__panel" data-home-stage-panel="solace" aria-label="Solace Pay checkout experience" hidden>
+              <div class="home-app home-app--solace">
+                <header class="home-app__topbar"><span class="home-app__brand"><b>S</b> Solace Pay</span><span class="home-app__breadcrumb">Secure checkout</span><span class="home-app__top-action">Help</span></header>
+                <div class="home-app__checkout">
+                  <div class="home-app__checkout-form"><span class="home-app__checkout-step">Order · Delivery · Payment</span><h2>Payment details</h2><p>Complete your purchase securely.</p><div class="home-app__field"><span>Cardholder name</span><b>Alex Morgan</b></div><div class="home-app__field"><span>Card number</span><b>•••• &nbsp; •••• &nbsp; •••• &nbsp; 4829</b></div><div class="home-app__field-row"><div class="home-app__field"><span>Expiry</span><b>08 / 28</b></div><div class="home-app__field"><span>Security code</span><b>•••</b></div></div><span class="home-app__pay-action">Pay $148.00</span><span class="home-app__secure-note">Encrypted payment · Your details stay protected</span></div>
+                  <aside class="home-app__order"><span>Order summary</span><h3>Everyday carry set</h3><p>Canvas tote · Graphite</p><div><span>Subtotal</span><b>$132.00</b></div><div><span>Delivery</span><b>$16.00</b></div><div class="home-app__order-total"><span>Total</span><b>$148.00</b></div><span class="home-app__order-note">Free returns within 30 days</span></aside>
+                </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -291,28 +308,24 @@
       <section class="home-pillars" aria-label="Studio capabilities">
         <div class="home-pillar-grid">
           <article class="home-pillar home-pillar--interfaces">
-            <p class="home-pillar__eyebrow">Product design · Frontend</p>
             <h2>Web &amp; Product Interfaces</h2>
             <p>Fast, responsive product surfaces built around the decisions people need to make.</p>
             <div class="home-pillar__visual home-pillar__visual--interface" aria-hidden="true"><span>Workspace overview</span><i></i><i></i><b>Ready to review</b></div>
             <div class="home-pillar__actions"><a href="work.html?category=interface">Explore</a><a href="case-study.html?project=nexusgrid">Live Demo <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="home-pillar home-pillar--kits">
-            <p class="home-pillar__eyebrow">Vanilla HTML · CSS · JS</p>
             <h2>Zero-Dependency UI Kits</h2>
             <p>Small, accessible interface foundations that work with the browser—not against it.</p>
             <div class="home-pillar__visual home-pillar__visual--kit" aria-hidden="true"><span>Button</span><span>Input</span><span>Dialog</span><i></i></div>
             <div class="home-pillar__actions"><a href="labs.html">Explore</a><a href="labs.html">Enter Labs <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="home-pillar home-pillar--brand">
-            <p class="home-pillar__eyebrow">Identity · Editorial · Print</p>
             <h2>Brand &amp; Print Systems</h2>
             <p>A distinct visual language, carried consistently from the first mark to the final page.</p>
             <div class="home-pillar__visual home-pillar__visual--brand" aria-hidden="true"><span>AY</span><i>PROJECT</i><b>Identity / 2026</b></div>
             <div class="home-pillar__actions"><a href="work.html?category=brand">Explore</a><a href="case-study.html?project=ay-project">Live Demo <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="home-pillar home-pillar--overhaul">
-            <p class="home-pillar__eyebrow">Research · Rebuild · Refine</p>
             <h2>Concept Rebuilds &amp; Overhauls</h2>
             <p>We make complex flows easier to understand, then rebuild the interface to match.</p>
             <div class="home-pillar__visual home-pillar__visual--overhaul" aria-hidden="true"><span>Before</span><i>→</i><b>After</b></div>
@@ -470,53 +483,61 @@
       </section>
       <section class="selected-work" data-selected-work aria-label="Selected work">
         <div class="container-wide selected-work__header">
-          <p class="section-eyebrow">Selected work · 8 projects</p>
           <h2 class="section-title">Useful interfaces for real decisions.</h2>
           <p class="section-lede">Focused product systems that remove friction from everyday work.</p>
         </div>
         <div class="selected-work__track carousel-track" data-selected-work-track role="region" aria-label="Selected projects" tabindex="0">
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--vektoris" href="case-study.html?project=vektoris" aria-label="View Vektoris case study"><span>Vektoris</span><i></i><b>Canvas · Shared assets · Review</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Creative software</p><h3 class="selected-work-card__title"><a href="case-study.html?project=vektoris">Keep every design decision in one workspace.</a></h3><p class="selected-work-card__description">Creative teams find the latest approved asset without duplicate files or scattered review notes.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=vektoris">Keep every design decision in one workspace.</a></h3><p class="selected-work-card__description">Creative teams find the latest approved asset without duplicate files or scattered review notes.</p><a class="selected-work-card__case-link" href="case-study.html?project=vektoris">View case study <span aria-hidden="true">›</span></a></div>
           </article>
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--nexusgrid" href="case-study.html?project=nexusgrid" aria-label="View NexusGrid case study"><span>NexusGrid</span><i></i><b>Routes 18 · Handoffs 06 · Alerts 03</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Operations</p><h3 class="selected-work-card__title"><a href="case-study.html?project=nexusgrid">Give each shift a clear next action.</a></h3><p class="selected-work-card__description">Route ownership and exceptions stay visible, so field teams can hand work over without losing context.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=nexusgrid">Give each shift a clear next action.</a></h3><p class="selected-work-card__description">Route ownership and exceptions stay visible, so field teams can hand work over without losing context.</p><a class="selected-work-card__case-link" href="case-study.html?project=nexusgrid">View case study <span aria-hidden="true">›</span></a></div>
           </article>
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--solace" href="case-study.html?project=solace-pay" aria-label="View Solace Pay case study"><span>Solace Pay</span><i></i><b>Review → Confirmed</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Fintech</p><h3 class="selected-work-card__title"><a href="case-study.html?project=solace-pay">Make payment errors recoverable.</a></h3><p class="selected-work-card__description">Clear totals and direct retry guidance help customers complete checkout without starting over.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=solace-pay">Make payment errors recoverable.</a></h3><p class="selected-work-card__description">Clear totals and direct retry guidance help customers complete checkout without starting over.</p><a class="selected-work-card__case-link" href="case-study.html?project=solace-pay">View case study <span aria-hidden="true">›</span></a></div>
           </article>
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--helio" href="case-study.html?project=helio-cloud" aria-label="View Helio Cloud case study"><span>Helio Cloud</span><i></i><b>Service health · Incident owner</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Cloud infrastructure</p><h3 class="selected-work-card__title"><a href="case-study.html?project=helio-cloud">Connect alerts to the service they affect.</a></h3><p class="selected-work-card__description">Platform teams see status, ownership, and incident context together to shorten the path from alert to response.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=helio-cloud">Connect alerts to the service they affect.</a></h3><p class="selected-work-card__description">Platform teams see status, ownership, and incident context together to shorten the path from alert to response.</p><a class="selected-work-card__case-link" href="case-study.html?project=helio-cloud">View case study <span aria-hidden="true">›</span></a></div>
           </article>
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--kinetik" href="case-study.html?project=kinetik-labs" aria-label="View Kinetik Labs case study"><span>Kinetik Labs</span><i></i><b>Session · Timing · Review</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Motion software</p><h3 class="selected-work-card__title"><a href="case-study.html?project=kinetik-labs">Make motion reviews specific and repeatable.</a></h3><p class="selected-work-card__description">Teams compare timing and feedback in one session instead of passing disconnected clips and notes.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=kinetik-labs">Make motion reviews specific and repeatable.</a></h3><p class="selected-work-card__description">Teams compare timing and feedback in one session instead of passing disconnected clips and notes.</p><a class="selected-work-card__case-link" href="case-study.html?project=kinetik-labs">View case study <span aria-hidden="true">›</span></a></div>
           </article>
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--aurelia" href="case-study.html?project=aurelia" aria-label="View Aurelia case study"><span>Aurelia</span><i></i><b>Ingredients · Care · Checkout</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Digital commerce</p><h3 class="selected-work-card__title"><a href="case-study.html?project=aurelia">Help shoppers understand before they buy.</a></h3><p class="selected-work-card__description">Product details and ingredient information support confident choices without interrupting the purchase path.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=aurelia">Help shoppers understand before they buy.</a></h3><p class="selected-work-card__description">Product details and ingredient information support confident choices without interrupting the purchase path.</p><a class="selected-work-card__case-link" href="case-study.html?project=aurelia">View case study <span aria-hidden="true">›</span></a></div>
           </article>
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--monolith" href="case-study.html?project=monolith" aria-label="View Monolith case study"><span>Monolith</span><i></i><b>Capacity · Deployments · Health</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Infrastructure</p><h3 class="selected-work-card__title"><a href="case-study.html?project=monolith">Turn system signals into an operational view.</a></h3><p class="selected-work-card__description">Service health and deployment context help engineers identify what changed before triaging an incident.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=monolith">Turn system signals into an operational view.</a></h3><p class="selected-work-card__description">Service health and deployment context help engineers identify what changed before triaging an incident.</p><a class="selected-work-card__case-link" href="case-study.html?project=monolith">View case study <span aria-hidden="true">›</span></a></div>
           </article>
           <article class="selected-work-card">
             <a class="selected-work-card__visual selected-work-card__visual--onda" href="case-study.html?project=onda-studio" aria-label="View Onda Studio case study"><span>Onda Studio</span><i></i><b>Selected work · Journal · Archive</b></a>
-            <div class="selected-work-card__copy"><p class="selected-work-card__category">Editorial identity</p><h3 class="selected-work-card__title"><a href="case-study.html?project=onda-studio">Keep an evolving portfolio easy to browse.</a></h3><p class="selected-work-card__description">A flexible editorial system keeps new projects and journal entries consistent as the studio grows.</p></div>
+            <div class="selected-work-card__copy"><h3 class="selected-work-card__title"><a href="case-study.html?project=onda-studio">Keep an evolving portfolio easy to browse.</a></h3><p class="selected-work-card__description">A flexible editorial system keeps new projects and journal entries consistent as the studio grows.</p><a class="selected-work-card__case-link" href="case-study.html?project=onda-studio">View case study <span aria-hidden="true">›</span></a></div>
           </article>
         </div>
-        <div class="selected-work__controls" aria-label="Selected work controls">
+        <div class="selected-work__controls" role="group" aria-label="Selected work controls">
           <button type="button" class="carousel-paddle" data-selected-work-prev aria-label="Previous project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <div class="selected-work__pagination" role="group" aria-label="Choose a project">
+            <button type="button" class="selected-work__dot is-active" data-selected-work-dot aria-label="Show Vektoris" aria-current="true"></button>
+            <button type="button" class="selected-work__dot" data-selected-work-dot aria-label="Show NexusGrid"></button>
+            <button type="button" class="selected-work__dot" data-selected-work-dot aria-label="Show Solace Pay"></button>
+            <button type="button" class="selected-work__dot" data-selected-work-dot aria-label="Show Helio Cloud"></button>
+            <button type="button" class="selected-work__dot" data-selected-work-dot aria-label="Show Kinetik Labs"></button>
+            <button type="button" class="selected-work__dot" data-selected-work-dot aria-label="Show Aurelia"></button>
+            <button type="button" class="selected-work__dot" data-selected-work-dot aria-label="Show Monolith"></button>
+            <button type="button" class="selected-work__dot" data-selected-work-dot aria-label="Show Onda Studio"></button>
+          </div>
           <button type="button" class="carousel-paddle" data-selected-work-next aria-label="Next project"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
         </div>
       </section>
 
       <section class="coupled-showcase" data-coupled-shelf data-infinite="true" data-state="paused" aria-label="Product surfaces and why they matter">
         <div class="container-wide coupled-showcase__heading">
-          <p class="section-eyebrow">Craft, connected to outcomes</p>
           <h2 class="section-title">Good details make work easier.</h2>
           <p class="section-lede">Six product surfaces, paired with the human reason to get them right.</p>
         </div>
@@ -539,7 +560,7 @@
         <div class="coupled-showcase__controls" data-gallery-dock>
           <button type="button" class="carousel-paddle" data-coupled-prev aria-label="Previous paired cards"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
           <div class="gallery-dots-pill" role="group" aria-label="Showcase slides">
-            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 1" aria-pressed="true" style="--progress:0%"></button>
+            <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 1" aria-pressed="true"></button>
             <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 2" aria-pressed="false"></button>
             <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 3" aria-pressed="false"></button>
             <button type="button" class="gallery-dot" data-coupled-dot aria-label="Showcase slide 4" aria-pressed="false"></button>
@@ -559,13 +580,22 @@
         <canvas class="home-film__canvas" data-film-canvas aria-hidden="true"></canvas>
         <video class="home-film__video" data-film-video autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
         <div class="home-film__copy">
-          <p>Studio Rikza · Jakarta, Indonesia</p>
           <h2>Crafted in Jakarta.<br>Built for the web.</h2>
         </div>
         <a class="home-film__link" href="labs.html">Enter Studio Labs <span aria-hidden="true">↗</span></a>
       </section>
 
-      <section class="home-principles" aria-label="Four working principles"><div class="home-principles__inner"><p class="home-principles__eyebrow">Studio Rikza · Principles</p><h2>Four working principles.</h2><div class="home-principles__grid"><article><span>01</span><h3>Native first.</h3><p>Use the platform well before adding another layer.</p></article><article><span>02</span><h3>Motion with purpose.</h3><p>Every transition helps people understand what changed.</p></article><article><span>03</span><h3>Performance is design.</h3><p>Keep the first useful surface fast, focused, and accessible.</p></article><article><span>04</span><h3>One source of truth.</h3><p>Carry tokens and intent from design through shipped code.</p></article></div></div></section>
+      <section class="home-principles" aria-label="Four working principles">
+        <div class="home-principles__inner">
+          <h2>Four working principles.</h2>
+          <div class="home-principles__grid">
+            <article><h3>Native first.</h3><p>Use the platform well before adding another layer.</p></article>
+            <article><h3>Motion with purpose.</h3><p>Every transition helps people understand what changed.</p></article>
+            <article><h3>Performance is design.</h3><p>Keep the first useful surface fast, focused, and accessible.</p></article>
+            <article><h3>One source of truth.</h3><p>Carry tokens and intent from design through shipped code.</p></article>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">

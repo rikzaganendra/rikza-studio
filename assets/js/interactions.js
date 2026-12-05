@@ -846,9 +846,47 @@
     });
   }
 
+  /* ---------- Homepage product stage ---------- */
+  function initHomeProductStage() {
+    document.querySelectorAll("[data-home-product-stage]").forEach((root) => {
+      if (root.dataset.homeStageInitialized === "true") return;
+
+      const tabs = Array.from(root.querySelectorAll("[data-home-stage-tab]"));
+      const panels = Array.from(root.querySelectorAll("[data-home-stage-panel]"));
+      if (!tabs.length || !panels.length) return;
+
+      root.dataset.homeStageInitialized = "true";
+      const frame = root.querySelector(".home-product-stage__frame");
+
+      function activateView(view) {
+        const panel = panels.find((item) => item.dataset.homeStagePanel === view);
+        if (!panel) return;
+
+        tabs.forEach((tab) => {
+          tab.setAttribute(
+            "aria-pressed",
+            tab.dataset.homeStageTab === view ? "true" : "false",
+          );
+        });
+        panels.forEach((item) => {
+          item.hidden = item !== panel;
+        });
+        frame?.setAttribute("data-active-view", view);
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () =>
+          activateView(tab.dataset.homeStageTab),
+        );
+      });
+    });
+  }
+
   /* ---------- 6. Selected work carousel ---------- */
   function initSelectedWorkCarousel() {
     document.querySelectorAll("[data-selected-work]").forEach((root) => {
+      if (root.dataset.selectedWorkInitialized === "true") return;
+
       const track = root.querySelector("[data-selected-work-track]");
       const prev = root.querySelector("[data-selected-work-prev]");
       const next = root.querySelector("[data-selected-work-next]");
@@ -857,6 +895,8 @@
 
       const items = Array.from(track.children);
       if (!items.length) return;
+
+      root.dataset.selectedWorkInitialized = "true";
 
       function updateBoundaries() {
         const firstItemLeft = items[0].getBoundingClientRect().left;
@@ -898,7 +938,8 @@
         dots.forEach((dot, dotIndex) => {
           const active = dotIndex === index;
           dot.classList.toggle("is-active", active);
-          dot.setAttribute("aria-selected", active ? "true" : "false");
+          if (active) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
         });
       }
 
@@ -2242,6 +2283,7 @@
       initServiceIntent,
       initDotCapsule,
       initHighlightsGallery,
+      initHomeProductStage,
       initSelectedWorkCarousel,
       initExclusiveAccordion,
       initDetailModal,

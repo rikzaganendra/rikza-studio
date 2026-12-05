@@ -205,22 +205,22 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Navigate</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 0">
+            <li>
               <a href="work.html">Work</a>
             </li>
-            <li style="--i: 1">
+            <li>
               <a href="services.html">Capabilities</a>
             </li>
-            <li style="--i: 2">
+            <li>
               <a href="about.html">Studio</a>
             </li>
-            <li style="--i: 3">
+            <li>
               <a href="labs.html">Labs</a>
             </li>
-            <li style="--i: 4">
+            <li>
               <a href="careers.html">Careers</a>
             </li>
-            <li style="--i: 5">
+            <li>
               <a href="contact.html">Contact</a>
             </li>
           </ul>
@@ -228,7 +228,7 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Begin</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 6">
+            <li>
               <a href="contact.html">Start a project <small>→</small></a>
             </li>
           </ul>
@@ -307,9 +307,8 @@
                 <span class="labs-product__preview-status" data-labs-product-status aria-live="polite">Overview preview</span>
               </div>
               <div class="labs-product-card__body">
-                <p class="labs-product-card__eyebrow">Interface foundation</p>
                 <h3>Native UI Starter</h3>
-                <p>A responsive set of buttons, forms, navigation, and accessible interaction states.</p>
+                <p class="labs-product-card__description">A responsive set of buttons, forms, navigation, and accessible interaction states.</p>
                 <ul class="labs-product-card__specs" role="list"><li>Vanilla HTML/CSS/JS</li><li>0 KB Dependencies</li><li>AI-Ready</li></ul>
                 <div class="labs-product-card__license" role="group" aria-label="Native UI Starter license">
                   <button type="button" data-labs-license="personal" aria-pressed="true">Personal</button>
@@ -325,12 +324,16 @@
             <article class="labs-product-card" data-labs-product-card data-product-id="editorial-commerce" data-license="personal">
               <div class="labs-product__preview labs-product__preview--commerce" data-labs-product-preview>
                 <div class="labs-product__shop-card"><span>FORM / Objects for everyday</span><strong>Made to last.</strong><i></i><button type="button" data-labs-product-action>Add to bag</button></div>
+                <div class="labs-product__preview-options" role="group" aria-label="Commerce template live preview">
+                  <button type="button" data-labs-product-option="Story" aria-pressed="true">Story</button>
+                  <button type="button" data-labs-product-option="Details" aria-pressed="false">Details</button>
+                  <button type="button" data-labs-product-option="Returns" aria-pressed="false">Returns</button>
+                </div>
                 <span class="labs-product__preview-status" data-labs-product-status aria-live="polite">Product story preview</span>
               </div>
               <div class="labs-product-card__body">
-                <p class="labs-product-card__eyebrow">Commerce template</p>
                 <h3>Editorial Commerce</h3>
-                <p>A calm product story, clear details, and a compact purchase path that adapts to mobile.</p>
+                <p class="labs-product-card__description">A calm product story, clear details, and a compact purchase path that adapts to mobile.</p>
                 <ul class="labs-product-card__specs" role="list"><li>Vanilla HTML/CSS/JS</li><li>0 KB Dependencies</li><li>AI-Ready</li></ul>
                 <div class="labs-product-card__license" role="group" aria-label="Editorial Commerce license">
                   <button type="button" data-labs-license="personal" aria-pressed="true">Personal</button>
@@ -348,12 +351,16 @@
                 <div class="labs-product__dash-head"><span>Operations / Overview</span><b>● Live</b></div>
                 <div class="labs-product__dash-stats"><i><b>24</b><span>Active</span></i><i><b>08</b><span>In review</span></i><i><b>96%</b><span>Resolved</span></i></div>
                 <div class="labs-product__dash-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="labs-product__preview-options" role="group" aria-label="Dashboard kit live preview">
+                  <button type="button" data-labs-product-option="Overview" aria-pressed="true">Overview</button>
+                  <button type="button" data-labs-product-option="Alerts" aria-pressed="false">Alerts</button>
+                  <button type="button" data-labs-product-option="Metrics" aria-pressed="false">Metrics</button>
+                </div>
                 <span class="labs-product__preview-status" data-labs-product-status aria-live="polite">Operations overview preview</span>
               </div>
               <div class="labs-product-card__body">
-                <p class="labs-product-card__eyebrow">Product system</p>
                 <h3>Product Dashboard Kit</h3>
-                <p>A practical dashboard frame with clear metrics, filters, and resilient empty and loading states.</p>
+                <p class="labs-product-card__description">A practical dashboard frame with clear metrics, filters, and resilient empty and loading states.</p>
                 <ul class="labs-product-card__specs" role="list"><li>Vanilla HTML/CSS/JS</li><li>0 KB Dependencies</li><li>AI-Ready</li></ul>
                 <div class="labs-product-card__license" role="group" aria-label="Product Dashboard Kit license">
                   <button type="button" data-labs-license="personal" aria-pressed="true">Personal</button>
@@ -688,7 +695,7 @@
 <div class="site-footer__inner">
 <div class="footer-grid">
 <div class="footer-brand">
-<a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Studio Rikza Home" style="color:#f5f5f7;">
+<a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Studio Rikza Home">
               <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
                 <defs>
                   <mask id="rikza-final-mask-footer">
@@ -714,14 +721,14 @@
               </svg>
               <span>Studio Rikza</span>
             </a>
-<p class="footer-brand__tag" style="color:rgba(245,245,247,0.6);">An independent studio for interface design, product language, and frontend engineering. Working since 2019.</p>
-<p class="footer-brand__meta" style="color:rgba(245,245,247,0.4);">Jakarta, Indonesia · Remote Worldwide</p>
+<p class="footer-brand__tag">An independent studio for interface design, product language, and frontend engineering. Working since 2019.</p>
+<p class="footer-brand__meta">Jakarta, Indonesia · Remote Worldwide</p>
 </div>
-<div class="footer-col"><p class="footer-col__label" style="color:rgba(245,245,247,0.55);">Work</p><ul role="list" style="color:#f5f5f7;"><li><a href="work.html" style="color:#f5f5f7;">Archive</a></li><li><a href="case-study.html" style="color:#f5f5f7;">Vektoris</a></li><li><a href="case-study.html" style="color:#f5f5f7;">Onda Studio</a></li><li><a href="case-study.html" style="color:#f5f5f7;">NexusGrid</a></li></ul></div>
-<div class="footer-col"><p class="footer-col__label" style="color:rgba(245,245,247,0.55);">Studio</p><ul role="list"><li><a href="about.html" style="color:#f5f5f7;">About</a></li><li><a href="services.html" style="color:#f5f5f7;">Capabilities</a></li><li><a href="careers.html" style="color:#f5f5f7;">Careers</a></li><li><a href="labs.html" style="color:#f5f5f7;">Labs</a></li></ul></div>
-<div class="footer-col"><p class="footer-col__label" style="color:rgba(245,245,247,0.55);">Connect</p><ul role="list"><li><a href="contact.html" style="color:#f5f5f7;">Start a project</a></li><li><a href="mailto:hello@studiorikza.com" style="color:#f5f5f7;">hello@studiorikza.com</a></li><li class="footer-status">● Available for Q1 2027 projects</li></ul></div>
+<div class="footer-col"><p class="footer-col__label">Work</p><ul role="list"><li><a href="work.html">Archive</a></li><li><a href="case-study.html">Vektoris</a></li><li><a href="case-study.html">Onda Studio</a></li><li><a href="case-study.html">NexusGrid</a></li></ul></div>
+<div class="footer-col"><p class="footer-col__label">Studio</p><ul role="list"><li><a href="about.html">About</a></li><li><a href="services.html">Capabilities</a></li><li><a href="careers.html">Careers</a></li><li><a href="labs.html">Labs</a></li></ul></div>
+<div class="footer-col"><p class="footer-col__label">Connect</p><ul role="list"><li><a href="contact.html">Start a project</a></li><li><a href="mailto:hello@studiorikza.com">hello@studiorikza.com</a></li><li class="footer-status">● Available for Q1 2027 projects</li></ul></div>
 </div>
-<div class="footer-meta" style="border-color:rgba(255,255,255,0.08);color:rgba(245,245,247,0.4);"><span>© 2026 Studio Rikza. All rights reserved.</span><span>Design &amp; code in-house.</span></div>
+<div class="footer-meta"><span>© 2026 Studio Rikza. All rights reserved.</span><span>Design &amp; code in-house.</span></div>
 </div>
 </footer>
 

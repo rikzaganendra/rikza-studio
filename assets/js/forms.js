@@ -94,7 +94,8 @@
       parts.length > 0
         ? parts.join(" · ")
         : "Complete the fields above to send your brief.";
-    summaryEl.textContent = extra ? extra + " · " + base : base;
+    const context = extra ?? form.dataset.preloadedContext ?? "";
+    summaryEl.textContent = context ? context + " · " + base : base;
   }
 
   function validateField(field) {
@@ -151,21 +152,25 @@
   function showSuccess(form) {
     const successEl = document.getElementById("intakeSuccess");
     if (successEl) {
-      successEl.style.display = "block";
+      successEl.hidden = false;
       successEl.setAttribute("aria-live", "polite");
     }
     const summaryEl = document.getElementById("intakeSummary");
     if (summaryEl) {
       const parts = buildSummary(form);
-      summaryEl.textContent =
-        "Brief recorded · " +
-        parts.join(" · ") +
-        " — we will reply in two business days.";
+      summaryEl.textContent = [
+        "Brief recorded",
+        form.dataset.preloadedContext,
+        parts.join(" · "),
+        "we will reply in two business days",
+      ]
+        .filter(Boolean)
+        .join(" · ");
     }
   }
   function hideSuccess() {
     const successEl = document.getElementById("intakeSuccess");
-    if (successEl) successEl.style.display = "none";
+    if (successEl) successEl.hidden = true;
   }
 
   function focusFirstInvalid(form) {
@@ -191,7 +196,12 @@
   function populateFromURL(form) {
     const params = new URLSearchParams(window.location.search);
     const tier = params.get("tier");
+    const base = params.get("base");
+    const addons = (params.get("addons") || "")
+      .split(",")
+      .filter(Boolean);
     const total = params.get("total");
+    const estimateTimeline = params.get("timeline");
     const product = params.get("product");
     const productLabel =
       product && Object.prototype.hasOwnProperty.call(PRODUCT_LABELS, product)
@@ -210,9 +220,9 @@
         licenseField.value = license === "studio" ? "Studio" : "Personal";
       }
     }
-    if (!tier && !total && !productLabel) return;
+    if (!tier && !total && !productLabel && !addons.length) return;
 
-    let extra = "";
+    const context = [];
     if (tier) {
       const tierMap = { sprint: "brand", full: "full", partner: "interface" };
       const mapped = tierMap[tier] || tier;
@@ -226,13 +236,25 @@
           full: "Custom Web & Frontend Build",
           partner: "Design System & UI Kit",
         }[tier] || tier;
-      extra = "From services · " + display;
+      context.push("From services · " + display);
     }
+    if (base) context.push("Base " + base);
+    const addonLabels = {
+      motion: "Custom motion",
+      docs: "Design system documentation",
+      cms: "CMS / backend integration",
+    };
+    const selectedAddons = addons
+      .map((value) => addonLabels[value])
+      .filter(Boolean);
+    if (selectedAddons.length) context.push("Add-ons: " + selectedAddons.join(", "));
+    if (estimateTimeline) context.push("Estimated timeline " + estimateTimeline);
     if (total) {
-      extra = extra ? extra + " · ~" + total : "Estimated ~" + total;
+      context.push("Estimated total " + total);
     }
     /* Update summary with the pre-filled context */
-    updateSummary(form, extra);
+    form.dataset.preloadedContext = context.join(" · ");
+    updateSummary(form);
 
     /* Also update visible summary text in the footer of the form */
     if (!document.getElementById("intakeSummary")) return;

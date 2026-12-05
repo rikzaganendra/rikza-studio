@@ -210,22 +210,22 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Navigate</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 0">
+            <li>
               <a href="work.html">Work</a>
             </li>
-            <li style="--i: 1">
+            <li>
               <a href="services.html">Capabilities</a>
             </li>
-            <li style="--i: 2">
+            <li>
               <a href="about.html">Studio</a>
             </li>
-            <li style="--i: 3">
+            <li>
               <a href="labs.html">Labs</a>
             </li>
-            <li style="--i: 4">
+            <li>
               <a href="careers.html">Careers</a>
             </li>
-            <li style="--i: 5">
+            <li>
               <a href="contact.html">Contact</a>
             </li>
           </ul>
@@ -233,7 +233,7 @@
         <div class="nav-curtain__group">
           <p class="nav-curtain__label">Begin</p>
           <ul class="nav-curtain__list" role="list">
-            <li style="--i: 6">
+            <li>
               <a href="contact.html">Start a project <small>→</small></a>
             </li>
           </ul>
@@ -271,7 +271,7 @@
               type="button"
               class="services-intent__option"
               data-intent-target="#pricing"
-              data-intent-highlight=".tier-card--featured"
+              data-intent-highlight="#service-custom-plan"
               data-intent-message="Build from Scratch: explore the end-to-end engagement scopes."
               aria-pressed="false"
             >
@@ -463,106 +463,55 @@
             </p>
           </div>
 
-          <div class="tiers">
-            <!-- Tier 1 — Brand & Landing Page Launch -->
-            <article class="tier-card" id="tier-sprint" data-reveal="card">
-              <div class="tier-card__badge-wrap">
-                <p class="tier-card__name">Brand &amp; Landing Page Launch</p>
-              </div>
-              <div>
-                <div class="tier-card__price">Starting at $2,500</div>
-                <div class="tier-card__meta">
-                  <span>2 weeks</span
-                  ><span>Identity direction and launch-ready landing page</span>
-                </div>
-              </div>
-              <ul class="tier-card__list">
-                <li>Brand direction and a focused visual system</li>
-                <li>One conversion-ready landing page</li>
-                <li>Responsive layouts at three breakpoints</li>
-                <li>Production-ready HTML, CSS, and content structure</li>
-                <li>Two rounds of revision</li>
-              </ul>
-              <div class="tier-card__cta">
-                <a
-                  class="pill-btn pill-btn--solid"
-                  href="#configurator"
-                  data-select-tier="sprint"
-                  >Configure scope</a
-                >
-                <a class="tier-card__compare" href="#compare"
-                  >Compare deliverables →</a
-                >
-              </div>
-            </article>
-
-            <!-- Tier 2 — Custom Web & Frontend Build (Featured) -->
-            <article class="tier-card tier-card--featured" data-reveal="card">
-              <div class="tier-card__badge-wrap">
-                <p class="tier-card__name">Custom Web &amp; Frontend Build</p>
-                <span class="badge">Featured</span>
-              </div>
-              <div>
-                <div class="tier-card__price">Starting at $6,500</div>
-                <div class="tier-card__meta">
-                  <span>4–6 weeks</span
-                  ><span>Multi-page product design and production frontend</span>
-                </div>
-              </div>
-              <ul class="tier-card__list">
-                <li>Custom product interface and responsive design system</li>
-                <li>Production frontend engineering included</li>
-                <li>Purposeful motion with reduced-motion fallbacks</li>
-                <li>Accessibility audited to WCAG 2.2 AA</li>
-                <li>Unlimited revisions within scope window</li>
-              </ul>
-              <div class="tier-card__cta">
-                <a
-                  class="pill-btn pill-btn--solid"
-                  href="#configurator"
-                  data-select-tier="full"
-                  >Configure scope</a
-                >
-                <a class="tier-card__compare" href="#compare"
-                  >Compare deliverables →</a
-                >
-              </div>
-            </article>
-
-            <!-- Tier 3 — Design System & UI Kit -->
-            <article class="tier-card" id="tier-system" data-reveal="card">
-              <div class="tier-card__badge-wrap">
-                <p class="tier-card__name">Design System &amp; UI Kit</p>
-              </div>
-              <div>
-                <div class="tier-card__price">
-                  Starting at $4,500
-                </div>
-                <div class="tier-card__meta">
-                  <span>3–4 weeks</span
-                  ><span>A reusable interface foundation for your team</span>
-                </div>
-              </div>
-              <ul class="tier-card__list">
-                <li>Core design tokens and type scale</li>
-                <li>Reusable responsive component library</li>
-                <li>Documented interaction and accessibility states</li>
-                <li>Starter UI kit ready for your product team</li>
-                <li>Handoff notes and implementation guidance</li>
-              </ul>
-              <div class="tier-card__cta">
-                <a
-                  class="pill-btn pill-btn--solid"
-                  href="#configurator"
-                  data-select-tier="partner"
-                  >Configure scope</a
-                >
-                <a class="tier-card__compare" href="#compare"
-                  >Compare deliverables →</a
-                >
-              </div>
-            </article>
-          </div>
+          <table class="service-comparison">
+            <caption class="visually-hidden">Compare service deliverables, timelines, revisions, and starting investments.</caption>
+            <colgroup>
+              <col class="service-comparison__label-column" />
+              <col />
+              <col />
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">Service</th>
+                <th scope="col" id="tier-sprint">Brand &amp; Landing Page Launch</th>
+                <th scope="col" id="service-custom-plan" class="service-comparison__featured">Custom Web &amp; Frontend Build</th>
+                <th scope="col" id="tier-system">Design System &amp; UI Kit</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Deliverables</th>
+                <td>Brand direction, visual system, one responsive launch page, production-ready frontend.</td>
+                <td>Custom product interface, responsive system, motion, and production frontend.</td>
+                <td>Design tokens, responsive component library, interaction states, and handoff notes.</td>
+              </tr>
+              <tr>
+                <th scope="row">Timeline</th>
+                <td>2 weeks</td>
+                <td>4–6 weeks</td>
+                <td>3–4 weeks</td>
+              </tr>
+              <tr>
+                <th scope="row">Revisions</th>
+                <td>Two rounds</td>
+                <td>Unlimited within the agreed scope window</td>
+                <td>Agreed during scope confirmation</td>
+              </tr>
+              <tr class="service-comparison__investment">
+                <th scope="row">Starting investment</th>
+                <td>$2,500</td>
+                <td>$6,500</td>
+                <td>$4,500</td>
+              </tr>
+              <tr class="service-comparison__actions">
+                <th scope="row">Next step</th>
+                <td><a href="#configurator" data-select-tier="sprint">Configure scope <span aria-hidden="true">→</span></a></td>
+                <td><a href="#configurator" data-select-tier="full">Configure scope <span aria-hidden="true">→</span></a></td>
+                <td><a href="#configurator" data-select-tier="partner">Configure scope <span aria-hidden="true">→</span></a></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -780,34 +729,20 @@
                 <div class="config-group__head">
                   <span class="config-group__title">Compare deliverables</span>
                 </div>
-                <div
-                  style="
-                    display: grid;
-                    gap: 10px;
-                    font-size: 14px;
-                    color: var(--text-secondary);
-                    line-height: 1.55;
-                  "
-                >
+                <div class="service-deliverables__copy">
                   <p>
-                    <strong style="color: var(--text-primary)"
-                      >Brand &amp; Landing Page Launch</strong
-                    >
+                    <strong class="service-deliverables__title">Brand &amp; Landing Page Launch</strong>
                     — a focused, single-surface engagement. Best when you
                     already have a product and need one interface shipped well.
                   </p>
                   <p>
-                    <strong style="color: var(--text-primary)"
-                      >Custom Web &amp; Frontend Build</strong
-                    >
+                    <strong class="service-deliverables__title">Custom Web &amp; Frontend Build</strong>
                     — the studio's flagship. Everything from first sketch to
                     production frontend engineering, including design system and
                     motion.
                   </p>
                   <p>
-                    <strong style="color: var(--text-primary)"
-                      >Design System &amp; UI Kit</strong
-                    >
+                    <strong class="service-deliverables__title">Design System &amp; UI Kit</strong>
                     — a reusable set of tokens, responsive components, and
                     interaction states for your product team.
                   </p>
@@ -820,7 +755,7 @@
 
       <!-- FAQ -->
       <section class="section" aria-label="Frequently asked questions">
-        <div class="container-wide" style="max-width: 980px">
+        <div class="container-wide services-faq-width">
           <div class="section-header">
             <p class="section-eyebrow">FAQ</p>
             <h2 class="section-title">Questions worth answering in writing.</h2>
@@ -1046,8 +981,12 @@
           var tierKey = selectedTier ? selectedTier.value : "full";
 
           var addons = 0;
+          var selectedAddons = [];
           addonInputs.forEach(function (a) {
-            if (a.checked) addons += parseInt(a.getAttribute("data-price"), 10);
+            if (a.checked) {
+              addons += parseInt(a.getAttribute("data-price"), 10);
+              selectedAddons.push(a.value);
+            }
           });
 
           var total = base + addons;
@@ -1059,12 +998,14 @@
           if (timelineEl) timelineEl.textContent = timeline;
 
           if (ctaEl) {
-            var params =
-              "tier=" +
-              encodeURIComponent(tierKey) +
-              "&total=" +
-              encodeURIComponent(fmt(total));
-            ctaEl.setAttribute("href", "contact.html?" + params);
+            var params = new URLSearchParams({
+              tier: tierKey,
+              base: String(base),
+              addons: selectedAddons.join(","),
+              total: fmt(total),
+              timeline: timeline,
+            });
+            ctaEl.setAttribute("href", "contact.html?" + params.toString());
           }
         }
 
