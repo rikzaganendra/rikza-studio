@@ -8,9 +8,9 @@
     />
     <meta
       name="description"
-      content="Vektoris — a full case study from Studio Rikza: interface design, design system, and frontend engineering end-to-end."
+      content="Interface study — a full case study from Rikza Studio: interface design, design system, and frontend engineering end-to-end."
     />
-    <title>Vektoris — Case Study — Studio Rikza</title>
+    <title>Interface study — Case Study — Rikza Studio</title>
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
@@ -19,10 +19,9 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="global-nav" data-nav data-nav-global>
-      <div class="nav-inner" data-nav-inner>
-        <a href="index.html" class="brand-logo brand-logo--animated rikza-brand nav-brand" aria-label="Studio Rikza Home">
-          <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
+    <nav class="global-nav primary-nav" data-nav data-nav-global aria-label="Primary navigation">
+      <div class="nav-inner primary-nav__inner site-rail" data-nav-inner>
+        <a href="index.html" class="brand-logo brand-logo--animated rikza-brand nav-brand" aria-label="Rikza Studio"><svg aria-hidden="true" class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20" height="20" fill="none">
             <defs>
               <mask id="rikza-final-mask-nav">
                 <rect x="0" y="0" width="240" height="240" fill="white" />
@@ -44,39 +43,14 @@
               <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
               <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
             </g>
-          </svg>
-        </a>
+          </svg></a>
         <ul class="nav-links" role="list">
-          <li>
-            <button
-              class="nav-link"
-              type="button"
-              data-nav-trigger="work"
-              aria-controls="nav-flyout"
-              aria-expanded="false"
-              aria-haspopup="true"
-            >
-              Work<span class="nav-link__chev" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button
-              class="nav-link"
-              type="button"
-              data-nav-trigger="capabilities"
-              aria-controls="nav-flyout"
-              aria-expanded="false"
-              aria-haspopup="true"
-            >
-              Capabilities<span
-                class="nav-link__chev"
-                aria-hidden="true"
-              ></span>
-            </button>
-          </li>
-          <li><a class="nav-link" href="about.html">Studio</a></li>
-          <li><a class="nav-link" href="labs.html">Labs</a></li>
-          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link" href="index.html" data-page-link="home">Home</a></li>
+          <li><a class="nav-link" href="work.html" data-page-link="work">Work</a></li>
+          <li><a class="nav-link" href="services.html" data-page-link="services">Services</a></li>
+          <li><a class="nav-link" href="labs.html" data-page-link="labs">Labs</a></li>
+          <li><a class="nav-link" href="about.html" data-page-link="about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-page-link="contact">Contact</a></li>
         </ul>
         <button
           class="nav-toggle"
@@ -91,113 +65,8 @@
           ></span>
         </button>
       </div>
-      <div class="nav-flyout" id="nav-flyout" data-nav-flyout data-open="false">
-        <div class="nav-flyout__panel" data-nav-panel="work" hidden>
-          <div class="nav-flyout__inner">
-            <div>
-              <p class="nav-flyout__col-title">Selected work</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="work.html?category=interface"
-                    >Interface work<span
-                      >Product surfaces, prototypes, and shipped systems</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html?category=brand"
-                    >Brand work<span
-                      >Brand identity, identity systems, and type</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html?category=design-systems"
-                    >Engineering work<span
-                      >Production frontend and performance</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p class="nav-flyout__col-title">Featured</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="case-study.html?project=nexusgrid"
-                    >NexusGrid case study<span
-                      >NexusGrid operations across connected teams</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html"
-                    >Browse the work archive<span
-                      >Explore every selected project</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="nav-flyout__panel" data-nav-panel="capabilities" hidden>
-          <div class="nav-flyout__inner">
-            <div>
-              <p class="nav-flyout__col-title">Capabilities</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="services.html#pricing"
-                    >Product design<span
-                      >Interface systems, design language, prototypes</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#tier-sprint"
-                    >Design systems<span
-                      >Tokens, components, documentation, governance</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#configurator"
-                    >Frontend engineering<span
-                      >Production interfaces, motion, performance</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p class="nav-flyout__col-title">How we work</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="services.html#pricing"
-                    >Pricing &amp; scope<span
-                      >Three engagement tiers, transparent</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#configurator"
-                    >Configure your scope<span
-                      >Interactive investment estimator</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="contact.html"
-                    >Start a project<span>Tell us about your product</span></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+
     </nav>
-    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <div
       class="nav-curtain"
@@ -207,45 +76,25 @@
       aria-hidden="true"
     >
       <div class="nav-curtain__inner">
-        <div class="nav-curtain__group">
-          <p class="nav-curtain__label">Navigate</p>
+        <nav aria-label="Mobile navigation">
           <ul class="nav-curtain__list" role="list">
-            <li>
-              <a href="work.html">Work</a>
-            </li>
-            <li>
-              <a href="services.html">Capabilities</a>
-            </li>
-            <li>
-              <a href="about.html">Studio</a>
-            </li>
-            <li>
-              <a href="labs.html">Labs</a>
-            </li>
-            <li>
-              <a href="careers.html">Careers</a>
-            </li>
-            <li>
-              <a href="contact.html">Contact</a>
-            </li>
+            <li><a href="index.html" data-page-link="home">Home</a></li>
+            <li><a href="work.html" data-page-link="work">Work</a></li>
+            <li><a href="services.html" data-page-link="services">Services</a></li>
+            <li><a href="labs.html" data-page-link="labs">Labs</a></li>
+            <li><a href="about.html" data-page-link="about">About</a></li>
+            <li><a href="contact.html" data-page-link="contact">Contact</a></li>
           </ul>
-        </div>
-        <div class="nav-curtain__group">
-          <p class="nav-curtain__label">Begin</p>
-          <ul class="nav-curtain__list" role="list">
-            <li>
-              <a href="contact.html">Start a project <small>→</small></a>
-            </li>
-          </ul>
-        </div>
+        </nav>
       </div>
     </div>
+
 
         <!-- 52px sticky local sub-nav -->
 
 
     <main id="main" data-case-study-page>
-      <section class="case-hero" id="overview"><div class="container-wide"><p class="section-eyebrow" data-case-name>Vektoris</p><h1 class="case-hero__title" data-case-title>A vector workspace rebuilt around shared creation.</h1><p class="case-hero__lede" data-case-summary>We turned a dense design tool into a clear, collaborative surface with responsive canvases, shared asset states, and a lightweight review workflow.</p><div class="case-hero__visual" aria-hidden="true"><div class="case-hero__window"><div class="case-hero__toolbar"><span data-case-name>Vektoris</span><span>Workspace / Live</span><span>•••</span></div><div class="case-hero__workspace"><aside><i></i><i></i><i></i></aside><div><span data-case-screen-title>Canvas · Launch system</span><b></b><i></i></div><section><strong>Properties</strong><span>Spacing <b>16 px</b></span><span>Radius <b>22 px</b></span></section></div></div></div></div></section>
+      <section class="case-hero" id="overview"><div class="container-wide"><p class="section-eyebrow" data-case-name>Interface study</p><h1 class="case-hero__title" data-case-title>A vector workspace rebuilt around shared creation.</h1><p class="case-hero__lede" data-case-summary>We turned a dense design tool into a clear, collaborative surface with responsive canvases, shared asset states, and a lightweight review workflow.</p><div class="case-hero__visual" aria-hidden="true"><img class="media-zoom" data-image-slot="case-study-hero" src="" alt="Product interface preview image" /></div></div></section>
       <section class="section section--surface" id="before-after"><div class="container-wide"><div class="section-header"><p class="section-eyebrow">Before / After</p><h2 class="section-title" data-case-compare-title>Make the next decision obvious.</h2><p class="section-lede" data-case-compare-copy>The work reduces competing controls into a focused canvas, a clear library, and one visible review state.</p></div><div class="ba-slider" data-ba-slider><div class="ba-slider__before"><span class="ba-slider__label">Before</span><div class="ba-slider__content" data-case-before>18 panels · 52 controls · no hierarchy</div></div><div class="ba-slider__after"><span class="ba-slider__label">After</span><div class="ba-slider__content" data-case-after>One canvas · one library · one review state</div></div><div class="ba-slider__handle" aria-hidden="true"><span class="ba-slider__knob">↔</span></div><input type="range" min="0" max="100" value="50" class="ba-slider__input" aria-label="Compare before and after"></div></div></section>
       <section class="case-gallery" data-case-gallery aria-labelledby="case-gallery-title">
         <div class="container-wide">
@@ -261,38 +110,27 @@
           </div>
           <div class="case-gallery__track" data-case-gallery-track role="region" aria-label="Project interface details" tabindex="0">
             <figure class="case-gallery__card">
-              <div class="case-demo" data-case-demo data-playing="true">
-                <canvas class="case-demo__canvas" data-case-demo-canvas aria-hidden="true"></canvas>
-                <video class="case-demo__video" data-case-demo-video autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-                <div class="case-demo__fallback" aria-hidden="true">
-                  <div class="case-demo__toolbar"><span>Workspace</span><span>Live review</span><b>●</b></div>
-                  <div class="case-demo__content"><aside><i></i><i></i><i></i></aside><div class="case-demo__canvas-art"></div><section><b>Review state</b><span>All changes saved</span><i></i><i></i></section></div>
-                </div>
-                <button type="button" class="case-demo__toggle" data-case-demo-toggle aria-label="Pause interface preview" aria-pressed="true">
-                  <svg data-case-demo-pause width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 2h2.5v10H3zM8.5 2H11v10H8.5z"/></svg>
-                  <svg data-case-demo-play width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true" hidden><path d="M4 2.2 12 7l-8 4.8z"/></svg>
-                </button>
-              </div>
+              <div class="case-demo" data-case-demo data-playing="true"><img class="media-zoom" data-image-slot="case-study-gallery" src="" alt="Product interface detail preview image" /></div>
               <figcaption><strong data-case-gallery-caption>Canvas and review states</strong><span>Motion preview · Interface behavior</span></figcaption>
             </figure>
             <figure class="case-gallery__card">
-              <div class="case-gallery__image case-gallery__image--library" aria-hidden="true"><span>Shared asset library</span><div><i></i><i></i><i></i><i></i></div><b>Shared · Ready to use</b></div>
+              <div class="case-gallery__image case-gallery__image--library" aria-hidden="true"><img class="media-zoom" data-image-slot="case-study-assets" src="" alt="Shared asset library preview image" /></div>
               <figcaption><strong>Assets, ready for the whole team</strong><span>Static detail · Component system</span></figcaption>
             </figure>
           </div>
         </div>
       </section>
-      <section class="section" id="live"><div class="container-wide"><div class="section-header"><p class="section-eyebrow">Illustrative benchmark</p><h2 class="section-title">Compare the interface model.</h2><p class="section-lede">A directional sample for discussion, not a claim about a measured production result.</p></div><div class="bench" data-bench><div><div class="bench__head"><span class="bench__head-label">Compare with</span><select class="bench__select" data-bench-select aria-label="Choose a comparison model"><option value="agency">Conventional Agency</option><option value="template">Generic Template</option><option value="inhouse">In-house Build</option></select></div><p class="bench__multiplier" data-bench-multiplier><span>2.8x</span> coverage index</p><div class="bench__rows"><div class="bench__row is-hero" data-bench-row data-bench-key="rikza" data-target="78"><span class="bench__row-label" data-case-name>Vektoris</span><div class="bench__bar-track"><div class="bench__bar" data-bench-bar></div></div><span class="bench__value" data-bench-value>78%</span></div><div class="bench__row" data-bench-row data-bench-key="other" data-target="28"><span class="bench__row-label">Baseline model</span><div class="bench__bar-track"><div class="bench__bar" data-bench-bar></div></div><span class="bench__value" data-bench-value>28%</span></div></div><p class="case-benchmark-note">Sample coverage index for the selected workflow. Values are illustrative and are not client performance data.</p></div><div><div class="device-frame" data-device-frame><div class="device-frame__screen"><div class="device-frame__bar"><span class="device-frame__dot"></span><span class="device-frame__dot"></span><span class="device-frame__dot"></span></div><div class="device-frame__ui"><p class="device-frame__title" data-case-screen-title>Vektoris · Canvas</p><div class="device-frame__row"><span>Active workflow</span><span class="device-frame__pulse"></span><strong>In review</strong></div><div class="device-frame__row"><span>Shared states</span><strong>Synced</strong></div><div class="device-frame__row"><span>Next action</span><strong>Open workspace</strong></div></div></div></div></div></div></div></section>
+      <section class="section" id="live"><div class="container-wide"><div class="section-header"><p class="section-eyebrow">Illustrative benchmark</p><h2 class="section-title">Compare the interface model.</h2><p class="section-lede">A directional sample for discussion, not a claim about a measured production result.</p></div><div class="bench" data-bench><div><div class="bench__head"><span class="bench__head-label">Compare with</span><select class="bench__select" data-bench-select aria-label="Choose a comparison model"><option value="agency">Conventional Agency</option><option value="template">Generic Template</option><option value="inhouse">In-house Build</option></select></div><p class="bench__multiplier" data-bench-multiplier><span>2.8x</span> coverage index</p><div class="bench__rows"><div class="bench__row is-hero" data-bench-row data-bench-key="rikza" data-target="78"><span class="bench__row-label" data-case-name>Interface study</span><div class="bench__bar-track"><div class="bench__bar" data-bench-bar></div></div><span class="bench__value" data-bench-value>78%</span></div><div class="bench__row" data-bench-row data-bench-key="other" data-target="28"><span class="bench__row-label">Baseline model</span><div class="bench__bar-track"><div class="bench__bar" data-bench-bar></div></div><span class="bench__value" data-bench-value>28%</span></div></div><p class="case-benchmark-note">Sample coverage index for the selected workflow. Values are illustrative and are not client performance data.</p></div><div><div class="case-study-visual"><img class="media-zoom" data-image-slot="case-study-benchmark" src="" alt="Workflow benchmark preview image" /></div></div></div></div></section>
       <section class="section section--surface" id="system"><div class="container-wide"><div class="section-header"><p class="section-eyebrow">System breakdown</p><h2 class="section-title">What the interface is made of.</h2><p class="section-lede">Three practical layers keep the visual language, motion, and state model coherent as the product grows.</p></div><div class="case-system-grid"><article class="case-system-card"><span>01 · Language</span><h3 data-case-system-title="0">Type &amp; tone</h3><p data-case-system-copy="0">A compact type scale and clear labels keep the canvas easy to scan.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Type &amp; tone" data-detail-title="Type &amp; tone" data-detail-content="A small, deliberate typographic system keeps hierarchy readable across views." aria-label="View type and tone specification" aria-expanded="false"><span aria-hidden="true">+</span></button></article><article class="case-system-card"><span>02 · Feedback</span><h3 data-case-system-title="1">Motion</h3><p data-case-system-copy="1">Subtle state changes make feedback immediate without distracting from the task.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="Motion" data-detail-title="Motion" data-detail-content="Transitions use browser-native transforms and opacity, with reduced-motion behavior." aria-label="View motion specification" aria-expanded="false"><span aria-hidden="true">+</span></button></article><article class="case-system-card"><span>03 · Behavior</span><h3 data-case-system-title="2">State model</h3><p data-case-system-copy="2">Loading, empty, active, and recovery states are treated as part of the design.</p><button type="button" class="bento__trigger" data-detail-trigger data-detail-eyebrow="State model" data-detail-title="State model" data-detail-content="A clear state model accounts for loading, empty, active, error, and recovery paths." aria-label="View state model specification" aria-expanded="false"><span aria-hidden="true">+</span></button></article></div></div></section>
       <section class="next-project" aria-label="Next project">
         <div class="next-project__inner">
           <p class="section-eyebrow">Keep exploring</p>
           <h2>Next project</h2>
-          <a class="next-project__card" href="case-study.html?project=nexusgrid" data-next-project aria-label="Next project: NexusGrid">
-            <span class="next-project__preview" aria-hidden="true"><span data-next-project-mark>N</span><i></i></span>
+          <a class="next-project__card" href="case-study.html?project=operations-study" data-next-project aria-label="Next project: Operations study">
+            <span class="next-project__preview" aria-hidden="true"><img class="media-zoom" data-image-slot="next-project" src="" alt="Next project preview image" /></span>
             <span class="next-project__copy">
               <span class="next-project__label">Up next</span>
-              <strong data-next-project-name>NexusGrid</strong>
+              <strong data-next-project-name>Operations study</strong>
               <span data-next-project-description>A mobile-first operations system for routes, handoffs, and exceptions, designed for teams working across changing shifts.</span>
             </span>
             <span class="next-project__arrow" aria-hidden="true">→</span>
@@ -302,35 +140,32 @@
     </main>
 
     <footer class="site-footer">
-      <div class="site-footer__inner">
+      <div class="site-footer__inner site-rail">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Studio Rikza Home">
-              <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
-                <defs>
-                  <mask id="rikza-final-mask-footer">
-                    <rect x="0" y="0" width="240" height="240" fill="white" />
-                    <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="69" cy="158" r="10.5" fill="black" />
-                    <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="70" cy="133" r="10.5" fill="black" />
-                    <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="103" cy="139" r="10.5" fill="black" />
-                  </mask>
-                </defs>
-                <g>
-                  <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
-                  <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
-                  <g class="logo-base-wrap" mask="url(#rikza-final-mask-footer)">
-                    <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
-                  </g>
-                  <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
-                  <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
-                  <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
-                </g>
-              </svg>
-              <span>Studio Rikza</span>
-            </a>
+            <a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Rikza Studio Home"><svg aria-hidden="true" class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20" height="20" fill="none">
+            <defs>
+              <mask id="rikza-final-mask-nav">
+                <rect x="0" y="0" width="240" height="240" fill="white" />
+                <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="69" cy="158" r="10.5" fill="black" />
+                <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="70" cy="133" r="10.5" fill="black" />
+                <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="103" cy="139" r="10.5" fill="black" />
+              </mask>
+            </defs>
+            <g>
+              <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
+              <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
+              <g class="logo-base-wrap" mask="url(#rikza-final-mask-nav)">
+                <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
+              </g>
+              <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
+            </g>
+          </svg><span>Rikza Studio</span></a>
             <p class="footer-brand__tag">
               An independent studio for interface design, product language, and
               frontend engineering. Working since 2019.
@@ -343,9 +178,9 @@
             <p class="footer-col__label">Work</p>
             <ul role="list">
               <li><a href="work.html">Archive</a></li>
-              <li><a href="case-study.html">Vektoris</a></li>
+              <li><a href="case-study.html">Interface study</a></li>
               <li><a href="case-study.html?project=onda-studio">Onda Studio</a></li>
-              <li><a href="case-study.html?project=nexusgrid">NexusGrid</a></li>
+              <li><a href="case-study.html?project=operations-study">Operations study</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -366,12 +201,11 @@
                   >hello@studiorikza.com</a
                 >
               </li>
-              <li class="footer-status">● Available for Q1 2027 projects</li>
             </ul>
           </div>
         </div>
         <div class="footer-meta">
-          <span>© 2026 Studio Rikza. All rights reserved.</span
+          <span>© 2026 Rikza Studio. All rights reserved.</span
           ><span>Design &amp; code in-house.</span>
         </div>
       </div>

@@ -8,9 +8,9 @@
     />
     <meta
       name="description"
-      content="About Studio Rikza — an independent studio for interface design, brand identity and frontend engineering."
+      content="About Rikza Studio — an independent studio for interface design, brand identity and frontend engineering."
     />
-    <title>Studio — Studio Rikza</title>
+    <title>Studio — Rikza Studio</title>
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
@@ -19,10 +19,9 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="global-nav" data-nav data-nav-global>
-      <div class="nav-inner" data-nav-inner>
-        <a href="index.html" class="brand-logo brand-logo--animated rikza-brand nav-brand" aria-label="Studio Rikza Home">
-          <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
+    <nav class="global-nav primary-nav" data-nav data-nav-global aria-label="Primary navigation">
+      <div class="nav-inner primary-nav__inner site-rail" data-nav-inner>
+        <a href="index.html" class="brand-logo brand-logo--animated rikza-brand nav-brand" aria-label="Rikza Studio"><svg aria-hidden="true" class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20" height="20" fill="none">
             <defs>
               <mask id="rikza-final-mask-nav">
                 <rect x="0" y="0" width="240" height="240" fill="white" />
@@ -44,39 +43,14 @@
               <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
               <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
             </g>
-          </svg>
-        </a>
+          </svg></a>
         <ul class="nav-links" role="list">
-          <li>
-            <button
-              class="nav-link"
-              type="button"
-              data-nav-trigger="work"
-              aria-controls="nav-flyout"
-              aria-expanded="false"
-              aria-haspopup="true"
-            >
-              Work<span class="nav-link__chev" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button
-              class="nav-link"
-              type="button"
-              data-nav-trigger="capabilities"
-              aria-controls="nav-flyout"
-              aria-expanded="false"
-              aria-haspopup="true"
-            >
-              Capabilities<span
-                class="nav-link__chev"
-                aria-hidden="true"
-              ></span>
-            </button>
-          </li>
-          <li><a class="nav-link" href="about.html">Studio</a></li>
-          <li><a class="nav-link" href="labs.html">Labs</a></li>
-          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link" href="index.html" data-page-link="home">Home</a></li>
+          <li><a class="nav-link" href="work.html" data-page-link="work">Work</a></li>
+          <li><a class="nav-link" href="services.html" data-page-link="services">Services</a></li>
+          <li><a class="nav-link" href="labs.html" data-page-link="labs">Labs</a></li>
+          <li><a class="nav-link" href="about.html" data-page-link="about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-page-link="contact">Contact</a></li>
         </ul>
         <button
           class="nav-toggle"
@@ -91,113 +65,8 @@
           ></span>
         </button>
       </div>
-      <div class="nav-flyout" id="nav-flyout" data-nav-flyout data-open="false">
-        <div class="nav-flyout__panel" data-nav-panel="work" hidden>
-          <div class="nav-flyout__inner">
-            <div>
-              <p class="nav-flyout__col-title">Selected work</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="work.html?category=interface"
-                    >Interface work<span
-                      >Product surfaces, prototypes, and shipped systems</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html?category=brand"
-                    >Brand work<span
-                      >Brand identity, identity systems, and type</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html?category=design-systems"
-                    >Engineering work<span
-                      >Production frontend and performance</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p class="nav-flyout__col-title">Featured</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="case-study.html?project=nexusgrid"
-                    >NexusGrid case study<span
-                      >NexusGrid operations across connected teams</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html"
-                    >Browse the work archive<span
-                      >Explore every selected project</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="nav-flyout__panel" data-nav-panel="capabilities" hidden>
-          <div class="nav-flyout__inner">
-            <div>
-              <p class="nav-flyout__col-title">Capabilities</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="services.html#pricing"
-                    >Product design<span
-                      >Interface systems, design language, prototypes</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#tier-sprint"
-                    >Design systems<span
-                      >Tokens, components, documentation, governance</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#configurator"
-                    >Frontend engineering<span
-                      >Production interfaces, motion, performance</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p class="nav-flyout__col-title">How we work</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="services.html#pricing"
-                    >Pricing &amp; scope<span
-                      >Three engagement tiers, transparent</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#configurator"
-                    >Configure your scope<span
-                      >Interactive investment estimator</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="contact.html"
-                    >Start a project<span>Tell us about your product</span></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+
     </nav>
-    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <div
       class="nav-curtain"
@@ -207,37 +76,16 @@
       aria-hidden="true"
     >
       <div class="nav-curtain__inner">
-        <div class="nav-curtain__group">
-          <p class="nav-curtain__label">Navigate</p>
+        <nav aria-label="Mobile navigation">
           <ul class="nav-curtain__list" role="list">
-            <li>
-              <a href="work.html">Work</a>
-            </li>
-            <li>
-              <a href="services.html">Capabilities</a>
-            </li>
-            <li>
-              <a href="about.html">Studio</a>
-            </li>
-            <li>
-              <a href="labs.html">Labs</a>
-            </li>
-            <li>
-              <a href="careers.html">Careers</a>
-            </li>
-            <li>
-              <a href="contact.html">Contact</a>
-            </li>
+            <li><a href="index.html" data-page-link="home">Home</a></li>
+            <li><a href="work.html" data-page-link="work">Work</a></li>
+            <li><a href="services.html" data-page-link="services">Services</a></li>
+            <li><a href="labs.html" data-page-link="labs">Labs</a></li>
+            <li><a href="about.html" data-page-link="about">About</a></li>
+            <li><a href="contact.html" data-page-link="contact">Contact</a></li>
           </ul>
-        </div>
-        <div class="nav-curtain__group">
-          <p class="nav-curtain__label">Begin</p>
-          <ul class="nav-curtain__list" role="list">
-            <li>
-              <a href="contact.html">Start a project <small>→</small></a>
-            </li>
-          </ul>
-        </div>
+        </nav>
       </div>
     </div>
 
@@ -247,7 +95,7 @@
           <span class="page-intro__eyebrow">Independent Studio · Jakarta</span>
           <h1 class="page-intro__title" data-reveal="text">Design and code, by the same hand.</h1>
           <p class="page-intro__lede" data-reveal="text">
-            Studio Rikza is an independent design and frontend engineering
+            Rikza Studio is an independent design and frontend engineering
             studio in Jakarta. The person shaping the visual system is the
             person writing the code that brings it to life.
           </p>
@@ -320,35 +168,32 @@
     </main>
 
     <footer class="site-footer">
-      <div class="site-footer__inner">
+      <div class="site-footer__inner site-rail">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Studio Rikza Home">
-              <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
-                <defs>
-                  <mask id="rikza-final-mask-footer">
-                    <rect x="0" y="0" width="240" height="240" fill="white" />
-                    <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="69" cy="158" r="10.5" fill="black" />
-                    <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="70" cy="133" r="10.5" fill="black" />
-                    <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="103" cy="139" r="10.5" fill="black" />
-                  </mask>
-                </defs>
-                <g>
-                  <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
-                  <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
-                  <g class="logo-base-wrap" mask="url(#rikza-final-mask-footer)">
-                    <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
-                  </g>
-                  <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
-                  <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
-                  <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
-                </g>
-              </svg>
-              <span>Studio Rikza</span>
-            </a>
+            <a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Rikza Studio Home"><svg aria-hidden="true" class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20" height="20" fill="none">
+            <defs>
+              <mask id="rikza-final-mask-nav">
+                <rect x="0" y="0" width="240" height="240" fill="white" />
+                <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="69" cy="158" r="10.5" fill="black" />
+                <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="70" cy="133" r="10.5" fill="black" />
+                <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="103" cy="139" r="10.5" fill="black" />
+              </mask>
+            </defs>
+            <g>
+              <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
+              <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
+              <g class="logo-base-wrap" mask="url(#rikza-final-mask-nav)">
+                <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
+              </g>
+              <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
+            </g>
+          </svg><span>Rikza Studio</span></a>
             <p class="footer-brand__tag">
               An independent studio for interface design, product language, and
               frontend engineering. Working since 2019.
@@ -361,9 +206,9 @@
             <p class="footer-col__label">Work</p>
             <ul role="list">
               <li><a href="work.html">Archive</a></li>
-              <li><a href="case-study.html">Vektoris</a></li>
+              <li><a href="case-study.html">Interface study</a></li>
               <li><a href="case-study.html?project=onda-studio">Onda Studio</a></li>
-              <li><a href="case-study.html?project=nexusgrid">NexusGrid</a></li>
+              <li><a href="case-study.html?project=operations-study">Operations study</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -384,12 +229,11 @@
                   >hello@studiorikza.com</a
                 >
               </li>
-              <li class="footer-status">● Available for Q1 2027 projects</li>
             </ul>
           </div>
         </div>
         <div class="footer-meta">
-          <span>© 2026 Studio Rikza. All rights reserved.</span
+          <span>© 2026 Rikza Studio. All rights reserved.</span
           ><span>Design &amp; code in-house.</span>
         </div>
       </div>

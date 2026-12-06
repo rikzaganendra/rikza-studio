@@ -8,9 +8,9 @@
     />
     <meta
       name="description"
-      content="Studio Rikza — curated archive of interface design, brand identity and frontend engineering work."
+      content="Rikza Studio — curated archive of interface design, brand identity and frontend engineering work."
     />
-    <title>Work — Studio Rikza</title>
+    <title>Work — Rikza Studio</title>
     <link rel="stylesheet" href="assets/css/tokens.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components.css" />
@@ -20,10 +20,9 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- (Same nav block as index.html — verbatim, with active state on Work) -->
-    <nav class="global-nav" data-nav data-nav-global>
-      <div class="nav-inner" data-nav-inner>
-        <a href="index.html" class="brand-logo brand-logo--animated rikza-brand nav-brand" aria-label="Studio Rikza Home">
-          <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
+    <nav class="global-nav primary-nav" data-nav data-nav-global aria-label="Primary navigation">
+      <div class="nav-inner primary-nav__inner site-rail" data-nav-inner>
+        <a href="index.html" class="brand-logo brand-logo--animated rikza-brand nav-brand" aria-label="Rikza Studio"><svg aria-hidden="true" class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20" height="20" fill="none">
             <defs>
               <mask id="rikza-final-mask-nav">
                 <rect x="0" y="0" width="240" height="240" fill="white" />
@@ -45,39 +44,14 @@
               <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
               <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
             </g>
-          </svg>
-        </a>
+          </svg></a>
         <ul class="nav-links" role="list">
-          <li>
-            <button
-              class="nav-link"
-              type="button"
-              data-nav-trigger="work"
-              aria-controls="nav-flyout"
-              aria-expanded="false"
-              aria-haspopup="true"
-            >
-              Work<span class="nav-link__chev" aria-hidden="true"></span>
-            </button>
-          </li>
-          <li>
-            <button
-              class="nav-link"
-              type="button"
-              data-nav-trigger="capabilities"
-              aria-controls="nav-flyout"
-              aria-expanded="false"
-              aria-haspopup="true"
-            >
-              Capabilities<span
-                class="nav-link__chev"
-                aria-hidden="true"
-              ></span>
-            </button>
-          </li>
-          <li><a class="nav-link" href="about.html">Studio</a></li>
-          <li><a class="nav-link" href="labs.html">Labs</a></li>
-          <li><a class="nav-link" href="contact.html">Contact</a></li>
+          <li><a class="nav-link" href="index.html" data-page-link="home">Home</a></li>
+          <li><a class="nav-link" href="work.html" data-page-link="work">Work</a></li>
+          <li><a class="nav-link" href="services.html" data-page-link="services">Services</a></li>
+          <li><a class="nav-link" href="labs.html" data-page-link="labs">Labs</a></li>
+          <li><a class="nav-link" href="about.html" data-page-link="about">About</a></li>
+          <li><a class="nav-link" href="contact.html" data-page-link="contact">Contact</a></li>
         </ul>
         <button
           class="nav-toggle"
@@ -92,113 +66,8 @@
           ></span>
         </button>
       </div>
-      <div class="nav-flyout" id="nav-flyout" data-nav-flyout data-open="false">
-        <div class="nav-flyout__panel" data-nav-panel="work" hidden>
-          <div class="nav-flyout__inner">
-            <div>
-              <p class="nav-flyout__col-title">Selected work</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="work.html?category=interface"
-                    >Interface work<span
-                      >Product surfaces, prototypes, and shipped systems</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html?category=brand"
-                    >Brand work<span
-                      >Brand identity, identity systems, and type</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html?category=design-systems"
-                    >Engineering work<span
-                      >Production frontend and performance</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p class="nav-flyout__col-title">Featured</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="case-study.html?project=nexusgrid"
-                    >NexusGrid case study<span
-                      >NexusGrid operations across connected teams</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="work.html"
-                    >Browse the work archive<span
-                      >Explore every selected project</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div class="nav-flyout__panel" data-nav-panel="capabilities" hidden>
-          <div class="nav-flyout__inner">
-            <div>
-              <p class="nav-flyout__col-title">Capabilities</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="services.html#pricing"
-                    >Product design<span
-                      >Interface systems, design language, prototypes</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#tier-sprint"
-                    >Design systems<span
-                      >Tokens, components, documentation, governance</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#configurator"
-                    >Frontend engineering<span
-                      >Production interfaces, motion, performance</span
-                    ></a
-                  >
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p class="nav-flyout__col-title">How we work</p>
-              <ul class="nav-flyout__list" role="list">
-                <li>
-                  <a href="services.html#pricing"
-                    >Pricing &amp; scope<span
-                      >Three engagement tiers, transparent</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="services.html#configurator"
-                    >Configure your scope<span
-                      >Interactive investment estimator</span
-                    ></a
-                  >
-                </li>
-                <li>
-                  <a href="contact.html"
-                    >Start a project<span>Tell us about your product</span></a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+
     </nav>
-    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
 
     <div
       class="nav-curtain"
@@ -208,97 +77,74 @@
       aria-hidden="true"
     >
       <div class="nav-curtain__inner">
-        <div class="nav-curtain__group">
-          <p class="nav-curtain__label">Navigate</p>
+        <nav aria-label="Mobile navigation">
           <ul class="nav-curtain__list" role="list">
-            <li>
-              <a href="work.html">Work</a>
-            </li>
-            <li>
-              <a href="services.html">Capabilities</a>
-            </li>
-            <li>
-              <a href="about.html">Studio</a>
-            </li>
-            <li>
-              <a href="labs.html">Labs</a>
-            </li>
-            <li>
-              <a href="careers.html">Careers</a>
-            </li>
-            <li>
-              <a href="contact.html">Contact</a>
-            </li>
+            <li><a href="index.html" data-page-link="home">Home</a></li>
+            <li><a href="work.html" data-page-link="work">Work</a></li>
+            <li><a href="services.html" data-page-link="services">Services</a></li>
+            <li><a href="labs.html" data-page-link="labs">Labs</a></li>
+            <li><a href="about.html" data-page-link="about">About</a></li>
+            <li><a href="contact.html" data-page-link="contact">Contact</a></li>
           </ul>
-        </div>
-        <div class="nav-curtain__group">
-          <p class="nav-curtain__label">Begin</p>
-          <ul class="nav-curtain__list" role="list">
-            <li>
-              <a href="contact.html">Start a project <small>→</small></a>
-            </li>
-          </ul>
-        </div>
+        </nav>
       </div>
     </div>
+
 
     <main id="main">
       <section class="page-intro work-intro"><div class="page-intro__inner"><span class="page-intro__eyebrow">Client work · Studio concepts · UI systems</span><h1 class="page-intro__title" data-reveal="text">A clear idea, carried all the way through.</h1><p class="page-intro__lede" data-reveal="text">Browse one client identity alongside clearly labeled studio concepts and reusable UI system studies.</p></div></section>
       <section class="section section--tight section--flush-top work-archive" data-project-filter aria-label="Work archive"><div class="container-wide">
         <div class="project-filter" role="tablist" aria-label="Filter projects"><span class="project-filter__thumb" data-project-filter-thumb aria-hidden="true"></span><button type="button" role="tab" aria-selected="true" class="is-active" data-project-filter-value="all">All</button><button type="button" role="tab" aria-selected="false" data-project-filter-value="client-work" tabindex="-1">Client Work</button><button type="button" role="tab" aria-selected="false" data-project-filter-value="studio-concepts" tabindex="-1">Studio Concepts</button><button type="button" role="tab" aria-selected="false" data-project-filter-value="ui-systems" tabindex="-1">UI Systems</button></div>
-        <article class="work-spotlight" data-project-card data-project-kind="studio-concepts"><div class="work-spotlight__copy"><p class="section-eyebrow">Studio concept · Vektoris</p><h2>A shared canvas for ideas in motion.</h2><p>Reframing a dense vector workspace around a clear canvas, a reusable component language, and calmer review states.</p><a class="pill-btn pill-btn--solid" href="case-study.html?project=vektoris">Explore Vektoris <span aria-hidden="true">›</span></a></div><div class="work-spotlight__visual" aria-hidden="true"><div class="work-spotlight__toolbar"><span>Vektoris</span><span>Canvas · Shared space</span><span>•••</span></div><div class="work-spotlight__canvas"><div></div><span>Launch system / v04</span><i></i></div></div></article>
+        <article class="work-spotlight" data-project-card data-project-kind="studio-concepts"><div class="work-spotlight__copy"><p class="section-eyebrow">Studio concept · Interface study</p><h2>A shared canvas for ideas in motion.</h2><p>Reframing a dense vector workspace around a clear canvas, a reusable component language, and calmer review states.</p><a class="pill-btn pill-btn--solid" href="case-study.html?project=interface-study">Explore Interface study <span aria-hidden="true">›</span></a></div><div class="work-spotlight__visual" aria-hidden="true"><img class="media-zoom" data-image-slot="work-spotlight" src="" alt="Featured interface concept preview image" /></div></article>
         <div class="project-grid" data-project-grid>
-          <article class="project-card project-card--flagship" data-project-card data-project-kind="client-work"><a class="project-card__link" href="case-study.html?project=ay-project" aria-label="View AY PROJECT identity case study"><div class="project-card__visual" data-project-visual="ay-project" aria-hidden="true"><span>Client identity · Jakarta</span><b>AY PROJECT</b></div><div class="project-card__body"><p class="project-card__category">Client work</p><h3>AY PROJECT</h3><p class="project-card__discipline">Brand identity · Editorial and print</p><p class="project-card__metric">A flexible visual identity carried across the studio's digital and print touchpoints.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Client identity" data-detail-title="AY PROJECT" data-detail-content="Brand identity · Editorial and print. A flexible visual identity carried across the studio's digital and print touchpoints." aria-label="View project details: AY PROJECT" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=vektoris" aria-label="View Vektoris case study"><div class="project-card__visual" data-project-visual="vektoris" aria-hidden="true"><span>01</span><b>Vektoris</b></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Vektoris</h3><p class="project-card__discipline">Creative software · Vector workspace</p><p class="project-card__metric">12 reusable interface components across 3 responsive breakpoints.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Vektoris" data-detail-content="Creative software · Vector workspace. 12 reusable interface components across 3 responsive breakpoints." aria-label="View project details: Vektoris" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="brand"><a class="project-card__link" href="case-study.html?project=onda-studio" aria-label="View Onda Studio case study"><div class="project-card__visual" data-project-visual="onda-studio" aria-hidden="true"><span>02</span><b>Onda Studio</b></div><div class="project-card__body"><p class="project-card__category">Brand</p><h3>Onda Studio</h3><p class="project-card__discipline">Editorial · Independent creative studio</p><p class="project-card__metric">1 flexible identity system across portfolio, journal, and archive.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Onda Studio" data-detail-content="Editorial · Independent creative studio. 1 flexible identity system across portfolio, journal, and archive." aria-label="View project details: Onda Studio" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=nexusgrid" aria-label="View NexusGrid case study"><div class="project-card__visual" data-project-visual="nexusgrid" aria-hidden="true"><span>03</span><b>NexusGrid</b></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>NexusGrid</h3><p class="project-card__discipline">Operations · Shift coordination</p><p class="project-card__metric">3 core mobile workflows for routes, handoffs, and exceptions.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="NexusGrid" data-detail-content="Operations · Shift coordination. 3 core mobile workflows for routes, handoffs, and exceptions." aria-label="View project details: NexusGrid" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="design-systems"><a class="project-card__link" href="case-study.html?project=lumina-bio" aria-label="View Lumina Bio case study"><div class="project-card__visual" data-project-visual="lumina-bio" aria-hidden="true"><span>04</span><b>Lumina Bio</b></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Lumina Bio</h3><p class="project-card__discipline">Biotechnology · Research portal</p><p class="project-card__metric">1 accessible research portal with 4 shared data-display patterns.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Lumina Bio" data-detail-content="Biotechnology · Research portal. 1 accessible research portal with 4 shared data-display patterns." aria-label="View project details: Lumina Bio" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="brand"><a class="project-card__link" href="case-study.html?project=aurelia" aria-label="View Aurelia case study"><div class="project-card__visual" data-project-visual="aurelia" aria-hidden="true"><span>05</span><b>Aurelia</b></div><div class="project-card__body"><p class="project-card__category">Brand</p><h3>Aurelia</h3><p class="project-card__discipline">Skincare · Digital commerce</p><p class="project-card__metric">1 visual identity carried across 5 product and editorial templates.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Aurelia" data-detail-content="Skincare · Digital commerce. 1 visual identity carried across 5 product and editorial templates." aria-label="View project details: Aurelia" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=veridian" aria-label="View Veridian case study"><div class="project-card__visual" data-project-visual="veridian" aria-hidden="true"><span>06</span><b>Veridian</b></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Veridian</h3><p class="project-card__discipline">Environmental research · Public data</p><p class="project-card__metric">8 reusable patterns for field records, maps, and reporting.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Veridian" data-detail-content="Environmental research · Public data. 8 reusable patterns for field records, maps, and reporting." aria-label="View project details: Veridian" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=kinetik-labs" aria-label="View Kinetik Labs case study"><div class="project-card__visual" data-project-visual="kinetik-labs" aria-hidden="true"><span>07</span><b>Kinetik Labs</b></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Kinetik Labs</h3><p class="project-card__discipline">Motion software · Session workspace</p><p class="project-card__metric">1 responsive workspace with 3 review and playback states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Kinetik Labs" data-detail-content="Motion software · Session workspace. 1 responsive workspace with 3 review and playback states." aria-label="View project details: Kinetik Labs" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="design-systems"><a class="project-card__link" href="case-study.html?project=monolith" aria-label="View Monolith case study"><div class="project-card__visual" data-project-visual="monolith" aria-hidden="true"><span>08</span><b>Monolith</b></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Monolith</h3><p class="project-card__discipline">Infrastructure · Service operations</p><p class="project-card__metric">10 shared components for capacity, deployment, and health states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Monolith" data-detail-content="Infrastructure · Service operations. 10 shared components for capacity, deployment, and health states." aria-label="View project details: Monolith" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=northgrid" aria-label="View Northgrid case study"><div class="project-card__visual" data-project-visual="northgrid" aria-hidden="true"><span>09</span><b>Northgrid</b></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Northgrid</h3><p class="project-card__discipline">Logistics · Dispatch and routing</p><p class="project-card__metric">1 dispatch surface covering 4 route and exception states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Northgrid" data-detail-content="Logistics · Dispatch and routing. 1 dispatch surface covering 4 route and exception states." aria-label="View project details: Northgrid" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=solace-pay" aria-label="View Solace Pay case study"><div class="project-card__visual" data-project-visual="solace-pay" aria-hidden="true"><span>10</span><b>Solace Pay</b></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Solace Pay</h3><p class="project-card__discipline">Fintech · Checkout and accounts</p><p class="project-card__metric">1 payment journey with 3 clear confirmation and recovery states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Solace Pay" data-detail-content="Fintech · Checkout and accounts. 1 payment journey with 3 clear confirmation and recovery states." aria-label="View project details: Solace Pay" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="brand"><a class="project-card__link" href="case-study.html?project=arcform" aria-label="View Arcform case study"><div class="project-card__visual" data-project-visual="arcform" aria-hidden="true"><span>11</span><b>Arcform</b></div><div class="project-card__body"><p class="project-card__category">Brand</p><h3>Arcform</h3><p class="project-card__discipline">Architecture · Portfolio and editorial</p><p class="project-card__metric">1 identity system across project archive and case-study templates.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Arcform" data-detail-content="Architecture · Portfolio and editorial. 1 identity system across project archive and case-study templates." aria-label="View project details: Arcform" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=helio-cloud" aria-label="View Helio Cloud case study"><div class="project-card__visual" data-project-visual="helio-cloud" aria-hidden="true"><span>12</span><b>Helio Cloud</b></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Helio Cloud</h3><p class="project-card__discipline">Cloud infrastructure · Monitoring</p><p class="project-card__metric">6 reusable incident and service-health components.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Helio Cloud" data-detail-content="Cloud infrastructure · Monitoring. 6 reusable incident and service-health components." aria-label="View project details: Helio Cloud" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=stratos" aria-label="View Stratos case study"><div class="project-card__visual" data-project-visual="stratos" aria-hidden="true"><span>13</span><b>Stratos</b></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Stratos</h3><p class="project-card__discipline">Climate technology · Forecasting</p><p class="project-card__metric">1 monitoring dashboard with 3 forecast and alert views.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Stratos" data-detail-content="Climate technology · Forecasting. 1 monitoring dashboard with 3 forecast and alert views." aria-label="View project details: Stratos" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="design-systems"><a class="project-card__link" href="case-study.html?project=coda-core" aria-label="View Coda Core case study"><div class="project-card__visual" data-project-visual="coda-core" aria-hidden="true"><span>14</span><b>Coda Core</b></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Coda Core</h3><p class="project-card__discipline">Developer tools · API documentation</p><p class="project-card__metric">1 developer portal with 4 reusable navigation and code patterns.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Coda Core" data-detail-content="Developer tools · API documentation. 1 developer portal with 4 reusable navigation and code patterns." aria-label="View project details: Coda Core" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=altera" aria-label="View Altera case study"><div class="project-card__visual" data-project-visual="altera" aria-hidden="true"><span>15</span><b>Altera</b></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Altera</h3><p class="project-card__discipline">Energy intelligence · Planning</p><p class="project-card__metric">1 planning workspace across 3 forecast and scenario states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Altera" data-detail-content="Energy intelligence · Planning. 1 planning workspace across 3 forecast and scenario states." aria-label="View project details: Altera" aria-expanded="false">+</button></article>
-          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=quantix" aria-label="View Quantix case study"><div class="project-card__visual" data-project-visual="quantix" aria-hidden="true"><span>16</span><b>Quantix</b></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Quantix</h3><p class="project-card__discipline">Quantitative analytics · Modeling</p><p class="project-card__metric">1 responsive model-comparison workspace for 3 viewport sizes.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Quantix" data-detail-content="Quantitative analytics · Modeling. 1 responsive model-comparison workspace for 3 viewport sizes." aria-label="View project details: Quantix" aria-expanded="false">+</button></article>
+          <article class="project-card project-card--flagship" data-project-card data-project-kind="client-work"><a class="project-card__link" href="case-study.html?project=brand-identity-study" aria-label="View Brand identity study identity case study"><div class="project-card__visual" data-project-visual="brand-identity-study" aria-hidden="true"><img class="media-zoom" data-image-slot="work-brand-identity-study" src="" alt="Brand identity study project preview image" /></div><div class="project-card__body"><p class="project-card__category">Client work</p><h3>Brand identity study</h3><p class="project-card__discipline">Brand identity · Editorial and print</p><p class="project-card__metric">A flexible visual identity carried across the studio's digital and print touchpoints.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Client identity" data-detail-title="Brand identity study" data-detail-content="Brand identity · Editorial and print. A flexible visual identity carried across the studio's digital and print touchpoints." aria-label="View project details: Brand identity study" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=interface-study" aria-label="View Interface study case study"><div class="project-card__visual" data-project-visual="interface-study" aria-hidden="true"><img class="media-zoom" data-image-slot="work-interface-study" src="" alt="Interface study project preview image" /></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Interface study</h3><p class="project-card__discipline">Creative software · Vector workspace</p><p class="project-card__metric">12 reusable interface components across 3 responsive breakpoints.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Interface study" data-detail-content="Creative software · Vector workspace. 12 reusable interface components across 3 responsive breakpoints." aria-label="View project details: Interface study" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="brand"><a class="project-card__link" href="case-study.html?project=onda-studio" aria-label="View Onda Studio case study"><div class="project-card__visual" data-project-visual="onda-studio" aria-hidden="true"><img class="media-zoom" data-image-slot="work-onda-studio" src="" alt="Onda Studio project preview image" /></div><div class="project-card__body"><p class="project-card__category">Brand</p><h3>Onda Studio</h3><p class="project-card__discipline">Editorial · Independent creative studio</p><p class="project-card__metric">1 flexible identity system across portfolio, journal, and archive.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Onda Studio" data-detail-content="Editorial · Independent creative studio. 1 flexible identity system across portfolio, journal, and archive." aria-label="View project details: Onda Studio" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=operations-study" aria-label="View Operations study case study"><div class="project-card__visual" data-project-visual="operations-study" aria-hidden="true"><img class="media-zoom" data-image-slot="work-operations-study" src="" alt="Operations study project preview image" /></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Operations study</h3><p class="project-card__discipline">Operations · Shift coordination</p><p class="project-card__metric">3 core mobile workflows for routes, handoffs, and exceptions.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Operations study" data-detail-content="Operations · Shift coordination. 3 core mobile workflows for routes, handoffs, and exceptions." aria-label="View project details: Operations study" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="design-systems"><a class="project-card__link" href="case-study.html?project=lumina-bio" aria-label="View Lumina Bio case study"><div class="project-card__visual" data-project-visual="lumina-bio" aria-hidden="true"><img class="media-zoom" data-image-slot="work-lumina-bio" src="" alt="Lumina Bio project preview image" /></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Lumina Bio</h3><p class="project-card__discipline">Biotechnology · Research portal</p><p class="project-card__metric">1 accessible research portal with 4 shared data-display patterns.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Lumina Bio" data-detail-content="Biotechnology · Research portal. 1 accessible research portal with 4 shared data-display patterns." aria-label="View project details: Lumina Bio" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="brand"><a class="project-card__link" href="case-study.html?project=aurelia" aria-label="View Aurelia case study"><div class="project-card__visual" data-project-visual="aurelia" aria-hidden="true"><img class="media-zoom" data-image-slot="work-aurelia" src="" alt="Aurelia project preview image" /></div><div class="project-card__body"><p class="project-card__category">Brand</p><h3>Aurelia</h3><p class="project-card__discipline">Skincare · Digital commerce</p><p class="project-card__metric">1 visual identity carried across 5 product and editorial templates.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Aurelia" data-detail-content="Skincare · Digital commerce. 1 visual identity carried across 5 product and editorial templates." aria-label="View project details: Aurelia" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=veridian" aria-label="View Veridian case study"><div class="project-card__visual" data-project-visual="veridian" aria-hidden="true"><img class="media-zoom" data-image-slot="work-veridian" src="" alt="Veridian project preview image" /></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Veridian</h3><p class="project-card__discipline">Environmental research · Public data</p><p class="project-card__metric">8 reusable patterns for field records, maps, and reporting.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Veridian" data-detail-content="Environmental research · Public data. 8 reusable patterns for field records, maps, and reporting." aria-label="View project details: Veridian" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=kinetik-labs" aria-label="View Kinetik Labs case study"><div class="project-card__visual" data-project-visual="kinetik-labs" aria-hidden="true"><img class="media-zoom" data-image-slot="work-kinetik-labs" src="" alt="Kinetik Labs project preview image" /></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Kinetik Labs</h3><p class="project-card__discipline">Motion software · Session workspace</p><p class="project-card__metric">1 responsive workspace with 3 review and playback states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Kinetik Labs" data-detail-content="Motion software · Session workspace. 1 responsive workspace with 3 review and playback states." aria-label="View project details: Kinetik Labs" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="design-systems"><a class="project-card__link" href="case-study.html?project=monolith" aria-label="View Monolith case study"><div class="project-card__visual" data-project-visual="monolith" aria-hidden="true"><img class="media-zoom" data-image-slot="work-monolith" src="" alt="Monolith project preview image" /></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Monolith</h3><p class="project-card__discipline">Infrastructure · Service operations</p><p class="project-card__metric">10 shared components for capacity, deployment, and health states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Monolith" data-detail-content="Infrastructure · Service operations. 10 shared components for capacity, deployment, and health states." aria-label="View project details: Monolith" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=northgrid" aria-label="View Northgrid case study"><div class="project-card__visual" data-project-visual="northgrid" aria-hidden="true"><img class="media-zoom" data-image-slot="work-northgrid" src="" alt="Northgrid project preview image" /></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Northgrid</h3><p class="project-card__discipline">Logistics · Dispatch and routing</p><p class="project-card__metric">1 dispatch surface covering 4 route and exception states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Northgrid" data-detail-content="Logistics · Dispatch and routing. 1 dispatch surface covering 4 route and exception states." aria-label="View project details: Northgrid" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=solace-pay" aria-label="View Solace Pay case study"><div class="project-card__visual" data-project-visual="solace-pay" aria-hidden="true"><img class="media-zoom" data-image-slot="work-solace-pay" src="" alt="Solace Pay project preview image" /></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Solace Pay</h3><p class="project-card__discipline">Fintech · Checkout and accounts</p><p class="project-card__metric">1 payment journey with 3 clear confirmation and recovery states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Solace Pay" data-detail-content="Fintech · Checkout and accounts. 1 payment journey with 3 clear confirmation and recovery states." aria-label="View project details: Solace Pay" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="brand"><a class="project-card__link" href="case-study.html?project=arcform" aria-label="View Arcform case study"><div class="project-card__visual" data-project-visual="arcform" aria-hidden="true"><img class="media-zoom" data-image-slot="work-arcform" src="" alt="Arcform project preview image" /></div><div class="project-card__body"><p class="project-card__category">Brand</p><h3>Arcform</h3><p class="project-card__discipline">Architecture · Portfolio and editorial</p><p class="project-card__metric">1 identity system across project archive and case-study templates.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Arcform" data-detail-content="Architecture · Portfolio and editorial. 1 identity system across project archive and case-study templates." aria-label="View project details: Arcform" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=helio-cloud" aria-label="View Helio Cloud case study"><div class="project-card__visual" data-project-visual="helio-cloud" aria-hidden="true"><img class="media-zoom" data-image-slot="work-helio-cloud" src="" alt="Helio Cloud project preview image" /></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Helio Cloud</h3><p class="project-card__discipline">Cloud infrastructure · Monitoring</p><p class="project-card__metric">6 reusable incident and service-health components.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Helio Cloud" data-detail-content="Cloud infrastructure · Monitoring. 6 reusable incident and service-health components." aria-label="View project details: Helio Cloud" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface"><a class="project-card__link" href="case-study.html?project=stratos" aria-label="View Stratos case study"><div class="project-card__visual" data-project-visual="stratos" aria-hidden="true"><img class="media-zoom" data-image-slot="work-stratos" src="" alt="Stratos project preview image" /></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Stratos</h3><p class="project-card__discipline">Climate technology · Forecasting</p><p class="project-card__metric">1 monitoring dashboard with 3 forecast and alert views.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Stratos" data-detail-content="Climate technology · Forecasting. 1 monitoring dashboard with 3 forecast and alert views." aria-label="View project details: Stratos" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="design-systems"><a class="project-card__link" href="case-study.html?project=coda-core" aria-label="View Coda Core case study"><div class="project-card__visual" data-project-visual="coda-core" aria-hidden="true"><img class="media-zoom" data-image-slot="work-coda-core" src="" alt="Coda Core project preview image" /></div><div class="project-card__body"><p class="project-card__category">Design systems</p><h3>Coda Core</h3><p class="project-card__discipline">Developer tools · API documentation</p><p class="project-card__metric">1 developer portal with 4 reusable navigation and code patterns.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Coda Core" data-detail-content="Developer tools · API documentation. 1 developer portal with 4 reusable navigation and code patterns." aria-label="View project details: Coda Core" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=altera" aria-label="View Altera case study"><div class="project-card__visual" data-project-visual="altera" aria-hidden="true"><img class="media-zoom" data-image-slot="work-altera" src="" alt="Altera project preview image" /></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Altera</h3><p class="project-card__discipline">Energy intelligence · Planning</p><p class="project-card__metric">1 planning workspace across 3 forecast and scenario states.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Altera" data-detail-content="Energy intelligence · Planning. 1 planning workspace across 3 forecast and scenario states." aria-label="View project details: Altera" aria-expanded="false">+</button></article>
+          <article class="project-card" data-project-card data-project-categories="interface,design-systems"><a class="project-card__link" href="case-study.html?project=quantix" aria-label="View Quantix case study"><div class="project-card__visual" data-project-visual="quantix" aria-hidden="true"><img class="media-zoom" data-image-slot="work-quantix" src="" alt="Quantix project preview image" /></div><div class="project-card__body"><p class="project-card__category">Interface</p><h3>Quantix</h3><p class="project-card__discipline">Quantitative analytics · Modeling</p><p class="project-card__metric">1 responsive model-comparison workspace for 3 viewport sizes.</p></div></a><button type="button" class="project-card__details" data-detail-trigger data-detail-eyebrow="Project detail" data-detail-title="Quantix" data-detail-content="Quantitative analytics · Modeling. 1 responsive model-comparison workspace for 3 viewport sizes." aria-label="View project details: Quantix" aria-expanded="false">+</button></article>
         </div><p class="project-filter__count" data-project-count aria-live="polite">Showing 18 projects</p>
       </div></section>
     </main>
 
     <footer class="site-footer">
-      <div class="site-footer__inner">
+      <div class="site-footer__inner site-rail">
         <div class="footer-grid">
           <div class="footer-brand">
-            <a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Studio Rikza Home">
-              <svg class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="28" height="28" fill="none">
-                <defs>
-                  <mask id="rikza-final-mask-footer">
-                    <rect x="0" y="0" width="240" height="240" fill="white" />
-                    <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="69" cy="158" r="10.5" fill="black" />
-                    <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="70" cy="133" r="10.5" fill="black" />
-                    <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
-                    <circle cx="103" cy="139" r="10.5" fill="black" />
-                  </mask>
-                </defs>
-                <g>
-                  <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
-                  <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
-                  <g class="logo-base-wrap" mask="url(#rikza-final-mask-footer)">
-                    <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
-                  </g>
-                  <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
-                  <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
-                  <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
-                </g>
-              </svg>
-              <span>Studio Rikza</span>
-            </a>
+            <a href="index.html" class="brand-logo brand-logo--static rikza-brand footer-brand__name" aria-label="Rikza Studio Home"><svg aria-hidden="true" class="rikza-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20" height="20" fill="none">
+            <defs>
+              <mask id="rikza-final-mask-nav">
+                <rect x="0" y="0" width="240" height="240" fill="white" />
+                <line x1="69" y1="158" x2="112" y2="201" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="69" cy="158" r="10.5" fill="black" />
+                <line x1="70" y1="133" x2="137" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="70" cy="133" r="10.5" fill="black" />
+                <line x1="103" y1="139" x2="164" y2="200" stroke="black" stroke-width="6.5" stroke-linecap="round" />
+                <circle cx="103" cy="139" r="10.5" fill="black" />
+              </mask>
+            </defs>
+            <g>
+              <path class="logo-head" d="M 48 42 H 124 C 166 42, 192 67, 192 103 C 192 132, 173 153, 145 159 L 48 42 Z" fill="#1D1D1F" />
+              <path class="logo-fold" d="M 48 42 L 166 151 C 159 155, 152 158, 145 159 L 48 42 Z" fill="#48484A" />
+              <g class="logo-base-wrap" mask="url(#rikza-final-mask-nav)">
+                <path class="logo-base" d="M 48 42 L 189 182 C 195 188, 191 198, 182 198 H 48 V 42 Z" fill="#2C2C2E" />
+              </g>
+              <circle class="logo-node n1" cx="69" cy="158" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n2" cx="70" cy="133" r="4.5" fill="#1D1D1F" />
+              <circle class="logo-node n3" cx="103" cy="139" r="4.5" fill="#1D1D1F" />
+            </g>
+          </svg><span>Rikza Studio</span></a>
             <p class="footer-brand__tag">
               An independent studio for interface design, product language, and
               frontend engineering. Working since 2019.
@@ -311,9 +157,9 @@
             <p class="footer-col__label">Work</p>
             <ul role="list">
               <li><a href="work.html">Archive</a></li>
-              <li><a href="case-study.html">Vektoris</a></li>
+              <li><a href="case-study.html">Interface study</a></li>
               <li><a href="case-study.html?project=onda-studio">Onda Studio</a></li>
-              <li><a href="case-study.html?project=nexusgrid">NexusGrid</a></li>
+              <li><a href="case-study.html?project=operations-study">Operations study</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -334,12 +180,11 @@
                   >hello@studiorikza.com</a
                 >
               </li>
-              <li class="footer-status">● Available for Q1 2027 projects</li>
             </ul>
           </div>
         </div>
         <div class="footer-meta">
-          <span>© 2026 Studio Rikza. All rights reserved.</span
+          <span>© 2026 Rikza Studio. All rights reserved.</span
           ><span>Design &amp; code in-house.</span>
         </div>
       </div>

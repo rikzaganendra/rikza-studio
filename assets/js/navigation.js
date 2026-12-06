@@ -1,5 +1,5 @@
 /* ============================================================
-   STUDIO RIKZA — navigation.js (refactored)
+   Rikza Studio — navigation.js (refactored)
    - Shared single flyout container with two panels
    - 150ms hover-intent for initial open
    - 0ms instant swap when already open
@@ -37,67 +37,91 @@
 
   function initPageSubnav() {
     const main = document.querySelector("main");
-    const hero = main?.querySelector(":scope > section");
-    if (!main || !hero || main.querySelector(".page-subnav")) return;
-
-    document.querySelector(".subnav-local")?.remove();
+    if (!main || document.querySelector(".page-subnav")) return;
 
     const pageNames = {
-      "index.html": "Studio Rikza",
+      "index.html": "Overview",
       "work.html": "Work",
-      "case-study.html": "Vektoris",
-      "services.html": "Capabilities",
-      "about.html": "Studio",
+      "case-study.html": "Work",
+      "services.html": "Services",
+      "about.html": "About",
       "labs.html": "Labs",
       "careers.html": "Careers",
       "contact.html": "Contact",
-      "404.html": "Studio Rikza",
-    };
-    const projectNames = {
-      vektoris: "Vektoris",
-      "kinetik-labs": "Kinetik Labs",
-      monolith: "Monolith",
-      aurelia: "Aurelia",
-      northgrid: "Northgrid",
-      "solace-pay": "Solace Pay",
-      arcform: "Arcform",
-      "helio-cloud": "Helio Cloud",
-      stratos: "Stratos",
-      "lumina-bio": "Lumina Bio",
-      nexusgrid: "NexusGrid",
-      veridian: "Veridian",
-      "coda-core": "Coda Core",
-      altera: "Altera",
-      quantix: "Quantix",
-      "onda-studio": "Onda Studio",
+      "404.html": "Overview",
     };
     const file = window.location.pathname.split("/").pop() || "index.html";
-    const project = new URLSearchParams(window.location.search).get("project");
-    const title =
-      file === "case-study.html" && project
-        ? projectNames[project.toLowerCase()] || "Vektoris"
-        : pageNames[file] || "Studio Rikza";
+    const title = pageNames[file] || "Overview";
 
-    const subnav = document.createElement("div");
-    subnav.className = "page-subnav";
-    subnav.innerHTML =
-      '<div class="page-subnav__inner"><span class="page-subnav__title"></span><a class="page-subnav__cta" href="contact.html">Start a project</a></div>';
-    subnav.querySelector(".page-subnav__title").textContent = title;
-    hero.after(subnav);
+    const activePage = {
+      "index.html": "home",
+      "work.html": "work",
+      "case-study.html": "work",
+      "services.html": "services",
+      "labs.html": "labs",
+      "about.html": "about",
+      "careers.html": "about",
+      "contact.html": "contact",
+      "404.html": "home",
+    }[file];
+    document.querySelectorAll("[data-page-link]").forEach((link) => {
+      const active = link.dataset.pageLink === activePage;
+      link.classList.toggle("is-active", active);
+      if (active) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
 
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver(
-        ([entry]) => subnav.classList.toggle("is-visible", !entry.isIntersecting),
-        { threshold: 0 },
-      );
-      observer.observe(hero);
-    } else {
-      window.addEventListener(
-        "scroll",
-        () => subnav.classList.toggle("is-visible", window.scrollY > hero.offsetHeight),
-        { passive: true },
-      );
-    }
+    const subnav = document.createElement("nav");
+    subnav.className = "page-subnav secondary-nav";
+    subnav.setAttribute("aria-label", `${title} page sections`);
+    if (file !== "index.html") subnav.classList.add("is-visible");
+    const inner = document.createElement("div");
+    inner.className = "page-subnav__inner secondary-nav__inner site-rail";
+    const pageTitle = document.createElement("span");
+    pageTitle.className = "page-subnav__title";
+    pageTitle.textContent = title;
+    const links = document.createElement("div");
+    links.className = "page-subnav__links";
+    links.setAttribute("aria-label", "Page sections");
+    links.setAttribute("role", "group");
+
+    const usedIds = new Set(
+      Array.from(document.querySelectorAll("[id]"), (element) => element.id),
+    );
+    Array.from(main.children)
+      .filter((element) => element.tagName === "SECTION")
+      .forEach((section, index) => {
+        const heading = section.querySelector("h1, h2");
+        if (!heading) return;
+        if (!section.id) {
+          const base =
+            heading.textContent
+              .trim()
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/^-|-$/g, "") || `section-${index + 1}`;
+          let id = base;
+          let suffix = 2;
+          while (usedIds.has(id)) id = `${base}-${suffix++}`;
+          section.id = id;
+          usedIds.add(id);
+        }
+        const link = document.createElement("a");
+        link.href = `#${section.id}`;
+        link.textContent =
+          section.dataset.navLabel ||
+          heading.textContent.trim().replace(/\s+/g, " ");
+        links.append(link);
+      });
+
+    const cta = document.createElement("a");
+    cta.className = "pill-btn pill-btn--solid page-subnav__cta";
+    cta.href = "contact.html";
+    cta.textContent = "Start a project";
+
+    inner.append(pageTitle, links, cta);
+    subnav.append(inner);
+    nav.after(subnav);
   }
   initPageSubnav();
 

@@ -1,5 +1,5 @@
 /* ============================================================
-   STUDIO RIKZA — filters.js
+   Rikza Studio — filters.js
    Reusable multi-filter engine + URL state persistence.
    Zero dependencies. Debounced input. Graceful no-op when
    [data-filters] is absent from the page.

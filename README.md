@@ -1,4 +1,4 @@
-# Studio Rikza
+# Rikza Studio
 
 A responsive studio website built with semantic HTML, modern CSS, and vanilla JavaScript. Its visual language uses Apple-inspired editorial typography, quiet surfaces, generous spacing, and restrained motion. The project has no framework or runtime package dependencies.
 

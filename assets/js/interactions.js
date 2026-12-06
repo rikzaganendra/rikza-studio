@@ -1,5 +1,5 @@
 /* ============================================================
-   STUDIO RIKZA — interactions.js (refactored)
+   Rikza Studio — interactions.js (refactored)
    - ResizeObserver-driven paddle visibility
    - Reduced-motion respected
    - Zero translateY hover lifts
@@ -882,6 +882,182 @@
     });
   }
 
+  /* ---------- Homepage featured project stage ---------- */
+  function initHeroStage() {
+    document.querySelectorAll("[data-hero-stage]").forEach((root) => {
+      if (root.dataset.heroStageInitialized === "true") return;
+
+      const slides = Array.from(root.querySelectorAll("[data-hero-slide]"));
+      const controller = root.parentElement?.querySelector(".hero-controls");
+      const dots = Array.from(controller?.querySelectorAll("[data-hero-dot]") || []);
+      const toggle = controller?.querySelector("[data-hero-toggle]");
+      if (!slides.length || slides.length !== dots.length || !toggle) return;
+
+      root.dataset.heroStageInitialized = "true";
+      const duration = 5000;
+      let activeIndex = Math.max(
+        0,
+        slides.findIndex((slide) => !slide.hidden),
+      );
+      let playing = !prefersReduced();
+      let timer = null;
+      let slideTransitionTimer = null;
+      let startedAt = 0;
+      let remaining = duration;
+
+      function updateControls() {
+        root.dataset.playing = String(playing);
+        if (controller) controller.dataset.playing = String(playing);
+        toggle.setAttribute("aria-pressed", String(playing));
+        toggle.setAttribute(
+          "aria-label",
+          playing ? "Pause featured projects" : "Play featured projects",
+        );
+        const pauseIcon = toggle.querySelector(".icon-pause");
+        const playIcon = toggle.querySelector(".icon-play");
+        if (pauseIcon) pauseIcon.hidden = !playing;
+        if (playIcon) playIcon.hidden = playing;
+        dots.forEach((dot) => {
+          const fill = dot.querySelector(".hero-pill-fill");
+          if (fill) {
+            fill.style.animationPlayState = playing ? "running" : "paused";
+          }
+        });
+      }
+
+      function scheduleAdvance() {
+        clearTimeout(timer);
+        if (!playing) return;
+        startedAt = Date.now();
+        timer = window.setTimeout(() => {
+          activate((activeIndex + 1) % slides.length);
+        }, remaining);
+      }
+
+      function activate(index) {
+        clearTimeout(timer);
+        clearTimeout(slideTransitionTimer);
+        const previousSlide = slides[activeIndex];
+        const nextSlide = slides[index];
+        const changed = index !== activeIndex;
+        activeIndex = index;
+        remaining = duration;
+        slides.forEach((slide) => {
+          if (slide === nextSlide || (changed && slide === previousSlide)) {
+            slide.hidden = false;
+          } else {
+            slide.hidden = true;
+            slide.classList.remove("is-active");
+          }
+        });
+        if (changed) {
+          previousSlide.classList.remove("is-active");
+          nextSlide.classList.remove("is-active");
+          void nextSlide.offsetWidth;
+          nextSlide.classList.add("is-active");
+          slideTransitionTimer = window.setTimeout(() => {
+            if (previousSlide !== slides[activeIndex]) {
+              previousSlide.hidden = true;
+            }
+          }, prefersReduced() ? 0 : 650);
+        } else {
+          nextSlide.classList.add("is-active");
+        }
+        dots.forEach((dot, dotIndex) => {
+          const active = dotIndex === activeIndex;
+          dot.classList.toggle("is-active", active);
+          dot.setAttribute("aria-pressed", String(active));
+          const fill = dot.querySelector(".hero-pill-fill");
+          if (fill) {
+            fill.style.animation = "none";
+            if (active) void fill.offsetWidth;
+            fill.style.removeProperty("animation");
+            fill.style.animationPlayState = playing ? "running" : "paused";
+          }
+        });
+        scheduleAdvance();
+      }
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => activate(index));
+      });
+      toggle.addEventListener("click", () => {
+        if (playing) {
+          remaining = Math.max(0, remaining - (Date.now() - startedAt));
+          playing = false;
+          clearTimeout(timer);
+        } else {
+          playing = true;
+        }
+        scheduleAdvance();
+        updateControls();
+      });
+
+      updateControls();
+      activate(activeIndex);
+    });
+  }
+
+  function initSecondaryNavReveal() {
+    const subnav = document.querySelector(".secondary-nav");
+    if (!subnav) return;
+
+    const heroActions = document.querySelector(".hero-actions");
+    if (!heroActions || typeof IntersectionObserver === "undefined") {
+      subnav.classList.add("is-visible");
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      const heroHasPassed = !entry.isIntersecting
+        && entry.boundingClientRect.top < 44;
+      subnav.classList.toggle("is-visible", heroHasPassed);
+    });
+    observer.observe(heroActions);
+  }
+
+  /* ---------- Homepage shelf arrows ---------- */
+  function initShelfControls() {
+    document.querySelectorAll("[data-shelf-track]").forEach((track) => {
+      if (track.dataset.shelfInitialized === "true") return;
+      const shelfName = track.dataset.shelfTrack;
+      const prev = document.querySelector(`[data-shelf-prev="${shelfName}"]`);
+      const next = document.querySelector(`[data-shelf-next="${shelfName}"]`);
+      const firstCard = track.firstElementChild;
+      if (!shelfName || !firstCard || (!prev && !next)) return;
+
+      track.dataset.shelfInitialized = "true";
+
+      function updateArrowState() {
+        if (prev) prev.disabled = track.scrollLeft <= 2;
+        if (next)
+          next.disabled =
+            track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      }
+
+      function scrollByCard(direction) {
+        const style = getComputedStyle(track);
+        const gap = parseFloat(style.columnGap || style.gap) || 0;
+        track.scrollBy({
+          left: direction * (firstCard.getBoundingClientRect().width + gap),
+          behavior: prefersReduced() ? "auto" : "smooth",
+        });
+      }
+
+      prev?.addEventListener("click", () => scrollByCard(-1));
+      next?.addEventListener("click", () => scrollByCard(1));
+      track.addEventListener("scroll", rafPassive(updateArrowState), {
+        passive: true,
+      });
+      if (typeof ResizeObserver !== "undefined") {
+        new ResizeObserver(updateArrowState).observe(track);
+      } else {
+        window.addEventListener("resize", updateArrowState, { passive: true });
+      }
+      updateArrowState();
+    });
+  }
+
   /* ---------- 6. Selected work carousel ---------- */
   function initSelectedWorkCarousel() {
     document.querySelectorAll("[data-selected-work]").forEach((root) => {
@@ -1386,8 +1562,6 @@
   function initValueProof() {
     document.querySelectorAll("[data-value-proof]").forEach((root) => {
       const speedPreview = root.querySelector("[data-proof-speed-preview]");
-      const loading = root.querySelector("[data-proof-loading]");
-      const ready = root.querySelector("[data-proof-ready]");
       const speedStatus = root.querySelector("[data-proof-speed-status]");
       root.querySelectorAll("[data-proof-speed]").forEach((button) => {
         button.addEventListener("click", () => {
@@ -1396,15 +1570,12 @@
             option.setAttribute("aria-pressed", option === button ? "true" : "false");
           });
           speedPreview?.setAttribute("data-mode", fast ? "fast" : "slow");
-          if (loading) loading.hidden = fast;
-          if (ready) ready.hidden = !fast;
           if (speedStatus) speedStatus.textContent = `Expected load: ${fast ? "0.6" : "3.4"} seconds`;
         });
       });
 
       const flowPreview = root.querySelector("[data-proof-flow-preview]");
-      const cluttered = root.querySelector("[data-proof-clutter]");
-      const focused = root.querySelector("[data-proof-focused]");
+      const flowStatus = root.querySelector("[data-proof-flow-status]");
       root.querySelectorAll("[data-proof-flow]").forEach((button) => {
         button.addEventListener("click", () => {
           const isFocused = button.dataset.proofFlow === "focused";
@@ -1412,8 +1583,8 @@
             option.setAttribute("aria-pressed", option === button ? "true" : "false");
           });
           flowPreview?.setAttribute("data-mode", isFocused ? "focused" : "cluttered");
-          if (cluttered) cluttered.hidden = isFocused;
-          if (focused) focused.hidden = !isFocused;
+          if (flowStatus)
+            flowStatus.textContent = `Current view: ${isFocused ? "Focused flow" : "Cluttered interface"}`;
         });
       });
     });
@@ -1425,7 +1596,6 @@
       const select = root.querySelector("[data-bench-select]");
       const rows = Array.from(root.querySelectorAll("[data-bench-row]"));
       const multiplierEl = root.querySelector("[data-bench-multiplier]");
-      const frame = root.querySelector("[data-device-frame]");
       let started = false;
 
       const datasets = {
@@ -1482,20 +1652,6 @@
         });
       }
 
-      if (frame) {
-        const fio = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting) {
-                frame.classList.add("is-live");
-                fio.disconnect();
-              }
-            });
-          },
-          { threshold: 0.35 },
-        );
-        fio.observe(frame);
-      }
     });
   }
 
@@ -1784,138 +1940,6 @@
     track.addEventListener("scroll", rafPassive(updateControls), { passive: true });
     window.addEventListener("resize", updateControls, { passive: true });
 
-    const demo = root.querySelector("[data-case-demo]");
-    const canvas = demo?.querySelector("[data-case-demo-canvas]");
-    const video = demo?.querySelector("[data-case-demo-video]");
-    const toggle = demo?.querySelector("[data-case-demo-toggle]");
-    const context = canvas?.getContext("2d");
-    if (!demo || !canvas || !video || !toggle || !context) {
-      updateControls();
-      return;
-    }
-
-    canvas.width = 960;
-    canvas.height = 540;
-    let visible = false;
-    let playing = true;
-    let animationFrame = 0;
-    let streamReady = false;
-
-    function drawDemo(timestamp) {
-      const ctx = context;
-      const shift = Math.sin(timestamp * 0.0007);
-      ctx.fillStyle = "#f5f5f7";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#fff";
-      ctx.fillRect(0, 0, canvas.width, 64);
-      ctx.fillStyle = "#1d1d1f";
-      ctx.font = "600 19px sans-serif";
-      ctx.fillText("Workspace / Shared canvas", 36, 39);
-      ctx.fillStyle = "#34c759";
-      ctx.beginPath();
-      ctx.arc(902, 32, 7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#e8e8ed";
-      ctx.fillRect(0, 64, 74, 476);
-      for (let index = 0; index < 5; index += 1) {
-        ctx.fillStyle = index === 1 ? "#0071e3" : "#c7c7cc";
-        ctx.beginPath();
-        ctx.roundRect(24, 98 + index * 56, 26, 26, 7);
-        ctx.fill();
-      }
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.roundRect(108, 94, 570, 386, 14);
-      ctx.fill();
-      const shape = ctx.createLinearGradient(180, 160, 610, 415);
-      shape.addColorStop(0, "#8d9ae8");
-      shape.addColorStop(0.55, "#73c7e8");
-      shape.addColorStop(1, "#d5a5ce");
-      ctx.fillStyle = shape;
-      ctx.beginPath();
-      ctx.roundRect(200 + shift * 12, 150, 360, 250, 22);
-      ctx.fill();
-      ctx.strokeStyle = "rgba(255,255,255,.82)";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(236 + shift * 12, 178, 290, 190, 18);
-      ctx.stroke();
-      ctx.fillStyle = "#fff";
-      ctx.beginPath();
-      ctx.roundRect(714, 94, 210, 386, 14);
-      ctx.fill();
-      ctx.fillStyle = "#1d1d1f";
-      ctx.font = "600 16px sans-serif";
-      ctx.fillText("Review state", 738, 132);
-      ctx.fillStyle = "#6e6e73";
-      ctx.font = "14px sans-serif";
-      ctx.fillText("All changes saved", 738, 164);
-      ctx.fillStyle = "#d2d2d7";
-      [210, 244, 278].forEach((y, index) => {
-        ctx.beginPath();
-        ctx.roundRect(738, y, 142 - index * 20, 8, 4);
-        ctx.fill();
-      });
-    }
-
-    function animateDemo(timestamp) {
-      animationFrame = 0;
-      if (!visible || !playing || document.hidden || prefersReduced()) return;
-      drawDemo(timestamp);
-      animationFrame = requestAnimationFrame(animateDemo);
-    }
-
-    function syncDemo() {
-      demo.dataset.playing = String(playing);
-      toggle.setAttribute("aria-pressed", String(playing));
-      toggle.setAttribute("aria-label", playing ? "Pause interface preview" : "Play interface preview");
-      const pauseIcon = toggle.querySelector("[data-case-demo-pause]");
-      const playIcon = toggle.querySelector("[data-case-demo-play]");
-      if (pauseIcon) pauseIcon.hidden = !playing;
-      if (playIcon) playIcon.hidden = playing;
-
-      if (!visible || !playing || document.hidden) {
-        if (animationFrame) cancelAnimationFrame(animationFrame);
-        animationFrame = 0;
-        video.pause();
-        return;
-      }
-      if (prefersReduced()) drawDemo(0);
-      else if (!animationFrame) animationFrame = requestAnimationFrame(animateDemo);
-      video.play().then(() => {
-        demo.dataset.videoReady = "true";
-      }).catch((error) => {
-        if (error.name !== "AbortError") {
-          console.warn("[interactions] case study preview playback failed", error);
-        }
-      });
-    }
-
-    toggle.addEventListener("click", () => {
-      playing = !playing;
-      syncDemo();
-    });
-
-    try {
-      if (typeof canvas.captureStream === "function") {
-        video.srcObject = canvas.captureStream(24);
-        streamReady = true;
-      }
-    } catch (error) {
-      console.warn("[interactions] case study preview stream unavailable", error);
-    }
-    if (!streamReady) video.hidden = true;
-    drawDemo(0);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        visible = entries[0]?.isIntersecting ?? false;
-        syncDemo();
-      },
-      { threshold: 0.15 },
-    );
-    observer.observe(demo);
-    document.addEventListener("visibilitychange", syncDemo);
     updateControls();
   }
 
@@ -1924,8 +1948,8 @@
     if (!page) return;
 
     const studies = {
-      vektoris: {
-        name: "Vektoris",
+      "interface-study": {
+        name: "Interface study",
         title: "A vector workspace rebuilt around shared creation.",
         summary: "A focused creative workspace with responsive canvases, shared asset states, and a lightweight review flow for distributed teams.",
         before: "18 panels · 52 controls · competing priorities",
@@ -1940,8 +1964,8 @@
           ["State model", "Shared, syncing, and review states stay visible across collaborative work.", "The model accounts for loading, active edits, saved versions, comments, and recovery."]
         ]
       },
-      nexusgrid: {
-        name: "NexusGrid",
+      "operations-study": {
+        name: "Operations study",
         title: "Operations that stay clear at the edge of a shift.",
         summary: "A mobile-first operations system for routes, handoffs, and exceptions, designed for teams working across changing shifts.",
         before: "Route lists · scattered ownership · unclear handoffs",
@@ -2180,10 +2204,10 @@
           ["State model", "Featured, archived, and journal content share consistent navigation.", "Templates cover selected work, archive filters, journal entries, and empty results."]
         ]
       },
-      "ay-project": {
-        name: "AY PROJECT",
+      "brand-identity-study": {
+        name: "Brand identity study",
         title: "A distinctive identity, made to travel across formats.",
-        summary: "A client identity system for AY PROJECT, bringing a clear wordmark, editorial typography, and a flexible visual language together across digital and print touchpoints.",
+        summary: "A client identity system for Brand identity study, bringing a clear wordmark, editorial typography, and a flexible visual language together across digital and print touchpoints.",
         before: "Disconnected marks · inconsistent type · one-off assets",
         after: "Distinctive wordmark · shared type system · adaptable assets",
         screen: "Identity · Brand applications",
@@ -2191,7 +2215,7 @@
         comparisonCopy: "A recognizable core identity carries clearly from digital surfaces to editorial and print applications.",
         score: [76, 35],
         systems: [
-          ["Identity", "A confident wordmark gives the identity a clear and consistent starting point.", "The AY PROJECT identity is built from a distinctive mark, considered typography, and flexible brand assets."],
+          ["Identity", "A confident wordmark gives the identity a clear and consistent starting point.", "The Brand identity study identity is built from a distinctive mark, considered typography, and flexible brand assets."],
           ["Typography", "Editorial type gives campaign and project stories a consistent voice.", "A practical type hierarchy adapts to both large-format headlines and compact supporting details."],
           ["Applications", "Digital, editorial, and print touchpoints share the same visual language.", "Reusable brand rules help the identity stay consistent across formats without flattening each application."]
         ]
@@ -2200,8 +2224,8 @@
     const slug = new URLSearchParams(window.location.search)
       .get("project")
       ?.toLowerCase();
-    const project = studies[slug] || studies.vektoris;
-    page.dataset.project = slug && studies[slug] ? slug : "vektoris";
+    const project = studies[slug] || studies.interface-study;
+    page.dataset.project = slug && studies[slug] ? slug : "interface-study";
 
     page.querySelectorAll("[data-case-name]").forEach((element) => {
       element.textContent = project.name;
@@ -2267,7 +2291,7 @@
       nextProject.setAttribute("aria-label", `Next project: ${next.name}`);
     }
 
-    document.title = `${project.name} — Case Study — Studio Rikza`;
+    document.title = `${project.name} — Case Study — Rikza Studio`;
     const description = document.querySelector('meta[name="description"]');
     if (description)
       description.setAttribute("content", `${project.name} — ${project.summary}`);
@@ -2284,6 +2308,9 @@
       initDotCapsule,
       initHighlightsGallery,
       initHomeProductStage,
+      initHeroStage,
+      initSecondaryNavReveal,
+      initShelfControls,
       initSelectedWorkCarousel,
       initExclusiveAccordion,
       initDetailModal,

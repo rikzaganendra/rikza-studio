@@ -1,5 +1,5 @@
 /* ============================================================
-   STUDIO RIKZA — forms.js (refactored)
+   Rikza Studio — forms.js (refactored)
    - Auto-populates intake from services and Labs URL params
    - Existing validation preserved
    ============================================================ */

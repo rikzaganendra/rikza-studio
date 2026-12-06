@@ -1,6 +1,6 @@
-# Studio Rikza — Design and Engineering Guide
+# Rikza Studio — Design and Engineering Guide
 
-Studio Rikza is a dependency-free website built with HTML, CSS, and browser-native JavaScript. Its design system is Apple-inspired: editorial type, restrained color, soft surfaces, considered transitions, and direct interaction feedback.
+Rikza Studio is a dependency-free website built with HTML, CSS, and browser-native JavaScript. Its design system is Apple-inspired: editorial type, restrained color, soft surfaces, considered transitions, and direct interaction feedback.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ Use the shared `.container-reading`, `.container-wide`, and `.container-narrow` 
 
 Each script checks for its own data attributes and leaves pages without its components unchanged.
 
-- **`navigation.js`:** global navigation, hover-intent flyouts, scroll headroom, mobile curtain, and chapter-strip scrolling.
+- **`navigation.js`:** direct-link primary navigation with page-active states, sticky page-section navigation, the mobile curtain, and chapter-strip scrolling.
 - **`interactions.js`:** carousel controls and pagination, autoplay, category pills, exclusive accordions, detail dialogs, Labs demonstrations, scroll-linked effects, sticky comparisons, configurator behavior, and reveal animations.
 - **`filters.js`:** archive search and multi-select filters. Search and selected categories are reflected in the URL; category and capability tabs also restore from deep links.
 - **`forms.js`:** contact brief validation, inline field errors, accessible focus handling, URL-based intake prefill, and success feedback.
