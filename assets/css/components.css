@@ -2803,3 +2803,19 @@ a.coupled-card:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  .primary-nav__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-inline: 20px;
+    box-sizing: border-box;
+  }
+}

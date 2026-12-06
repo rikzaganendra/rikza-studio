@@ -909,14 +909,14 @@
         root.dataset.playing = String(playing);
         if (controller) controller.dataset.playing = String(playing);
         toggle.setAttribute("aria-pressed", String(playing));
+        const isPaused = !playing;
         toggle.setAttribute(
           "aria-label",
-          playing ? "Pause featured projects" : "Play featured projects",
+          isPaused ? "Play hero showcase" : "Pause hero showcase",
         );
-        const pauseIcon = toggle.querySelector(".icon-pause");
-        const playIcon = toggle.querySelector(".icon-play");
-        if (pauseIcon) pauseIcon.hidden = !playing;
-        if (playIcon) playIcon.hidden = playing;
+        toggle.innerHTML = isPaused
+          ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2.8 1.6a.8.8 0 0 1 1.22-.68l6.4 4.4a.8.8 0 0 1 0 1.36l-6.4 4.4a.8.8 0 0 1-1.22-.68V1.6z"/></svg>'
+          : '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="1"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="1"/></svg>';
         dots.forEach((dot) => {
           const fill = dot.querySelector(".hero-pill-fill");
           if (fill) {
@@ -976,6 +976,7 @@
           }
         });
         scheduleAdvance();
+        updateControls();
       }
 
       dots.forEach((dot, index) => {

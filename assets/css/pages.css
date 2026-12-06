@@ -2980,10 +2980,8 @@ img[data-image-slot][src=""] {
 }
 .hero-play-toggle svg {
   display: block;
-}
-.icon-play[hidden],
-.icon-pause[hidden] {
-  display: none !important;
+  width: 12px;
+  height: 12px;
 }
 
 .brand-promo-band {
@@ -3219,6 +3217,124 @@ img[data-image-slot][src=""] {
   margin-top: auto;
   overflow: hidden;
 }
+
+@media (max-width: 768px) {
+  .page-subnav__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+    padding-inline: 20px;
+    gap: 12px;
+  }
+  .page-subnav__title {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .page-subnav__links {
+    display: none;
+  }
+  .page-subnav__cta {
+    margin-left: auto;
+  }
+
+  .hero-asymmetric {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: static;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .hero-asymmetric h1 {
+    font-size: clamp(2.5rem, 11vw, 3.25rem);
+    line-height: 1.05;
+  }
+  .hero-asymmetric__copy,
+  .hero-asymmetric__copy p {
+    position: static;
+    margin-top: 0;
+    transform: none;
+    text-align: left;
+  }
+  .hero-asymmetric__copy {
+    max-width: 520px;
+  }
+  .hero-asymmetric__actions {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-stage {
+    height: 400px;
+    border-radius: 22px;
+  }
+  .hero-stage__caption {
+    left: 16px;
+    bottom: 16px;
+    max-width: calc(100% - 32px);
+    padding: 16px 18px;
+  }
+
+  .apple-promo-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .promo-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 460px;
+    height: auto;
+    padding: 40px 24px 0;
+    text-align: center;
+  }
+  .promo-tile__copy {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-inline: 0;
+  }
+  .promo-tile__media {
+    z-index: 1;
+    height: 240px;
+    flex: 0 0 240px;
+    margin-top: 24px;
+  }
+
+  .shelf-track {
+    padding-left: 20px;
+    padding-right: 20px;
+    scroll-padding-left: 20px;
+  }
+  .shelf-card,
+  .kit-card {
+    width: min(320px, 82vw);
+    flex: 0 0 min(320px, 82vw);
+  }
+
+  .site-footer__inner {
+    padding-inline: 20px;
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+  .footer-grid > * {
+    min-width: 0;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-col a {
+    overflow-wrap: anywhere;
+  }
+}
+
 .kit-card__media > img[data-image-slot] {
   width: 100%;
   height: 100%;
